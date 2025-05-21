@@ -1,0 +1,38 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class PermissionSyncSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $modules = [
+            'user' => ['create', 'edit', 'delete', 'view', 'list'],
+            'role' => ['create', 'edit', 'delete', 'view', 'list'],
+            'vendor' => ['edit', 'delete', 'view', 'list'],
+            'customer' => ['delete', 'view', 'list'],
+        ];
+
+        $allPermissions = [];
+
+        foreach ($modules as $module => $actions) {
+            foreach ($actions as $action) {
+                $permName = "$module $action";
+                $permission = Permission::firstOrCreate(['name' => $permName]);
+                $allPermissions[] = $permission->id;
+            }
+        }
+
+        // Sync all permissions to the admin role
+        $adminRole = Role::firstOrCreate(['name' => 'admin']);
+        $adminRole->syncPermissions(Permission::all());
+    }
+}

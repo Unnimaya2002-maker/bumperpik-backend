@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\CustomerSendOtpRequest;
+use App\Http\Requests\CustomerVerifyOtpRequest;
+use App\Http\Requests\CustomerResendOtpRequest;
+use Laravel\Socialite\Facades\Socialite;
+use App\Http\Resources\CustomerResource;
+use App\Services\CustomerAuthService;
+
+class CustomerAuthController extends Controller
+{
+    protected $service;
+
+    public function __construct(CustomerAuthService $service)
+    {
+        $this->service = $service;
+    }
+
+    public function sendOtp(CustomerSendOtpRequest $request)
+    {
+        $this->service->sendOtp($request->phone_number);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'OTP sent successfully!'
+        ]);
+    }
+
+    public function verifyOtp(CustomerVerifyOtpRequest $request)
+    {
+        $result = $this->service->verifyOtp($request->phone_number, $request->otp);
+
+        if (!$result['success']) {
+            return response()->json([
+                'code' => 422,
+                'message' => $result['message']
+            ], 422);
+        }
+
+        return (new CustomerResource($result['customer']))->additional([
+            'code' => 200,
+            'message' => 'Login successful',
+            'meta' => [
+                'token' => $result['token'],
+                'token_type' => 'bearer',
+                'expires_in' => auth('customer')->factory()->getTTL() * 60,
+            ]
+        ]);
+    }
+
+    public function resendOtp(CustomerResendOtpRequest $request)
+    {
+        $result = $this->service->resendOtp($request->phone_number);
+
+        if (!$result['success']) {
+            return response()->json([
+                'code' => 429, // Too Many Requests (rate limiting use case)
+                'message' => $result['message']
+            ], 429);
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => $result['message']
+        ]);
+    }
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->stateless()->redirect();
+    }
+
+    public function handleGoogleCallback()
+    {
+        $result = $this->service->handleGoogleLogin();
+
+        if (!$result['success']) {
+            return response()->json([
+                'code' => 500,
+                'message' => $result['message'],
+                'error' => config('app.debug') ? $result['error'] : null
+            ], 500);
+        }
+
+        return (new CustomerResource($result['customer']))->additional([
+            'code' => 200,
+            'message' => 'Login successful via Google',
+            'meta' => [
+                'token' => $result['token'],
+                'token_type' => 'bearer',
+                'expires_in' => auth('customer')->factory()->getTTL() * 60,
+            ]
+        ]);
+    }
+}

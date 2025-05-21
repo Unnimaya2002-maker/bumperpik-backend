@@ -1,0 +1,53 @@
+<?php
+
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\VendorController;
+use Illuminate\Support\Facades\Route;
+
+Auth::routes(['register' => false]);
+
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+
+    // Customers
+    Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index')->middleware('can:customer list');
+    Route::get('/customers/create', [CustomerController::class, 'create'])->name('customers.create')->middleware('can:customer create');
+    Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store')->middleware('can:customer create');
+    Route::get('/customers/{customer}', [CustomerController::class, 'show'])->name('customers.show')->middleware('can:customer view');
+    Route::get('/customers/{customer}/edit', [CustomerController::class, 'edit'])->name('customers.edit')->middleware('can:customer edit');
+    Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update')->middleware('can:customer edit');
+    Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])->name('customers.destroy')->middleware('can:customer delete');
+
+    // Vendors
+    Route::get('/vendors', [VendorController::class, 'index'])->name('vendors.index')->middleware('can:vendor list');
+    Route::get('/vendors/create', [VendorController::class, 'create'])->name('vendors.create')->middleware('can:vendor create');
+    Route::post('/vendors', [VendorController::class, 'store'])->name('vendors.store')->middleware('can:vendor create');
+    Route::get('/vendors/{vendor}', [VendorController::class, 'show'])->name('vendors.show')->middleware('can:vendor view');
+    Route::get('/vendors/{vendor}/edit', [VendorController::class, 'edit'])->name('vendors.edit')->middleware('can:vendor edit');
+    Route::put('/vendors/{vendor}', [VendorController::class, 'update'])->name('vendors.update')->middleware('can:vendor edit');
+    Route::delete('/vendors/{vendor}', [VendorController::class, 'destroy'])->name('vendors.destroy')->middleware('can:vendor delete');
+    Route::post('/vendors/status-update', [VendorController::class, 'statusUpdate'])->name('vendor.status-update')->middleware('can:vendor edit');
+    Route::post('/vendors/approval-update', [VendorController::class, 'approvalUpdate'])->name('vendor.approval-update')->middleware('can:vendor edit');
+
+    // Users
+    Route::get('/users', [UserController::class, 'index'])->name('users.index')->middleware('can:user list');
+    Route::get('/users/create', [UserController::class, 'create'])->name('users.create')->middleware('can:user create');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store')->middleware('can:user create');
+    Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show')->middleware('can:user view');
+    Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit')->middleware('can:user edit');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update')->middleware('can:user edit');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy')->middleware('can:user delete');
+
+    // Roles
+    Route::get('/roles', [RoleController::class, 'index'])->name('roles.index')->middleware('can:role list');
+    Route::get('/roles/create', [RoleController::class, 'create'])->name('roles.create')->middleware('can:role create');
+    Route::post('/roles', [RoleController::class, 'store'])->name('roles.store')->middleware('can:role create');
+    Route::get('/roles/{role}', [RoleController::class, 'show'])->name('roles.show')->middleware('can:role view');
+    Route::get('/roles/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit')->middleware('can:role edit');
+    Route::put('/roles/{role}', [RoleController::class, 'update'])->name('roles.update')->middleware('can:role edit');
+    Route::delete('/roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy')->middleware('can:role delete');
+
+});
