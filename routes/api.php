@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\VendorAuthController;
 use App\Http\Controllers\Api\CustomerAuthController;
 use Illuminate\Support\Facades\Route;
@@ -20,3 +21,6 @@ Route::post('/vendor/verify-otp', [VendorAuthController::class, 'verifyOtp']);
 
 // Categories
 Route::get('/categories', [CategoryController::class, 'index']);
+
+// Categories
+Route::get('/subscriptions', [SubscriptionController::class, 'index']);
