@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreVendorRequest;
+use App\Http\Requests\VendorResendOtpRequest;
+use App\Http\Requests\VendorSendOtpRequest;
+use App\Http\Requests\VendorVerifyOtpRequest;
+use App\Http\Resources\VendorLoginResource;
+use App\Http\Resources\VendorRegisterResource;
+use App\Services\VendorAuthService;
+use Tymon\JWTAuth\Facades\JWTAuth;
+
+class VendorAuthController extends Controller
+{
+    protected $vendorAuthService;
+
+    public function __construct(VendorAuthService $vendorAuthService)
+    {
+        $this->vendorAuthService = $vendorAuthService;
+    }
+
+    public function store(StoreVendorRequest $request)  
+    {
+        $vendor = $this->vendorAuthService->create($request->validated());
+
+        $token = auth('vendor')->login($vendor);
+
+        return (new VendorRegisterResource($vendor))
+            ->additional([
+                'meta' => [
+                    'token' => $token,
+                    'token_type' => 'bearer',
+                    'expires_in' => auth('vendor')->factory()->getTTL() * 60
+                ]
+            ])
+            ->response()
+            ->setStatusCode(201);
+    }
+
+    public function sendOtp(VendorSendOtpRequest $request)
+    {
+        $this->vendorAuthService->sendOtp($request->phone_number);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'OTP sent successfully!'
+        ]);
+    }
+
+    public function verifyOtp(VendorVerifyOtpRequest $request)
+    {
+        $result = $this->vendorAuthService->verifyOtp($request->phone_number, $request->otp);
+
+        if (!$result['success']) {
+            return response()->json([
+                'code' => 422,
+                'message' => $result['message']
+            ], 422);
+        }
+
+        return (new VendorLoginResource($result['vendor']))->additional([
+            'code' => 200,
+            'message' => 'Login successful',
+            'meta' => [
+                'token' => $result['token'],
+                'token_type' => 'bearer',
+                'expires_in' => auth('vendor')->factory()->getTTL() * 60,
+            ]
+        ]);
+    }
+
+    public function resendOtp(VendorResendOtpRequest $request)
+    {
+        $result = $this->vendorAuthService->resendOtp($request->phone_number);
+
+        if (!$result['success']) {
+            return response()->json([
+                'code' => 429, // Too Many Requests (rate limiting use case)
+                'message' => $result['message']
+            ], 429);
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => $result['message']
+        ]);
+    }
+}

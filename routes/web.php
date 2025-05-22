@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
@@ -11,6 +12,15 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Categories
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index')->middleware('can:category list');
+    Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create')->middleware('can:category create');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store')->middleware('can:category create');
+    Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show')->middleware('can:category view');
+    Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit')->middleware('can:category edit');
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update')->middleware('can:category edit');
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy')->middleware('can:category delete');
 
     // Customers
     Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index')->middleware('can:customer list');

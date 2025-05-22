@@ -12,6 +12,7 @@ class Vendor extends Authenticatable implements JWTSubject
         'establishment_name',
         'brand_name',
         'phone_number',
+        'email',
         'category',
         'establishment_address',
         'outlet_address',

@@ -68,7 +68,7 @@
                                             <td>{{ $customer->email }}</td>
                                             <td>
                                                 @can('customer view')
-                                                    <a href="javascript:void(0)" class="btn btn-sm btn-primary btn-icon"
+                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
                                                         type="button" data-bs-toggle="modal"
                                                         data-bs-target="#customerViewModal-{{ $customer->id }}"><i
                                                             class="ri-eye-line"></i></a>

@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\VendorApprovalUpdated;
 use App\Models\Vendor;
 use Illuminate\Http\Request;
+use App\Mail\VendorStatusChanged;
+use Illuminate\Support\Facades\Mail;
 
 class VendorController extends Controller
 {
@@ -71,6 +74,10 @@ class VendorController extends Controller
         $vendor->status = $request->status ? 1 : 0;
         $vendor->save();
 
+        if (!empty($vendor->email)) {
+            Mail::to($vendor->email)->send(new VendorStatusChanged($vendor));
+        }
+
         return back()->with('success', 'Vendor status updated successfully.');
     }
 
@@ -79,6 +86,10 @@ class VendorController extends Controller
         $vendor = Vendor::findOrFail($request->vendor_id);
         $vendor->approval = $request->approval;
         $vendor->save();
+
+        if (!empty($vendor->email)) {
+            Mail::to($vendor->email)->send(new VendorApprovalUpdated($vendor));
+        }
 
         return back()->with('success', 'Vendor approval updated successfully.');
     }

@@ -66,6 +66,7 @@
                                     <tr>
                                         <th>Establishment Name</th>
                                         <th>Phone Number</th>
+                                        <th>Email</th>
                                         @can('vendor edit')
                                             <th>Status</th>
                                             <th>Approval</th>
@@ -78,6 +79,7 @@
                                         <tr>
                                             <td>{{ $vendor->establishment_name }}</td>
                                             <td>{{ $vendor->phone_number }}</td>
+                                            <td>{{ $vendor->email }}</td>
                                             @can('vendor edit')
                                                 <td>
                                                     <form method="POST" action="{{ route('vendor.status-update') }}">
@@ -104,7 +106,7 @@
                                             @endcan
                                             <td>
                                                 @can('vendor view')
-                                                    <a href="javascript:void(0)" class="btn btn-sm btn-primary btn-icon"
+                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
                                                         type="button" data-bs-toggle="modal"
                                                         data-bs-target="#vendorViewModal-{{ $vendor->id }}"><i
                                                             class="ri-eye-line"></i></a>
@@ -136,6 +138,10 @@
                                                                                 <tr>
                                                                                     <th scope="col">Phone Number</th>
                                                                                     <td scope="col">{{ $vendor->phone_number }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th scope="col">Email</th>
+                                                                                    <td scope="col">{{ $vendor->email }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Establishment Address</th>

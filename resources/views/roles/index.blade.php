@@ -88,7 +88,7 @@
                                             </td>
                                             <td>
                                                 @can('role view')
-                                                    <a href="{{ route('roles.show', $role) }}" class="btn btn-sm btn-primary btn-icon"><i class="ri-eye-line"></i></a>
+                                                    <a href="{{ route('roles.show', $role) }}" class="btn btn-sm btn-info btn-icon"><i class="ri-eye-line"></i></a>
                                                 @endcan
 
                                                 @if($role->name !== 'admin')

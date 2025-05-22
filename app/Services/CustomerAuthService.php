@@ -31,6 +31,10 @@ class CustomerAuthService
             return ['success' => false, 'message' => 'Customer not found'];
         }
 
+        if (!$customer) {
+            return ['success' => false, 'message' => 'Customer not found'];
+        }
+
         $token = auth('customer')->login($customer);
 
         return [

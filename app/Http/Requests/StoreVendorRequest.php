@@ -19,11 +19,12 @@ class StoreVendorRequest extends FormRequest
             'establishment_name' => 'required|string|max:255',
             'brand_name' => 'required|string|max:255',
             'phone_number' => 'required|string|regex:/^\+?[0-9]{10,15}$/|unique:vendors,phone_number',
+            'email' => 'required|email|max:255',
             'category' => 'required|string|max:255',
             'establishment_address' => 'required|string',
             'outlet_address' => 'required|string',
             'gst_number' => 'nullable|string|max:50',
-            'gst_certificate' => 'nullable|file|max:10240',
+            'gst_certificate' => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
         ];
     }
 

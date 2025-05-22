@@ -88,7 +88,7 @@
                                             </td>
                                             <td>
                                                 @can('user view')
-                                                    <a href="{{ route('users.show', $user) }}" class="btn btn-sm btn-primary btn-icon"><i class="ri-eye-line"></i></a>
+                                                    <a href="{{ route('users.show', $user) }}" class="btn btn-sm btn-info btn-icon"><i class="ri-eye-line"></i></a>
                                                 @endcan
 
                                                 @can('user edit')

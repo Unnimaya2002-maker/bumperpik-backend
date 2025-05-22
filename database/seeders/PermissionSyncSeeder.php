@@ -19,6 +19,7 @@ class PermissionSyncSeeder extends Seeder
             'role' => ['create', 'edit', 'delete', 'view', 'list'],
             'vendor' => ['edit', 'delete', 'view', 'list'],
             'customer' => ['delete', 'view', 'list'],
+            'category' => ['create', 'edit', 'delete', 'view', 'list'],
         ];
 
         $allPermissions = [];

@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class VendorResource extends JsonResource
+class VendorRegisterResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -19,6 +19,7 @@ class VendorResource extends JsonResource
             'establishment_name' => $this->establishment_name,
             'brand_name' => $this->brand_name,
             'phone_number' => $this->phone_number,
+            'email' => $this->email,
             'category' => $this->category,
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
