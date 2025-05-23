@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class VendorDetailsResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'subscription' => optional($this->subscription)->name,
+            'establishment_name' => $this->establishment_name,
+            'brand_name' => $this->brand_name,
+            'phone_number' => $this->phone_number,
+            'email' => $this->email,
+            'category' => optional($this->category)->name,
+            'establishment_address' => $this->establishment_address,
+            'outlet_address' => $this->outlet_address,
+            'gst_number' => $this->gst_number,
+            'gst_certificate_url' => $this->gst_certificate ? asset('storage/' . $this->gst_certificate) : null,
+            'created_at' => $this->created_at->toDateTimeString(),
+        ];
+    }
+}

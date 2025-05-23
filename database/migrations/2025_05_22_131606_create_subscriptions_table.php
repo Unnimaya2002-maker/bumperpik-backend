@@ -24,6 +24,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::table('vendors', function (Blueprint $table) {
+            $table->dropForeign(['subscription_id']);
+        });
+
         Schema::dropIfExists('subscriptions');
     }
 };

@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreVendorProfileRequest;
 use App\Http\Requests\StoreVendorRequest;
 use App\Http\Requests\VendorResendOtpRequest;
+use App\Http\Requests\VendorSelectSubscriptionRequest;
 use App\Http\Requests\VendorSendOtpRequest;
 use App\Http\Requests\VendorVerifyOtpRequest;
+use App\Http\Resources\VendorDetailsResource;
 use App\Http\Resources\VendorLoginResource;
 use App\Http\Resources\VendorRegisterResource;
 use App\Services\VendorAuthService;
@@ -85,6 +88,30 @@ class VendorAuthController extends Controller
         return response()->json([
             'code' => 200,
             'message' => $result['message']
+        ]);
+    }
+
+    public function selectSubscription(VendorSelectSubscriptionRequest $request)
+    {
+        $vendor = auth('vendor')->user();
+
+        $this->vendorAuthService->selectSubscription($vendor, $request->subscription_id);
+
+        return (new VendorDetailsResource($vendor))->additional([
+            'code' => 200,
+            'message' => 'Subscription selected successfully'
+        ]);
+    }
+
+    public function registrationConfirm(StoreVendorProfileRequest $request)
+    {
+        $vendor = auth('vendor')->user();
+        $vendor = $this->vendorAuthService->updateProfile($vendor, $request->validated());
+        auth('vendor')->logout();
+
+        return (new VendorDetailsResource($vendor))->additional([
+            'code' => 200,
+            'message' => 'Vendor Registration has been completed successfully'
         ]);
     }
 }

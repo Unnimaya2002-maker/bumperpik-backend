@@ -67,6 +67,7 @@
                                         <th>Establishment Name</th>
                                         <th>Phone Number</th>
                                         <th>Email</th>
+                                        <th>Subscription</th>
                                         @can('vendor edit')
                                             <th>Status</th>
                                             <th>Approval</th>
@@ -80,6 +81,7 @@
                                             <td>{{ $vendor->establishment_name }}</td>
                                             <td>{{ $vendor->phone_number }}</td>
                                             <td>{{ $vendor->email }}</td>
+                                            <td>{{ $vendor->subscription->name ?? 'N/A' }}</td>
                                             @can('vendor edit')
                                                 <td>
                                                     <form method="POST" action="{{ route('vendor.status-update') }}">
@@ -158,6 +160,14 @@
                                                                                 <tr>
                                                                                     <th scope="col">GST Certificate</th>
                                                                                     <td scope="col">{{ $vendor->gst_certificate }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th scope="col">Category</th>
+                                                                                    <td scope="col">{{ $vendor->category->name ?? 'N/A' }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th scope="col">Subscription</th>
+                                                                                    <td scope="col">{{ $vendor->subscription->name ?? 'N/A' }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Status</th>

@@ -4,23 +4,39 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\VendorAuthController;
 use App\Http\Controllers\Api\CustomerAuthController;
+use App\Http\Controllers\Api\VendorController;
 use Illuminate\Support\Facades\Route;
-
-// Customer Auth
-Route::post('/customer/send-otp', [CustomerAuthController::class, 'sendOtp']);
-Route::post('/customer/resend-otp', [CustomerAuthController::class, 'resendOtp']);
-Route::post('/customer/verify-otp', [CustomerAuthController::class, 'verifyOtp']);
-Route::get('/customer/google/redirect', [CustomerAuthController::class, 'redirectToGoogle']);
-Route::get('/customer/google/callback', [CustomerAuthController::class, 'handleGoogleCallback']);
-
-// Vendor Auth
-Route::post('/vendor/register', [VendorAuthController::class, 'store']);
-Route::post('/vendor/send-otp', [VendorAuthController::class, 'sendOtp']);
-Route::post('/vendor/resend-otp', [VendorAuthController::class, 'resendOtp']);
-Route::post('/vendor/verify-otp', [VendorAuthController::class, 'verifyOtp']);
 
 // Categories
 Route::get('/categories', [CategoryController::class, 'index']);
 
-// Categories
+// Subscriptions
 Route::get('/subscriptions', [SubscriptionController::class, 'index']);
+
+Route::prefix('vendor')->group(function () {
+
+    // Vendor Auth
+    Route::post('/register', [VendorAuthController::class, 'store']);
+    Route::post('/send-otp', [VendorAuthController::class, 'sendOtp']);
+    Route::post('/resend-otp', [VendorAuthController::class, 'resendOtp']);
+    Route::post('/verify-otp', [VendorAuthController::class, 'verifyOtp']);
+
+    Route::middleware('auth:vendor')->group(function () {
+        Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
+        Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
+    });
+});
+
+Route::prefix('customer')->group(function () {
+
+    // Customer Auth
+    Route::post('/send-otp', [CustomerAuthController::class, 'sendOtp']);
+    Route::post('/resend-otp', [CustomerAuthController::class, 'resendOtp']);
+    Route::post('/verify-otp', [CustomerAuthController::class, 'verifyOtp']);
+    Route::get('/google/redirect', [CustomerAuthController::class, 'redirectToGoogle']);
+    Route::get('/google/callback', [CustomerAuthController::class, 'handleGoogleCallback']);
+
+    Route::middleware('auth:customer')->group(function () {
+
+    });
+});

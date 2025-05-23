@@ -9,11 +9,12 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 class Vendor extends Authenticatable implements JWTSubject
 {
     protected $fillable = [
+        'subscription_id',
         'establishment_name',
         'brand_name',
         'phone_number',
         'email',
-        'category',
+        'category_id',
         'establishment_address',
         'outlet_address',
         'gst_number',
@@ -30,4 +31,15 @@ class Vendor extends Authenticatable implements JWTSubject
     {
         return [];
     }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function subscription()
+    {
+        return $this->belongsTo(Subscription::class);
+    }
+
 }

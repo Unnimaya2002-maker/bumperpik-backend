@@ -63,4 +63,18 @@ class VendorAuthService
             'message' => 'OTP resent successfully!'
         ];
     }
+
+    public function selectSubscription($vendor, $subscriptionId)
+    {
+        $vendor->subscription_id = $subscriptionId;
+        $vendor->save();
+
+        return $vendor;
+    }
+
+    public function updateProfile($vendor, array $data)
+    {
+        $vendor->update($data);
+        return $vendor;
+    }
 }
