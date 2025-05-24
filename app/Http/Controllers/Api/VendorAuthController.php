@@ -44,11 +44,12 @@ class VendorAuthController extends Controller
 
     public function sendOtp(VendorSendOtpRequest $request)
     {
-        $this->vendorAuthService->sendOtp($request->phone_number);
+        $isRegistered = $this->vendorAuthService->sendOtp($request->phone_number);
 
         return response()->json([
             'code' => 200,
-            'message' => 'OTP sent successfully!'
+            'is_registered' => $isRegistered ? 1 : 0,
+            'message' => 'OTP sent successfully!',
         ]);
     }
 
@@ -61,6 +62,14 @@ class VendorAuthController extends Controller
                 'code' => 422,
                 'message' => $result['message']
             ], 422);
+        }
+
+        if ($result['is_registered'] === 0) {
+            return response()->json([
+                'code' => 200,
+                'message' => 'OTP verified.',
+                'is_registered' => 0,
+            ], 200);
         }
 
         return (new VendorLoginResource($result['vendor']))->additional([

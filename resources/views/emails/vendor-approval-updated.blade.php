@@ -10,7 +10,7 @@
             <td align="center" style="padding: 20px 0;">
                 <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
                     <tr>
-                        <td style="background-color: #DB353F; padding: 20px; color: #ffffff; text-align: center; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                        <td style="background-color: #007bff; padding: 20px; color: #ffffff; text-align: center; border-top-left-radius: 8px; border-top-right-radius: 8px;">
                             <h2 style="margin: 0;">Vendor Approval Status Has Changed!</h2>
                         </td>
                     </tr>
@@ -22,7 +22,7 @@
                             <p><strong>{{ ucfirst($vendor->approval) }}</strong></p>
 
                             <p>If you have any questions, feel free to reach out to our support team at 
-                                <a href="mailto:support@example.com" style="color: #DB353F;">[Support Email]</a>.
+                                <a href="mailto:support@example.com" style="color: #007bff;">[Support Email]</a>.
                             </p>
 
                             <p>Best,<br><strong>Bumper</strong></p>

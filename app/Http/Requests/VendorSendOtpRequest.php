@@ -30,35 +30,32 @@ class VendorSendOtpRequest extends FormRequest
         ];
     }
 
-    public function prepareForValidation()
-    {
-        $phone = $this->input('phone_number');
+    // public function prepareForValidation()
+    // {
+    //     $phone = $this->input('phone_number');
 
-        if ($phone) {
-            $vendor = Vendor::where('phone_number', $phone)->first();
+    //     if ($phone) {
+    //         $vendor = Vendor::where('phone_number', $phone)->first();
 
-            if (!$vendor) {
-                abort(response()->json([
-                    'code' => 404,
-                    'message' => 'Vendor not found.',
-                ], 404));
-            }
+    //         if (!$vendor) {
+    //             return;
+    //         }
 
-            if ($vendor->status != 1) {
-                abort(response()->json([
-                    'code' => 403,
-                    'message' => 'Vendor account is inactive.',
-                ], 403));
-            }
+    //         if ($vendor->status != 1) {
+    //             abort(response()->json([
+    //                 'code' => 403,
+    //                 'message' => 'Vendor account is inactive.',
+    //             ], 403));
+    //         }
 
-            if (strtolower($vendor->approval) !== 'accepted') {
-                abort(response()->json([
-                    'code' => 403,
-                    'message' => "Your approval status is '{$vendor->approval}'.",
-                ], 403));
-            }
-        }
-    }
+    //         if (strtolower($vendor->approval) !== 'accepted') {
+    //             abort(response()->json([
+    //                 'code' => 403,
+    //                 'message' => "Your approval status is '{$vendor->approval}'.",
+    //             ], 403));
+    //         }
+    //     }
+    // }
 
     protected function failedAuthorization()
     {

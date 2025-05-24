@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('vendors', function (Blueprint $table) {
             $table->id();
-            $table->string('establishment_name');
-            $table->string('brand_name');
+            $table->string('establishment_name')->nullable();
+            $table->string('brand_name')->nullable();
             $table->string('phone_number');
-            $table->string('category');
-            $table->text('establishment_address');
-            $table->text('outlet_address');
+            $table->string('category')->nullable();
+            $table->text('establishment_address')->nullable();
+            $table->text('outlet_address')->nullable();
             $table->string('gst_number')->nullable();
             $table->string('gst_certificate')->nullable();
             $table->boolean('status')->default(true);

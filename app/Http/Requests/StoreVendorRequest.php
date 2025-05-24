@@ -18,7 +18,7 @@ class StoreVendorRequest extends FormRequest
         return [
             'establishment_name' => 'required|string|max:255',
             'brand_name' => 'required|string|max:255',
-            'phone_number' => 'required|string|regex:/^\+?[0-9]{10,15}$/|unique:vendors,phone_number',
+            'phone_number' => 'required|string|regex:/^\+?[0-9]{10,15}$/',
             'email' => 'required|email|max:255',
             'category_id' => 'required|exists:categories,id',
             'establishment_address' => 'required|string',

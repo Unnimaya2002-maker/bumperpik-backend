@@ -14,15 +14,20 @@ class VendorAuthService
             $data['gst_certificate'] = $data['gst_certificate']->store('gst-certificates', 'public');
         }
 
-        return Vendor::create($data);
+        return Vendor::updateOrCreate(
+            ['phone_number' => $data['phone_number']],
+            $data
+        );
     }
 
-    public function sendOtp(string $phone): void
+    public function sendOtp(string $phone): bool
     {
-        Vendor::firstOrCreate(['phone_number' => $phone]);
+        $vendor = Vendor::firstOrCreate(['phone_number' => $phone]);
 
         $otp = '1234';
         Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
+
+        return !empty($vendor->email);
     }
 
     public function verifyOtp(string $phone, string $otp): array
@@ -31,6 +36,17 @@ class VendorAuthService
 
         if (!$cachedOtp || $cachedOtp !== $otp) {
             return ['success' => false, 'message' => 'Invalid or expired OTP'];
+        }
+
+        $vendor = Vendor::where('phone_number', $phone)->first();
+
+        $isRegistered = !empty($vendor->email);
+
+        if (!$isRegistered) {
+            return [
+                'success' => true,
+                'is_registered' => 0,
+            ];
         }
 
         $vendor = Vendor::where('phone_number', $phone)->first();
