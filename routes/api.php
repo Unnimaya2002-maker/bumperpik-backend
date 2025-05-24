@@ -20,6 +20,7 @@ Route::prefix('vendor')->group(function () {
     Route::post('/send-otp', [VendorAuthController::class, 'sendOtp']);
     Route::post('/resend-otp', [VendorAuthController::class, 'resendOtp']);
     Route::post('/verify-otp', [VendorAuthController::class, 'verifyOtp']);
+    Route::post('/google-auth', [VendorAuthController::class, 'verifyOtp']);
 
     Route::middleware('auth:vendor')->group(function () {
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);

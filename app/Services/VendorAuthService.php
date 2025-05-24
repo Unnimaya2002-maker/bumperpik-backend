@@ -41,15 +41,7 @@ class VendorAuthService
         $vendor = Vendor::where('phone_number', $phone)->first();
 
         $isRegistered = !empty($vendor->email);
-
-        if (!$isRegistered) {
-            return [
-                'success' => true,
-                'is_registered' => 0,
-            ];
-        }
-
-        $vendor = Vendor::where('phone_number', $phone)->first();
+        $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
 
         $token = auth('vendor')->login($vendor);
 
@@ -57,6 +49,8 @@ class VendorAuthService
             'success' => true,
             'vendor' => $vendor,
             'token' => $token,
+            'is_registered' => $isRegistered ? 1 : 0,
+            'is_approved' => $isApproved,
         ];
     }
 

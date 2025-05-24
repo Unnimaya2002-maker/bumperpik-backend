@@ -64,17 +64,11 @@ class VendorAuthController extends Controller
             ], 422);
         }
 
-        if ($result['is_registered'] === 0) {
-            return response()->json([
-                'code' => 200,
-                'message' => 'OTP verified.',
-                'is_registered' => 0,
-            ], 200);
-        }
-
         return (new VendorLoginResource($result['vendor']))->additional([
             'code' => 200,
             'message' => 'Login successful',
+            'is_registered' => $result['is_registered'],
+            'is_approved' => $result['is_approved'],
             'meta' => [
                 'token' => $result['token'],
                 'token_type' => 'bearer',
@@ -120,7 +114,7 @@ class VendorAuthController extends Controller
 
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
-            'message' => 'Vendor Registration has been completed successfully'
+            'message' => 'Vendor Registration has been completed successfully!'
         ]);
     }
 }

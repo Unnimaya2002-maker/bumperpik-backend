@@ -16,7 +16,6 @@ class VendorLoginResource extends JsonResource
     {
         return [
             'vendor_id' => $this->id,
-            'phone_number' => $this->phone_number,
         ];
     }
 }
