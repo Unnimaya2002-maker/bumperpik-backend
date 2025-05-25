@@ -20,7 +20,7 @@ Route::prefix('vendor')->group(function () {
     Route::post('/send-otp', [VendorAuthController::class, 'sendOtp']);
     Route::post('/resend-otp', [VendorAuthController::class, 'resendOtp']);
     Route::post('/verify-otp', [VendorAuthController::class, 'verifyOtp']);
-    Route::post('/google-auth', [VendorAuthController::class, 'verifyOtp']);
+    Route::post('/auth-google', [VendorAuthController::class, 'authGoogle']);
 
     Route::middleware('auth:vendor')->group(function () {
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
@@ -34,8 +34,7 @@ Route::prefix('customer')->group(function () {
     Route::post('/send-otp', [CustomerAuthController::class, 'sendOtp']);
     Route::post('/resend-otp', [CustomerAuthController::class, 'resendOtp']);
     Route::post('/verify-otp', [CustomerAuthController::class, 'verifyOtp']);
-    Route::get('/google/redirect', [CustomerAuthController::class, 'redirectToGoogle']);
-    Route::get('/google/callback', [CustomerAuthController::class, 'handleGoogleCallback']);
+    Route::post('/auth-google', [CustomerAuthController::class, 'authGoogle']);
 
     Route::middleware('auth:customer')->group(function () {
 

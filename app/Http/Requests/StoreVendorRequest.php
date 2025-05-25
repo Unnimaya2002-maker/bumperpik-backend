@@ -24,7 +24,7 @@ class StoreVendorRequest extends FormRequest
             'establishment_address' => 'required|string',
             'outlet_address' => 'required|string',
             'gst_number' => 'nullable|string|max:50',
-            'gst_certificate' => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
+            'gst_certificate' => 'nullable|image|mimes:jpg,jpeg,png,pdf|max:10240',
         ];
     }
 

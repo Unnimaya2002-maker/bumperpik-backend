@@ -20,14 +20,21 @@ class VendorAuthService
         );
     }
 
-    public function sendOtp(string $phone): bool
+    public function sendOtp(string $phone): array
     {
         $vendor = Vendor::firstOrCreate(['phone_number' => $phone]);
 
         $otp = '1234';
         Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
 
-        return !empty($vendor->email);
+        $isRegistered = !empty($vendor->establishment_name);
+        $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
+
+        return [
+            'success' => true,
+            'is_registered' => $isRegistered ? 1 : 0,
+            'is_approved' => $isApproved,
+        ];
     }
 
     public function verifyOtp(string $phone, string $otp): array
@@ -40,7 +47,7 @@ class VendorAuthService
 
         $vendor = Vendor::where('phone_number', $phone)->first();
 
-        $isRegistered = !empty($vendor->email);
+        $isRegistered = !empty($vendor->establishment_name);
         $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
 
         $token = auth('vendor')->login($vendor);
@@ -86,5 +93,23 @@ class VendorAuthService
     {
         $vendor->update($data);
         return $vendor;
+    }
+
+    public function handleGoogleLogin($email): array
+    {
+        $vendor = Vendor::firstOrCreate(['email' => $email]);
+
+        $isRegistered = !empty($vendor->establishment_name);
+        $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
+
+        $token = auth('vendor')->login($vendor);
+
+        return [
+            'success' => true,
+            'customer' => $vendor,
+            'token' => $token,
+            'is_registered' => $isRegistered ? 1 : 0,
+            'is_approved' => $isApproved,
+        ];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\GoogleAuthRequest;
 use App\Http\Requests\StoreVendorProfileRequest;
 use App\Http\Requests\StoreVendorRequest;
 use App\Http\Requests\VendorResendOtpRequest;
@@ -44,11 +45,12 @@ class VendorAuthController extends Controller
 
     public function sendOtp(VendorSendOtpRequest $request)
     {
-        $isRegistered = $this->vendorAuthService->sendOtp($request->phone_number);
+        $result = $this->vendorAuthService->sendOtp($request->phone_number);
 
         return response()->json([
             'code' => 200,
-            'is_registered' => $isRegistered ? 1 : 0,
+            'is_registered' => $result['is_registered'],
+            'is_approved' => $result['is_approved'],
             'message' => 'OTP sent successfully!',
         ]);
     }
@@ -83,7 +85,7 @@ class VendorAuthController extends Controller
 
         if (!$result['success']) {
             return response()->json([
-                'code' => 429, // Too Many Requests (rate limiting use case)
+                'code' => 429,
                 'message' => $result['message']
             ], 429);
         }
@@ -115,6 +117,18 @@ class VendorAuthController extends Controller
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
             'message' => 'Vendor Registration has been completed successfully!'
+        ]);
+    }
+
+    public function authGoogle(GoogleAuthRequest $request){
+
+        $result = $this->vendorAuthService->handleGoogleLogin($request->email);
+
+        return response()->json([
+            'code' => 200,
+            'is_registered' => $result['is_registered'],
+            'is_approved' => $result['is_approved'],
+            'message' => 'Login successfully!',
         ]);
     }
 }

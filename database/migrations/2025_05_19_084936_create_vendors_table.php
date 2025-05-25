@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('establishment_name')->nullable();
             $table->string('brand_name')->nullable();
-            $table->string('phone_number');
+            $table->string('phone_number')->nullable();
             $table->string('category')->nullable();
             $table->text('establishment_address')->nullable();
             $table->text('outlet_address')->nullable();

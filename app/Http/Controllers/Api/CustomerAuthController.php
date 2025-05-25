@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomerSendOtpRequest;
 use App\Http\Requests\CustomerVerifyOtpRequest;
 use App\Http\Requests\CustomerResendOtpRequest;
+use App\Http\Requests\GoogleAuthRequest;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Resources\CustomerResource;
 use App\Services\CustomerAuthService;
@@ -68,22 +69,9 @@ class CustomerAuthController extends Controller
         ]);
     }
 
-    public function redirectToGoogle()
+    public function authGoogle(GoogleAuthRequest $request)
     {
-        return Socialite::driver('google')->stateless()->redirect();
-    }
-
-    public function handleGoogleCallback()
-    {
-        $result = $this->service->handleGoogleLogin();
-
-        if (!$result['success']) {
-            return response()->json([
-                'code' => 500,
-                'message' => $result['message'],
-                'error' => config('app.debug') ? $result['error'] : null
-            ], 500);
-        }
+        $result = $this->service->handleGoogleLogin($request->email);
 
         return (new CustomerResource($result['customer']))->additional([
             'code' => 200,

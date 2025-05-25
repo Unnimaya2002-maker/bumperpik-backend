@@ -64,29 +64,16 @@ class CustomerAuthService
         ];
     }
 
-    public function handleGoogleLogin(): array
+    public function handleGoogleLogin($email): array
     {
-        try {
-            $googleUser = Socialite::driver('google')->stateless()->user();
+        $customer = Customer::firstOrCreate(['email' => $email]);
 
-            $customer = Customer::firstOrCreate(
-                ['email' => $googleUser->getEmail()],
-                ['phone_number' => null]
-            );
+        $token = auth('customer')->login($customer);
 
-            $token = auth('customer')->login($customer);
-
-            return [
-                'success' => true,
-                'customer' => $customer,
-                'token' => $token
-            ];
-        } catch (\Exception $e) {
-            return [
-                'success' => false,
-                'message' => 'Google login failed',
-                'error' => $e->getMessage()
-            ];
-        }
+        return [
+            'success' => true,
+            'customer' => $customer,
+            'token' => $token
+        ];
     }
 }
