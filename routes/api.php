@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\VendorAuthController;
 use App\Http\Controllers\Api\CustomerAuthController;
@@ -25,6 +26,9 @@ Route::prefix('vendor')->group(function () {
     Route::middleware('auth:vendor')->group(function () {
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
+
+        // Offers
+        Route::post('/offers-store', [OfferController::class, 'store']);
     });
 });
 

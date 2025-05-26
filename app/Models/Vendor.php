@@ -41,5 +41,4 @@ class Vendor extends Authenticatable implements JWTSubject
     {
         return $this->belongsTo(Subscription::class);
     }
-
 }

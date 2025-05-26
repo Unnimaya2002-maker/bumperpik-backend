@@ -24,7 +24,7 @@ class VendorRegisterResource extends JsonResource
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
-            'gst_certificate_url' => $this->gst_certificate ? asset('storage/' . $this->gst_certificate) : null,
+            'gst_certificate_url' => $this->gst_certificate ?? null,
             'created_at' => $this->created_at,
             'message' => 'Vendor added successfully!',
             'code' => '201'
