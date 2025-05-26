@@ -66,7 +66,7 @@ class VendorAuthController extends Controller
             ], 422);
         }
 
-        return (new VendorLoginResource($result['vendor']))->additional([
+        return (new VendorLoginResource($result['vendor'], $result['is_registered']))->additional([
             'code' => 200,
             'message' => 'Login successful',
             'is_registered' => $result['is_registered'],
