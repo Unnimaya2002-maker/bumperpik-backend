@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreOfferRequest;
+use App\Models\Offer;
 use Illuminate\Http\Request;
 use App\Services\OfferService;
+use App\Http\Controllers\Controller;
 use App\Http\Resources\OfferResource;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\StoreOfferRequest;
 
 class OfferController extends Controller
 {
@@ -28,5 +30,55 @@ class OfferController extends Controller
             'message' => 'Offer created successfully',
             'data' => new OfferResource($offer),
         ], 201);
+    }
+
+    public function show($id)
+    {
+        $offer = Offer::with('media')->findOrFail($id);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Offer fetched successfully',
+            'data' => new OfferResource($offer),
+        ]);
+    }
+
+    public function update(StoreOfferRequest $request, $id)
+    {
+        $offer = Offer::with('media')->findOrFail($id);
+
+        $data = $request->validated();
+
+        $offer = $this->service->update($offer, $data, $request->file('media') ?? [], $request->file('brand_logo'));
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Offer updated successfully',
+            'data' => new OfferResource($offer),
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        $offer = Offer::with('media')->findOrFail($id);
+
+        // Delete brand logo from S3
+        if ($offer->brand_logo && Storage::disk('s3')->exists($offer->brand_logo)) {
+            Storage::disk('s3')->delete($offer->brand_logo);
+        }
+
+        // Delete media files from S3
+        foreach ($offer->media as $media) {
+            if (Storage::disk('s3')->exists($media->file_path)) {
+                Storage::disk('s3')->delete($media->file_path);
+            }
+        }
+
+        $offer->delete();
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Offer deleted successfully',
+        ]);
     }
 }

@@ -25,6 +25,7 @@ return new class extends Migration
             $table->text('terms');
             $table->date('start_date');
             $table->date('end_date')->nullable();
+            $table->enum('approval', ['Pending', 'Accepted', 'Rejected'])->default('Pending');
             $table->timestamps();
         });
     }
