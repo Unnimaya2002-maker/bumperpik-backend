@@ -19,6 +19,7 @@ class Offer extends Model
         'terms',
         'start_date',
         'end_date',
+        'approval',
     ];
 
     /**

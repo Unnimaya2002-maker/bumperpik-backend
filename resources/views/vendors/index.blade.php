@@ -84,7 +84,7 @@
                                             <td>{{ $vendor->subscription->name ?? 'N/A' }}</td>
                                             @can('vendor edit')
                                                 <td>
-                                                    <form method="POST" action="{{ route('vendor.status-update') }}">
+                                                    <form method="POST" action="{{ route('vendors.status-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="vendor_id" value="{{ $vendor->id }}">
                                                         <div class="form-check form-check-md form-switch">
@@ -95,7 +95,7 @@
                                                     </form>
                                                 </td>
                                                 <td>
-                                                    <form method="POST" action="{{ route('vendor.approval-update') }}">
+                                                    <form method="POST" action="{{ route('vendors.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="vendor_id" value="{{ $vendor->id }}">
                                                         <select name="approval" id="approval" class="form-select" onchange="this.form.submit()">

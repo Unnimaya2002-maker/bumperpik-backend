@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Offer;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OfferApprovalUpdated;
+use Illuminate\Support\Facades\Storage;
+
+class OfferController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('can:offer list')->only('index');
+        $this->middleware('can:offer edit')->only(['approvalUpdate']);
+        $this->middleware('can:offer delete')->only('destroy');
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $offers = Offer::all();
+        return view('offers.index', compact('offers'));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Offer $offer)
+    {
+        if ($offer->brand_logo && Storage::disk('s3')->exists($offer->brand_logo)) {
+            Storage::disk('s3')->delete($offer->brand_logo);
+        }
+
+        foreach ($offer->media as $media) {
+            if (Storage::disk('s3')->exists($media->file_path)) {
+                Storage::disk('s3')->delete($media->file_path);
+            }
+        }
+
+        $offer->delete();
+        return redirect()->back()->with('message', '');
+    }
+
+    /**
+     * Update status of the specified resource from resource.
+     */
+    public function approvalUpdate(Request $request)
+    {
+        $offer = Offer::findOrFail($request->offer_id);
+        $offer->approval = $request->approval;
+        $offer->save();
+
+        $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+
+        if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {
+            Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer, $reason));
+        }
+
+        return back()->with('success', 'Offer approval updated successfully.');
+    }
+}

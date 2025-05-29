@@ -7,9 +7,18 @@ use App\Models\Vendor;
 use Illuminate\Http\Request;
 use App\Mail\VendorStatusChanged;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 class VendorController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('can:vendor list')->only('index');
+        $this->middleware('can:vendor edit')->only(['statusUpdate', 'approvalUpdate']);
+        $this->middleware('can:vendor delete')->only('destroy');
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -20,50 +29,13 @@ class VendorController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
      * Remove the specified resource from storage.
      */
     public function destroy(Vendor $vendor)
     {
+        if ($vendor->gst_certificate && Storage::disk('s3')->exists($vendor->gst_certificate)) {
+            Storage::disk('s3')->delete($vendor->gst_certificate);
+        }
         $vendor->delete();
         return redirect()->back()->with('success', 'Vendor deleted successfully!');
     }

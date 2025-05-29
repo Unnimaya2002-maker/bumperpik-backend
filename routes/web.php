@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OfferController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\VendorController;
@@ -12,6 +13,11 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Offers
+    Route::get('/offers', [OfferController::class, 'index'])->name('offers.index')->middleware('can:offer list');
+    Route::delete('/offers/{offer}', [OfferController::class, 'destroy'])->name('offers.destroy')->middleware('can:offer delete');
+    Route::post('/offers/approval-update', [OfferController::class, 'approvalUpdate'])->name('offers.approval-update')->middleware('can:offer edit');
 
     // Categories
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index')->middleware('can:category list');
@@ -39,8 +45,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/vendors/{vendor}/edit', [VendorController::class, 'edit'])->name('vendors.edit')->middleware('can:vendor edit');
     Route::put('/vendors/{vendor}', [VendorController::class, 'update'])->name('vendors.update')->middleware('can:vendor edit');
     Route::delete('/vendors/{vendor}', [VendorController::class, 'destroy'])->name('vendors.destroy')->middleware('can:vendor delete');
-    Route::post('/vendors/status-update', [VendorController::class, 'statusUpdate'])->name('vendor.status-update')->middleware('can:vendor edit');
-    Route::post('/vendors/approval-update', [VendorController::class, 'approvalUpdate'])->name('vendor.approval-update')->middleware('can:vendor edit');
+    Route::post('/vendors/status-update', [VendorController::class, 'statusUpdate'])->name('vendors.status-update')->middleware('can:vendor edit');
+    Route::post('/vendors/approval-update', [VendorController::class, 'approvalUpdate'])->name('vendors.approval-update')->middleware('can:vendor edit');
 
     // Users
     Route::get('/users', [UserController::class, 'index'])->name('users.index')->middleware('can:user list');
@@ -59,5 +65,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/roles/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit')->middleware('can:role edit');
     Route::put('/roles/{role}', [RoleController::class, 'update'])->name('roles.update')->middleware('can:role edit');
     Route::delete('/roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy')->middleware('can:role delete');
+
+    // Mark All Notifications To Read
+    Route::get('/admin/notifications/mark-all-read', function () {
+        auth()->user()->unreadNotifications->markAsRead();
+        return back();
+    })->name('admin.notifications.markRead');
 
 });
