@@ -15,13 +15,15 @@ class OfferApprovalUpdated extends Mailable
     use Queueable, SerializesModels;
 
     public $offer;
+    public $reason;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(Offer $offer)
+    public function __construct(Offer $offer, $reason = null)
     {
         $this->offer = $offer;
+        $this->reason = $reason;
     }
 
     /**
@@ -41,7 +43,10 @@ class OfferApprovalUpdated extends Mailable
     {
         return new Content(
             view: 'emails.offer-approval-updated',
-            with: ['offer' => $this->offer],
+            with: [
+                'offer' => $this->offer,
+                'reason' => $this->reason
+            ],
         );
     }
 

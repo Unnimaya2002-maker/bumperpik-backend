@@ -55,8 +55,10 @@ class OfferController extends Controller
         $offer->approval = $request->approval;
         $offer->save();
 
-        if (!empty($offer->vendor->email)) {
-            Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer));
+        $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+
+        if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {
+            Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer, $reason));
         }
 
         return back()->with('success', 'Offer approval updated successfully.');

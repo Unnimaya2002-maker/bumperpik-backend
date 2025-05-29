@@ -66,4 +66,10 @@ Route::middleware('auth')->group(function () {
     Route::put('/roles/{role}', [RoleController::class, 'update'])->name('roles.update')->middleware('can:role edit');
     Route::delete('/roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy')->middleware('can:role delete');
 
+    // Mark All Notifications To Read
+    Route::get('/admin/notifications/mark-all-read', function () {
+        auth()->user()->unreadNotifications->markAsRead();
+        return back();
+    })->name('admin.notifications.markRead');
+
 });

@@ -80,12 +80,32 @@
                                                     <form method="POST" action="{{ route('offers.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="offer_id" value="{{ $offer->id }}">
-                                                        <select name="approval" id="approval" class="form-select" onchange="this.form.submit()">
+                                                        <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $offer->id }}">
+                                                        
+                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $offer->id }}">
                                                             <option value="Pending" {{ $offer->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="Accepted" {{ $offer->approval == 'Accepted' ? 'selected' : '' }}>Accepted</option>
                                                             <option value="Rejected" {{ $offer->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                                                         </select>
                                                     </form>
+                                                    <!-- Modal -->
+                                                    <div class="modal fade" id="rejectionModal-{{ $offer->id }}" tabindex="-1" aria-labelledby="rejectionModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Rejection Reason</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <textarea id="rejectionModalTextarea-{{ $offer->id }}" class="form-control" rows="4" placeholder="Enter reason for rejection..."></textarea>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                                    <button type="button" class="btn btn-danger" onclick="submitRejection({{ $offer->id }})">Submit</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             @endcan
                                             <td>
@@ -223,4 +243,38 @@
 @endsection
 
 @section('custom-js')
+    <script>
+        document.querySelectorAll('.approval-select').forEach(select => {
+            select.addEventListener('change', function () {
+                const offerId = this.dataset.offerId;
+                const selectedValue = this.value;
+
+                if (selectedValue === 'Rejected') {
+                    const modal = new bootstrap.Modal(document.getElementById('rejectionModal-' + offerId));
+                    modal.show();
+                    // Store temporarily selected "Rejected" in dataset for later
+                    this.dataset.pending = true;
+                    // Reset textarea
+                    document.getElementById('rejectionModalTextarea-' + offerId).value = '';
+                } else {
+                    // Directly submit form for Accepted or Pending
+                    this.closest('form').submit();
+                }
+            });
+        });
+
+        function submitRejection(offerId) {
+            const reason = document.getElementById('rejectionModalTextarea-' + offerId).value.trim();
+            if (!reason) {
+                alert('Please enter a rejection reason.');
+                return;
+            }
+
+            // Set hidden input in form
+            document.getElementById('rejection_reason_' + offerId).value = reason;
+
+            // Submit the related form
+            document.querySelector(`select[data-offer-id="${offerId}"]`).closest('form').submit();
+        }
+    </script>
 @endsection

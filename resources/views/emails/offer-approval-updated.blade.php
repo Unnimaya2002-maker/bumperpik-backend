@@ -21,6 +21,10 @@
                             <p>Your offer approval status has been updated to:</p>
                             <p><strong>{{ ucfirst($offer->approval) }}</strong></p>
 
+                            @if($offer->approval === 'Rejected' && $reason)
+                                <p><strong>Rejection Reason:</strong> {{ $reason }}</p>
+                            @endif
+
                             <p>If you have any questions, feel free to reach out to our support team at 
                                 <a href="mailto:support@example.com" style="color: #DB353F;">[Support Email]</a>.
                             </p>
