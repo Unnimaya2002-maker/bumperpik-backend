@@ -25,7 +25,7 @@ class VendorAuthController extends Controller
         $this->vendorAuthService = $vendorAuthService;
     }
 
-    public function store(StoreVendorRequest $request)  
+    public function store(StoreVendorRequest $request)
     {
         $vendor = $this->vendorAuthService->create($request->validated());
 
@@ -35,6 +35,8 @@ class VendorAuthController extends Controller
             ->additional([
                 'code' => 201,
                 'message' => 'Vendor added successfully!',
+                'is_registered' => 1,
+                'is_approved' => 0,
                 'meta' => [
                     'token' => $token,
                     'token_type' => 'bearer',
