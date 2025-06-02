@@ -84,7 +84,7 @@
                                                         
                                                         <select name="approval" class="form-select approval-select" data-offer-id="{{ $offer->id }}">
                                                             <option value="Pending" {{ $offer->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
-                                                            <option value="Accepted" {{ $offer->approval == 'Accepted' ? 'selected' : '' }}>Accepted</option>
+                                                            <option value="Accepted" {{ $offer->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
                                                             <option value="Rejected" {{ $offer->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                                                         </select>
                                                     </form>

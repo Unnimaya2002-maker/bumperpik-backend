@@ -100,7 +100,7 @@
                                                         <input type="hidden" name="vendor_id" value="{{ $vendor->id }}">
                                                         <select name="approval" id="approval" class="form-select" onchange="this.form.submit()">
                                                             <option value="Pending" {{ $vendor->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
-                                                            <option value="Accepted" {{ $vendor->approval == 'Accepted' ? 'selected' : '' }}>Accepted</option>
+                                                            <option value="Accepted" {{ $vendor->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
                                                             <option value="Rejected" {{ $vendor->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                                                         </select>
                                                     </form>
