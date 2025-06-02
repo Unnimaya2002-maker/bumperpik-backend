@@ -15,7 +15,7 @@ class VendorRegisterResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'vendor_id' => $this->id,
             'establishment_name' => $this->establishment_name,
             'brand_name' => $this->brand_name,
             'phone_number' => $this->phone_number,
@@ -25,9 +25,7 @@ class VendorRegisterResource extends JsonResource
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
             'gst_certificate_url' => $this->gst_certificate ?? null,
-            'created_at' => $this->created_at,
-            'message' => 'Vendor added successfully!',
-            'code' => '201'
+            'created_at' => $this->created_at->toDateTimeString(),
         ];
     }
 }

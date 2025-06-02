@@ -33,6 +33,8 @@ class VendorAuthController extends Controller
 
         return (new VendorRegisterResource($vendor))
             ->additional([
+                'code' => 201,
+                'message' => 'Vendor added successfully!',
                 'meta' => [
                     'token' => $token,
                     'token_type' => 'bearer',
@@ -124,11 +126,16 @@ class VendorAuthController extends Controller
 
         $result = $this->vendorAuthService->handleGoogleLogin($request->email);
 
-        return response()->json([
+        return (new VendorLoginResource($result['vendor'], $result['is_registered']))->additional([
             'code' => 200,
+            'message' => 'Login successfully with Google.',
             'is_registered' => $result['is_registered'],
             'is_approved' => $result['is_approved'],
-            'message' => 'Login successfully!',
+            'meta' => [
+                'token' => $result['token'],
+                'token_type' => 'bearer',
+                'expires_in' => auth('vendor')->factory()->getTTL() * 60,
+            ]
         ]);
     }
 }

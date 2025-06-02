@@ -27,13 +27,12 @@ class VendorLoginResource extends JsonResource
                 'brand_name' => $this->brand_name,
                 'phone_number' => $this->phone_number,
                 'email' => $this->email,
-                'category' => optional($this->category)->name,
-                'subscription' => optional($this->subscription)->name,
+                'category' => $this->category ?? null,
+                'subscription' => $this->subscription ?? null,
                 'establishment_address' => $this->establishment_address,
                 'outlet_address' => $this->outlet_address,
                 'gst_number' => $this->gst_number,
-                'gst_certificate' => $this->gst_certificate,
-                'approval' => $this->approval,
+                'gst_certificate_url' => $this->gst_certificate,
                 'created_at' => optional($this->created_at)->toDateTimeString(),
             ];
         }

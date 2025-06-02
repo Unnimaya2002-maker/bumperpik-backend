@@ -108,7 +108,7 @@ class VendorAuthService
 
         return [
             'success' => true,
-            'customer' => $vendor,
+            'vendor' => $vendor,
             'token' => $token,
             'is_registered' => $isRegistered ? 1 : 0,
             'is_approved' => $isApproved,
