@@ -93,4 +93,10 @@ class OfferService
             $media->delete();
         }
     }
+
+    public function softDelete(Offer $offer, string $reason): void
+    {
+        $offer->update(['deleted_reason' => $reason]);
+        $offer->delete();
+    }
 }

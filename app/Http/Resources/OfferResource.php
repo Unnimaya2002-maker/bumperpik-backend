@@ -17,6 +17,11 @@ class OfferResource extends JsonResource
     {
         $isExpired = $this->end_date && \Carbon\Carbon::parse($this->end_date)->isPast();
 
+        $now = \Carbon\Carbon::now();
+        $startDate = \Carbon\Carbon::parse($this->start_date);
+        $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date) : null;
+        $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
+
         return [
             'id' => $this->id,
             'vendor_id' => $this->vendor_id,
@@ -31,6 +36,7 @@ class OfferResource extends JsonResource
             'end_date' => $this->end_date,
             'approval' => $this->approval,
             'expire' => $isExpired,
+            'status' => $isActive ? 'active' : 'inactive',
             'media' => $this->media->map(function ($item) {
                 return [
                     'id' => $item->id,

@@ -34,7 +34,7 @@ Route::prefix('vendor')->group(function () {
         Route::post('/offers-store', [OfferController::class, 'store']);
         Route::get('/offers-show/{id}', [OfferController::class, 'show']);
         Route::post('/offers-update/{id}', [OfferController::class, 'update']);
-        Route::get('/offers-destroy/{id}', [OfferController::class, 'destroy']);
+        Route::post('/offers-destroy/{id}', [OfferController::class, 'destroy']);
         Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
     });
 });

@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Offer extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'vendor_id',
         'offer_template',
@@ -20,6 +23,8 @@ class Offer extends Model
         'start_date',
         'end_date',
         'approval',
+        'deleted_at',
+        'deleted_reason',
     ];
 
     /**

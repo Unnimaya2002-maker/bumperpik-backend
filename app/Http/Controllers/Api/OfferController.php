@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\DeleteOfferMediaRequest;
+use App\Http\Requests\DeleteOfferRequest;
 use App\Models\Offer;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -76,41 +77,21 @@ class OfferController extends Controller
         ]);
     }
 
-    public function destroy($id)
+    public function destroy(DeleteOfferRequest $request, $id)
     {
         $offer = Offer::with('media')->findOrFail($id);
 
-        // Delete brand logo from S3
-        if ($offer->brand_logo && Storage::disk('s3')->exists($offer->brand_logo)) {
-            Storage::disk('s3')->delete($offer->brand_logo);
-        }
+        $this->service->softDelete($offer, $request->validated()['deleted_reason']);
 
-        // Delete media files from S3
-        foreach ($offer->media as $media) {
-            if (Storage::disk('s3')->exists($media->file_path)) {
-                Storage::disk('s3')->delete($media->file_path);
-            }
-        }
-
+        // Notify admins
         User::role('admin')->get()->each(function ($admin) use ($offer) {
             $admin->notify(new VendorOfferModified($offer, 'deleted'));
         });
 
-        $offer->delete();
-
         return response()->json([
             'code' => 200,
-            'message' => 'Offer deleted successfully',
+            'message' => 'Offer soft-deleted successfully with reason.',
         ]);
     }
 
-    public function deleteMultipleMedia(DeleteOfferMediaRequest $request)
-    {
-        $this->service->deleteMultipleMedia($request->validated()['media_ids']);
-
-        return response()->json([
-            'code' => 200,
-            'message' => 'Selected media files deleted successfully.',
-        ]);
-    }
 }
