@@ -22,7 +22,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::latest()->paginate(10);
+        $categories = Category::with('children')->whereNull('parent_id')->latest()->get();
         return view('categories.index', compact('categories'));
     }
 
@@ -41,13 +41,27 @@ class CategoryController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:categories,slug',
+            'subcategories.*.name' => 'nullable|string|max:255',
+            'subcategories.*.slug' => 'nullable|string|max:255|unique:categories,slug',
         ]);
 
-        Category::create([
+        $category = Category::create([
             'name' => $request->name,
-            'slug' => $request->slug ?? null,
+            'slug' => $request->slug,
         ]);
+
+        if ($request->has('subcategories')) {
+            foreach ($request->subcategories as $sub) {
+                if (!empty($sub['name'])) {
+                    Category::create([
+                        'name' => $sub['name'],
+                        'slug' => $sub['slug'],
+                        'parent_id' => $category->id,
+                    ]);
+                }
+            }
+        }
 
         return redirect()->route('categories.index')->with('success', 'Category created.');
     }
@@ -75,15 +89,56 @@ class CategoryController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:categories,slug,' . $category->id,
+            'subcategories' => 'nullable|array',
+            'subcategories.*.name' => 'nullable|string|max:255',
         ]);
+
+        if ($request->has('subcategories')) {
+            foreach ($request->subcategories as $index => $sub) {
+                if (!empty($sub['slug'])) {
+                    $subId = Category::where('parent_id', $category->id)
+                        ->where('slug', $sub['slug'])
+                        ->first()?->id ?? 'NULL';
+
+                    $request->validate([
+                        "subcategories.$index.slug" => 'nullable|string|max:255|unique:categories,slug,' . $subId,
+                    ]);
+                }
+            }
+        }
 
         $category->update([
             'name' => $request->name,
             'slug' => $request->slug ?? null,
         ]);
 
-        return redirect()->route('categories.index')->with('success', 'Category updated.');
+        $submittedSubSlugs = collect($request->input('subcategories', []))->pluck('slug')->filter()->toArray();
+
+        $existingSubIds = $category->children->pluck('id', 'slug')->toArray();
+
+        $subSlugsToDelete = array_diff(array_keys($existingSubIds), $submittedSubSlugs);
+        if (!empty($subSlugsToDelete)) {
+            Category::whereIn('id', array_values(array_intersect_key($existingSubIds, array_flip($subSlugsToDelete))))
+                ->delete();
+        }
+
+        if ($request->has('subcategories')) {
+            foreach ($request->subcategories as $sub) {
+                if (!empty($sub['name'])) {
+                    Category::updateOrCreate(
+                        ['slug' => $sub['slug'], 'parent_id' => $category->id],
+                        [
+                            'name' => $sub['name'],
+                            'parent_id' => $category->id,
+                            'slug' => $sub['slug'],
+                        ]
+                    );
+                }
+            }
+        }
+
+        return redirect()->route('categories.index')->with('success', 'Category and subcategories updated!');
     }
 
     /**

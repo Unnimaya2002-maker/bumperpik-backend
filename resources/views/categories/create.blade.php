@@ -24,7 +24,8 @@
         @if(session('success'))
             <div class="alert alert-solid-success alert-dismissible fs-15 fade show mb-4">
                 {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i class="bi bi-x"></i></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i
+                        class="bi bi-x"></i></button>
             </div>
         @endif
 
@@ -36,7 +37,8 @@
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i class="bi bi-x"></i></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i
+                        class="bi bi-x"></i></button>
             </div>
         @endif
 
@@ -55,14 +57,44 @@
                             <div class="row mb-3">
                                 <div class="col-lg-6 col-md-6 col-sm-12">
                                     <label for="name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="name" name="name" placeholder="Write Category Name">
+                                    <input type="text" class="form-control" id="name" name="name"
+                                        placeholder="Write Category Name">
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-12">
                                     <label for="slug" class="form-label">Slug (optional)</label>
-                                    <input type="text" class="form-control" id="slug" name="slug" placeholder="Auto-generated if empty">
+                                    <input type="text" class="form-control" id="slug" name="slug"
+                                        placeholder="Auto-generated if empty">
+                                </div>
+                            </div>                            
+                            <div class="card shadow-none border-0 bg-light my-3">
+                                <div class="card-header py-2 d-flex align-items-center justify-content-between">
+                                    <h6 class="mb-0">Sub Categories</h6>
+                                    <button type="button" class="btn btn-secondary" id="add-subcategory">Add Subcategory</button>
                                 </div>
                             </div>
-                            <button class="btn btn-primary">Save</button>
+                            
+                            <div id="subcategories-container" class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Subcategory Name</th>
+                                            <th>Subcategory Slug (optional)</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="subcategory-rows">
+                                        <tr>
+                                            <td><input type="text" name="subcategories[0][name]" class="form-control"
+                                                    placeholder="Subcategory name"></td>
+                                            <td><input type="text" name="subcategories[0][slug]" class="form-control"
+                                                    placeholder="Optional"></td>
+                                            <td><button type="button"
+                                                    class="btn btn-danger btn-sm remove-subcategory">Remove</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn btn-primary mt-3">Save</button>
                         </form>
                     </div>
                 </div>
@@ -76,4 +108,23 @@
 @endsection
 
 @section('custom-js')
+    <script>
+        let subcategoryIndex = 1;
+
+        $('#add-subcategory').click(function () {
+            const row = `
+                    <tr>
+                        <td><input type="text" name="subcategories[${subcategoryIndex}][name]" class="form-control" placeholder="Subcategory name"></td>
+                        <td><input type="text" name="subcategories[${subcategoryIndex}][slug]" class="form-control" placeholder="Optional"></td>
+                        <td><button type="button" class="btn btn-danger btn-sm remove-subcategory">Remove</button></td>
+                    </tr>
+                `;
+            $('#subcategory-rows').append(row);
+            subcategoryIndex++;
+        });
+
+        $(document).on('click', '.remove-subcategory', function () {
+            $(this).closest('tr').remove();
+        });
+    </script>
 @endsection

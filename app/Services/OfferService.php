@@ -8,6 +8,11 @@ use Illuminate\Support\Facades\Storage;
 
 class OfferService
 {
+    public function getAll()
+    {
+        return Offer::with('media')->latest()->get();
+    }
+
     public function create(array $data, array $mediaFiles = [], $brandLogo = null): Offer
     {
         if ($brandLogo) {
@@ -35,7 +40,7 @@ class OfferService
         return $offer->load('media');
     }
 
-    public function update(Offer $offer, array $data, array $mediaFiles = [], $brandLogo = null): Offer
+    public function update(Offer $offer, array $data, array $mediaFiles = [], $brandLogo = null, array $deleteMediaIds = []): Offer
     {
         if ($brandLogo) {
             if ($offer->brand_logo && Storage::disk('s3')->exists($offer->brand_logo)) {
@@ -63,6 +68,29 @@ class OfferService
             ]);
         }
 
+        if (!empty($deleteMediaIds)) {
+            $mediaItems = OfferMedia::whereIn('id', $deleteMediaIds)->get();
+
+            foreach ($mediaItems as $media) {
+                if (Storage::disk('s3')->exists($media->file_path)) {
+                    Storage::disk('s3')->delete($media->file_path);
+                }
+                $media->delete();
+            }
+        }
+
         return $offer->fresh()->load('media');
+    }
+
+    public function deleteMultipleMedia(array $mediaIds): void
+    {
+        $mediaItems = OfferMedia::whereIn('id', $mediaIds)->get();
+
+        foreach ($mediaItems as $media) {
+            if (Storage::disk('s3')->exists($media->file_path)) {
+                Storage::disk('s3')->delete($media->file_path);
+            }
+            $media->delete();
+        }
     }
 }

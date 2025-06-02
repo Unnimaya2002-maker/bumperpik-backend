@@ -15,6 +15,8 @@ class OfferResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $isExpired = $this->end_date && \Carbon\Carbon::parse($this->end_date)->isPast();
+
         return [
             'id' => $this->id,
             'vendor_id' => $this->vendor_id,
@@ -27,8 +29,11 @@ class OfferResource extends JsonResource
             'terms' => $this->terms,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
+            'approval' => $this->approval,
+            'expire' => $isExpired,
             'media' => $this->media->map(function ($item) {
                 return [
+                    'id' => $item->id,
                     'type' => $item->type,
                     'url' => Storage::disk('s3')->url($item->file_path),
                 ];
