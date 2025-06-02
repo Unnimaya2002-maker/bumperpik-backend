@@ -22,7 +22,8 @@
             </div>
             <div class="d-flex my-xl-auto right-content align-items-center">
                 <div class="mb-xl-0">
-                    <a type="button" href="{{ route('categories.create') }}" class="btn btn-primary"><i class="mdi mdi-plus"></i> Create</a>
+                    <a type="button" href="{{ route('categories.create') }}" class="btn btn-primary"><i
+                            class="mdi mdi-plus"></i> Create</a>
                 </div>
             </div>
         </div>
@@ -31,7 +32,8 @@
         @if(session('success'))
             <div class="alert alert-solid-success alert-dismissible fs-15 fade show mb-4">
                 {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i class="bi bi-x"></i></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i
+                        class="bi bi-x"></i></button>
             </div>
         @endif
 
@@ -43,7 +45,8 @@
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i class="bi bi-x"></i></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><i
+                        class="bi bi-x"></i></button>
             </div>
         @endif
 
@@ -72,12 +75,43 @@
                                             <td>{{ $category->name }}</td>
                                             <td>{{ $category->slug }}</td>
                                             <td>
-                                                <a href="{{ route('categories.show', $category) }}" class="btn btn-sm btn-info btn-icon"><i class="ri-eye-line"></i></a>
-                                                <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-warning btn-icon"><i class="ri-edit-box-line"></i></a>
-                                                <form action="{{ route('categories.destroy', $category) }}" method="POST" style="display:inline;">
+                                                <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon" type="button"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#categoryViewModal-{{ $category->id }}"><i
+                                                        class="ri-eye-line"></i>
+                                                </a>
+                                                <div class="modal fade" id="categoryViewModal-{{ $category->id }}" tabindex="-1"
+                                                    aria-labelledby="categoryViewModalLabel-{{ $category->id }}"
+                                                    data-bs-keyboard="false" aria-hidden="true">
+                                                    <!-- Scrollable modal -->
+                                                    <div class="modal-dialog modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h6 class="modal-title"
+                                                                    id="categoryViewModalLabel-{{ $category->id }}">{{ $category->name }}
+                                                                </h6>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                    aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <ul class="list-group list-group-horizontal">
+                                                                    @foreach ($category->children as $children)
+                                                                        <li class="list-group-item">{{ $children->name }}</li>
+                                                                    @endforeach
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <a href="{{ route('categories.edit', $category) }}"
+                                                    class="btn btn-sm btn-warning btn-icon"><i class="ri-edit-box-line"></i></a>
+                                                <form action="{{ route('categories.destroy', $category) }}" method="POST"
+                                                    style="display:inline;">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button class="btn btn-sm btn-danger btn-icon" onclick="return confirm('Delete this category?')"><i class="ri-delete-bin-6-line"></i></button>
+                                                    <button class="btn btn-sm btn-danger btn-icon"
+                                                        onclick="return confirm('Delete this category?')"><i
+                                                            class="ri-delete-bin-6-line"></i></button>
                                                 </form>
                                             </td>
                                         </tr>

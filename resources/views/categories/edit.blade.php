@@ -63,7 +63,37 @@
                                     <input type="text" class="form-control" id="slug" name="slug" value="{{ old('slug', $category->slug) }}" placeholder="Auto-generated if empty">
                                 </div>
                             </div>
-                            <button class="btn btn-primary">Update</button>
+                            <div class="card shadow-none border-0 bg-light my-3">
+                                <div class="card-header py-2 d-flex align-items-center justify-content-between">
+                                    <h6 class="mb-0">Sub Categories</h6>
+                                    <button type="button" class="btn btn-secondary" id="add-subcategory">Add Subcategory</button>
+                                </div>
+                            </div>
+                            
+                            <div id="subcategories-container" class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Subcategory Name</th>
+                                            <th>Subcategory Slug (optional)</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="subcategory-rows">
+                                        @foreach ($category->children as $index => $sub)
+                                            <tr>
+                                                <td><input type="text" name="subcategories[{{ $index }}][name]" class="form-control"
+                                                        placeholder="Subcategory name" value="{{ $sub->name }}"></td>
+                                                <td><input type="text" name="subcategories[{{ $index }}][slug]" class="form-control"
+                                                        placeholder="Optional" value="{{ $sub->slug }}"></td>
+                                                <td><button type="button"
+                                                        class="btn btn-danger btn-sm remove-subcategory">Remove</button></td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn btn-primary mt-3">Update</button>
                         </form>
                     </div>
                 </div>
@@ -78,4 +108,23 @@
 @endsection
 
 @section('custom-js')
+    <script>
+        let subcategoryIndex = {{ $category->children->count() }};
+
+        $('#add-subcategory').click(function () {
+            const row = `
+                    <tr>
+                        <td><input type="text" name="subcategories[${subcategoryIndex}][name]" class="form-control" placeholder="Subcategory name"></td>
+                        <td><input type="text" name="subcategories[${subcategoryIndex}][slug]" class="form-control" placeholder="Optional"></td>
+                        <td><button type="button" class="btn btn-danger btn-sm remove-subcategory">Remove</button></td>
+                    </tr>
+                `;
+            $('#subcategory-rows').append(row);
+            subcategoryIndex++;
+        });
+
+        $(document).on('click', '.remove-subcategory', function () {
+            $(this).closest('tr').remove();
+        });
+    </script>
 @endsection

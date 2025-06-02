@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\DeleteOfferMediaRequest;
 use App\Models\Offer;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -19,6 +20,17 @@ class OfferController extends Controller
     public function __construct(OfferService $service)
     {
         $this->service = $service;
+    }
+
+    public function index(Request $request)
+    {
+        $offers = $this->service->getAll();
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Offers fetched successfully',
+            'data' => OfferResource::collection($offers),
+        ]);
     }
 
     public function store(StoreOfferRequest $request)
@@ -51,7 +63,7 @@ class OfferController extends Controller
 
         $data = $request->validated();
 
-        $offer = $this->service->update($offer, $data, $request->file('media') ?? [], $request->file('brand_logo'));
+        $offer = $this->service->update($offer, $data, $request->file('media') ?? [], $request->file('brand_logo'), $data['delete_media_ids'] ?? []);
 
         User::role('admin')->get()->each(function ($admin) use ($offer) {
             $admin->notify(new VendorOfferModified($offer, 'edited'));
@@ -89,6 +101,16 @@ class OfferController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Offer deleted successfully',
+        ]);
+    }
+
+    public function deleteMultipleMedia(DeleteOfferMediaRequest $request)
+    {
+        $this->service->deleteMultipleMedia($request->validated()['media_ids']);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Selected media files deleted successfully.',
         ]);
     }
 }

@@ -37,6 +37,8 @@ class StoreOfferRequest extends FormRequest
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:51200',
+            'delete_media_ids' => 'nullable|array',
+            'delete_media_ids.*' => 'integer|exists:offer_media,id',
         ];
     }
 
