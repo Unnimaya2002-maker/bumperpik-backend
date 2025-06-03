@@ -27,6 +27,7 @@ class OfferResource extends JsonResource
             'vendor_id' => $this->vendor_id,
             'title' => $this->title,
             'heading' => $this->heading,
+            'subheading' => $this->subheading,
             'discount' => $this->discount,
             'brand_name' => $this->brand_name,
             'brand_logo_url' => $this->brand_logo ? Storage::disk('s3')->url($this->brand_logo) : null,
@@ -35,6 +36,7 @@ class OfferResource extends JsonResource
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'approval' => $this->approval,
+            'quantity' => (int)$this->quantity,
             'expire' => $isExpired,
             'status' => $isActive ? 'active' : 'inactive',
             'media' => $this->media->map(function ($item) {
