@@ -14,6 +14,7 @@ class Offer extends Model
         'offer_template',
         'image_appearance',
         'heading',
+        'subheading',
         'discount',
         'brand_name',
         'brand_logo',
@@ -23,6 +24,7 @@ class Offer extends Model
         'start_date',
         'end_date',
         'approval',
+        'quantity',
         'deleted_at',
         'deleted_reason',
     ];

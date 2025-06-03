@@ -17,7 +17,7 @@ class VendorAuthService
         }
 
         return Vendor::updateOrCreate(
-            ['phone_number' => $data['phone_number']],
+            ['id' => $data['vendor_id']],
             $data
         );
     }
