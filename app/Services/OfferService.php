@@ -10,7 +10,7 @@ class OfferService
 {
     public function getAll()
     {
-        return Offer::with('media')->latest()->get();
+        return Offer::with('media')->where('vendor_id', auth('vendor')->id())->latest()->get();
     }
 
     public function create(array $data, array $mediaFiles = [], $brandLogo = null): Offer
