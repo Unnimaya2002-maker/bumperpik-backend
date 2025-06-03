@@ -23,8 +23,15 @@ class OfferController extends Controller
         $this->service = $service;
     }
 
-    public function index(Request $request)
+    public function index()
     {
+        if (!auth('vendor')->check()) {
+            return response()->json([
+                'code' => 401,
+                'message' => 'Unauthorized',
+            ], 401);
+        }
+        
         $offers = $this->service->getAll();
 
         return response()->json([
