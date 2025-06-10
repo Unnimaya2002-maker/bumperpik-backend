@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CategoryController extends Controller
 {
@@ -42,13 +43,19 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:categories,slug',
+            'image' => 'required|file|mimes:jpg,jpeg,png|max:2048',
             'subcategories.*.name' => 'nullable|string|max:255',
             'subcategories.*.slug' => 'nullable|string|max:255|unique:categories,slug',
         ]);
 
+        if ($request->has('image')) {
+            $image = Storage::disk('s3')->putFile('categories', $request->file('image'), 'public');
+        }
+
         $category = Category::create([
             'name' => $request->name,
             'slug' => $request->slug,
+            'image' => $image ?? null,
         ]);
 
         if ($request->has('subcategories')) {
@@ -90,9 +97,23 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:categories,slug,' . $category->id,
+            'image' => 'required|file|mimes:jpg,jpeg,png|max:2048',
             'subcategories' => 'nullable|array',
             'subcategories.*.name' => 'nullable|string|max:255',
         ]);
+
+        $category->name = $request->name;
+        $category->slug = $request->slug ?? null;
+
+        if ($request->has('image')) {
+            if ($category->image && Storage::disk('s3')->exists($category->image)) {
+                Storage::disk('s3')->delete($category->image);
+            }
+
+            $category->image = Storage::disk('s3')->putFile('categories', $request->file('image'), 'public');
+        }
+
+        $category->save();
 
         if ($request->has('subcategories')) {
             foreach ($request->subcategories as $index => $sub) {
@@ -107,11 +128,6 @@ class CategoryController extends Controller
                 }
             }
         }
-
-        $category->update([
-            'name' => $request->name,
-            'slug' => $request->slug ?? null,
-        ]);
 
         $submittedSubSlugs = collect($request->input('subcategories', []))->pluck('slug')->filter()->toArray();
 

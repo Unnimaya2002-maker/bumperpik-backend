@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\DeleteOfferMediaRequest;
 use App\Http\Requests\DeleteOfferRequest;
+use App\Http\Resources\CategoryResource;
 use App\Models\Offer;
 use App\Models\User;
+use App\Services\CategoryService;
 use Illuminate\Http\Request;
 use App\Services\OfferService;
 use App\Http\Controllers\Controller;
@@ -16,16 +18,18 @@ use App\Notifications\VendorOfferModified;
 
 class OfferController extends Controller
 {
-    protected $service;
+    protected $offerService;
+    protected $categoryService;
 
-    public function __construct(OfferService $service)
+    public function __construct(OfferService $offerService, CategoryService $categoryService)
     {
-        $this->service = $service;
+        $this->offerService = $offerService;
+        $this->categoryService = $categoryService;
     }
 
     public function index()
     {        
-        $offers = $this->service->getAll();
+        $offers = $this->offerService->getAll();
 
         return response()->json([
             'code' => 200,
@@ -38,7 +42,7 @@ class OfferController extends Controller
     {
         $data = $request->validated();
 
-        $offer = $this->service->create($data, $request->file('media') ?? [], $request->file('brand_logo'));
+        $offer = $this->offerService->create($data, $request->file('media') ?? [], $request->file('brand_logo'));
 
         return response()->json([
             'code' => 201,
@@ -64,7 +68,7 @@ class OfferController extends Controller
 
         $data = $request->validated();
 
-        $offer = $this->service->update($offer, $data, $request->file('media') ?? [], $request->file('brand_logo'), $data['delete_media_ids'] ?? []);
+        $offer = $this->offerService->update($offer, $data, $request->file('media') ?? [], $request->file('brand_logo'), $data['delete_media_ids'] ?? []);
 
         User::role('admin')->get()->each(function ($admin) use ($offer) {
             $admin->notify(new VendorOfferModified($offer, 'edited'));
@@ -81,7 +85,7 @@ class OfferController extends Controller
     {
         $offer = Offer::with('media')->findOrFail($id);
 
-        $this->service->softDelete($offer, $request->validated()['deleted_reason']);
+        $this->offerService->softDelete($offer, $request->validated()['deleted_reason']);
 
         // Notify admins
         User::role('admin')->get()->each(function ($admin) use ($offer) {
@@ -96,12 +100,14 @@ class OfferController extends Controller
 
     public function customeroffers(){
 
-        $offers = $this->service->customerOffers();
+        $offers = $this->offerService->customerOffers();
+        $categories = $this->categoryService->getAll();
 
         return response()->json([
             'code' => 200,
-            'message' => 'Offers fetched successfully',
-            'data' => OfferResource::collection($offers),
+            'message' => 'Data fetched successfully',
+            'offers' => OfferResource::collection($offers),
+            'categories' => CategoryResource::collection($categories),
         ]);
     }
 
