@@ -24,14 +24,7 @@ class OfferController extends Controller
     }
 
     public function index()
-    {
-        if (!auth('vendor')->check()) {
-            return response()->json([
-                'code' => 401,
-                'message' => 'Unauthorized',
-            ], 401);
-        }
-        
+    {        
         $offers = $this->service->getAll();
 
         return response()->json([
@@ -98,6 +91,17 @@ class OfferController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Offer soft-deleted successfully with reason.',
+        ]);
+    }
+
+    public function customeroffers(){
+
+        $offers = $this->service->customerOffers();
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Offers fetched successfully',
+            'data' => OfferResource::collection($offers),
         ]);
     }
 
