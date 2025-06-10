@@ -8,6 +8,6 @@ class CategoryService
 {
     public function getAll()
     {
-        return Category::orderBy('id', 'asc')->get();
+        return Category::orderBy('id', 'asc')->whereNull('parent_id')->get();
     }
 }

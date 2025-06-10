@@ -50,17 +50,24 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <form method="POST" action="{{ route('categories.update', $category->id) }}">
+                        <form method="POST" action="{{ route('categories.update', $category->id) }}" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
                             <div class="row mb-3">
-                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="col-lg-4 col-md-6 col-sm-12">
                                     <label for="name" class="form-label">Name</label>
                                     <input type="text" class="form-control" id="name" name="name" value="{{ old('name', $category->name) }}" placeholder="Write Category Name">
                                 </div>
-                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="col-lg-4 col-md-6 col-sm-12">
                                     <label for="slug" class="form-label">Slug (optional)</label>
                                     <input type="text" class="form-control" id="slug" name="slug" value="{{ old('slug', $category->slug) }}" placeholder="Auto-generated if empty">
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <label for="image" class="form-label">Image</label>
+                                    <input type="file" class="form-control" id="image" name="image">
+                                    @if ($category->image)
+                                        <a href="{{ Storage::disk('s3')->url($category->image) }}" target="_blank" class="link-primary"><small>View Image</small></a>
+                                    @endif
                                 </div>
                             </div>
                             <div class="card shadow-none border-0 bg-light my-3">

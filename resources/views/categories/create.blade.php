@@ -52,20 +52,24 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <form method="POST" action="{{ route('categories.store') }}">
+                        <form method="POST" action="{{ route('categories.store') }}" enctype="multipart/form-data">
                             @csrf
                             <div class="row mb-3">
-                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="col-lg-4 col-md-6 col-sm-12">
                                     <label for="name" class="form-label">Name</label>
                                     <input type="text" class="form-control" id="name" name="name"
                                         placeholder="Write Category Name">
                                 </div>
-                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="col-lg-4 col-md-6 col-sm-12">
                                     <label for="slug" class="form-label">Slug (optional)</label>
                                     <input type="text" class="form-control" id="slug" name="slug"
                                         placeholder="Auto-generated if empty">
                                 </div>
-                            </div>                            
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <label for="image" class="form-label">Image</label>
+                                    <input type="file" class="form-control" id="image" name="image">
+                                </div>
+                            </div>
                             <div class="card shadow-none border-0 bg-light my-3">
                                 <div class="card-header py-2 d-flex align-items-center justify-content-between">
                                     <h6 class="mb-0">Sub Categories</h6>
