@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\OfferController;
+use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\VendorAuthController;
 use App\Http\Controllers\Api\CustomerAuthController;
@@ -13,9 +14,6 @@ Route::get('/categories', [CategoryController::class, 'index']);
 
 // Subscriptions
 Route::get('/subscriptions', [SubscriptionController::class, 'index']);
-
-// Offers
-Route::get('/offers', [OfferController::class, 'index']);
 
 Route::prefix('vendor')->group(function () {
 
@@ -31,6 +29,7 @@ Route::prefix('vendor')->group(function () {
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
 
         // Offers
+        Route::get('/offers', [OfferController::class, 'index']);
         Route::post('/offers-store', [OfferController::class, 'store']);
         Route::get('/offers-show/{id}', [OfferController::class, 'show']);
         Route::post('/offers-update/{id}', [OfferController::class, 'update']);
@@ -49,5 +48,11 @@ Route::prefix('customer')->group(function () {
 
     Route::middleware('auth:customer')->group(function () {
 
+        // Search
+        Route::post('/search', [SearchController::class, 'index']);
+
+        // Offers
+        Route::get('/offers', [OfferController::class, 'customeroffers']);
+        Route::get('/offers-details/{id}', [OfferController::class, 'show']);
     });
 });

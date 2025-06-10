@@ -99,4 +99,9 @@ class OfferService
         $offer->update(['deleted_reason' => $reason]);
         $offer->delete();
     }
+
+    public function customerOffers()
+    {
+        return Offer::with('media')->latest()->get();
+    }
 }
