@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\CartOfferController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\SearchController;
@@ -54,5 +55,11 @@ Route::prefix('customer')->group(function () {
         // Offers
         Route::get('/offers', [OfferController::class, 'customeroffers']);
         Route::get('/offers-details/{id}', [OfferController::class, 'show']);
+
+        // Cart Offer
+        Route::get('/cart-offers', [CartOfferController::class, 'index']);
+        Route::post('/cart-offers/create', [CartOfferController::class, 'create']);
+        Route::get('/cart-offers/redeem/{id}', [CartOfferController::class, 'redeem']);
+        Route::get('/cart-offers/delete/{id}', [CartOfferController::class, 'delete']);
     });
 });

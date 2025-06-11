@@ -44,4 +44,9 @@ class Offer extends Model
     {
         return $this->hasMany(OfferMedia::class);
     }
+
+    public function customer()
+    {
+        return $this->hasMany(CartOffer::class, 'offer_id');
+    }
 }
