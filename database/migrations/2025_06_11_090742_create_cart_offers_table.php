@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('offer_id')->nullable();
             $table->unsignedBigInteger('customer_id')->nullable();
-            $table->string('qr_code', 500)->nullable();
             $table->boolean('status')->default(false);
             $table->softDeletes();
             $table->timestamps();

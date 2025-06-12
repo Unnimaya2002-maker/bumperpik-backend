@@ -19,7 +19,6 @@ class CartOfferResource extends JsonResource
             'id' => $this->id,
             'customer_id' => $this->customer_id,
             'offer_id' => $this->offer_id,
-            'qr_code' => $this->qr_code,
             'status' => $this->status,
             'create_at' => $this->created_at->toDateTimeString(),
             'offer' => $this->offer ? [

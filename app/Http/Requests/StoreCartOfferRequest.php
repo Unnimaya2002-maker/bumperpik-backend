@@ -25,7 +25,6 @@ class StoreCartOfferRequest extends FormRequest
         return [
             'customer_id' => 'required|exists:customers,id',
             'offer_id' => 'required|exists:offers,id',
-            'qr_code' => 'required|string',
         ];
     }
 
