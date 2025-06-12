@@ -36,6 +36,9 @@ Route::prefix('vendor')->group(function () {
         Route::post('/offers-update/{id}', [OfferController::class, 'update']);
         Route::post('/offers-destroy/{id}', [OfferController::class, 'destroy']);
         Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
+
+        // Offer Redeem
+        Route::get('/cart-offers/redeem/{id}', [CartOfferController::class, 'redeem']);
     });
 });
 
@@ -59,7 +62,6 @@ Route::prefix('customer')->group(function () {
         // Cart Offer
         Route::get('/cart-offers', [CartOfferController::class, 'index']);
         Route::post('/cart-offers/create', [CartOfferController::class, 'create']);
-        Route::get('/cart-offers/redeem/{id}', [CartOfferController::class, 'redeem']);
         Route::get('/cart-offers/delete/{id}', [CartOfferController::class, 'delete']);
     });
 });

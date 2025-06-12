@@ -18,6 +18,7 @@ class CartOfferService
 
     public function create($data)
     {
+        $data['customer_id'] = auth('customer')->id();
         return CartOffer::create($data);
     }
 
