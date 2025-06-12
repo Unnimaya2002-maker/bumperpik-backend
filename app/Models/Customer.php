@@ -19,4 +19,9 @@ class Customer extends Authenticatable implements JWTSubject
     {
         return [];
     }
+
+    public function offers()
+    {
+        return $this->hasMany(CartOffer::class, 'customer_id');
+    }
 }
