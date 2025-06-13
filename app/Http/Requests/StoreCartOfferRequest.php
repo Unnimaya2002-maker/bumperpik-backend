@@ -23,7 +23,6 @@ class StoreCartOfferRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'customer_id' => 'required|exists:customers,id',
             'offer_id' => 'required|exists:offers,id',
         ];
     }
