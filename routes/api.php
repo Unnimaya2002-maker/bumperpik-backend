@@ -38,6 +38,7 @@ Route::prefix('vendor')->group(function () {
         Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
 
         // Offer Redeem
+        Route::post('/cart-offers/details', [CartOfferController::class, 'availOfferDetails']);
         Route::get('/cart-offers/redeem/{id}', [CartOfferController::class, 'redeem']);
     });
 });

@@ -16,6 +16,8 @@ class CustomerResource extends JsonResource
     {
         return [
             'customer_id' => $this->id,
+            'phone_number' => $this->phone_number ?? null,
+            'email' => $this->email ?? null,
         ];
     }
 }

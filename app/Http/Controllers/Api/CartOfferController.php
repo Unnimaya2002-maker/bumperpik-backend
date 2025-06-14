@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCartOfferRequest;
+use App\Http\Requests\VendorOfferAvailRequest;
 use App\Http\Resources\CartOfferResource;
+use App\Http\Resources\CustomerResource;
+use App\Http\Resources\OfferResource;
 use App\Models\CartOffer;
 use App\Services\CartOfferService;
 use Illuminate\Http\Request;
@@ -60,5 +63,24 @@ class CartOfferController extends Controller
             'message' => 'Offer deleted successfully!',
             'data' => new CartOfferResource($deleted_offer)
         ], 200);
+    }
+
+    public function availOfferDetails(VendorOfferAvailRequest $request)
+    {
+        try {
+            $data = $this->cartOfferService->availOfferDetails($request->validated());
+
+            return response()->json([
+                'code' => 200,
+                'message' => 'Data fetched successfully',
+                'offer' => new OfferResource($data['offer']),
+                'customer' => new CustomerResource($data['customer']),
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'code' => 404,
+                'message' => $e->getMessage(),
+            ], 404);
+        }
     }
 }
