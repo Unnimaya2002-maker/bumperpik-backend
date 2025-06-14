@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\CartOffer;
+use App\Models\Customer;
+use App\Models\Offer;
 
 class CartOfferService
 {
@@ -35,7 +37,34 @@ class CartOfferService
     {
         $cart_offer = CartOffer::find($id);
         $cart_offer->delete();
-        
+
         return $cart_offer;
+    }
+
+    public function availOfferDetails($data)
+    {
+        $cart_offer = CartOffer::where('offer_id', $data['offer_id'])
+            ->where('customer_id', $data['customer_id'])
+            ->where('status', 0)
+            ->first();
+
+        if (!$cart_offer) {
+            throw new \Exception('Cart offer not found or already used.');
+        }
+
+        $offer = Offer::find($data['offer_id']);
+        if (!$offer) {
+            throw new \Exception('Associated offer not found.');
+        }
+
+        $customer = Customer::find($data['customer_id']);
+        if (!$customer) {
+            throw new \Exception('Customer not found.');
+        }
+
+        return [
+            'offer' => $offer,
+            'customer' => $customer,
+        ];
     }
 }
