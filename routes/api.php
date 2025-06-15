@@ -39,7 +39,7 @@ Route::prefix('vendor')->group(function () {
 
         // Offer Redeem
         Route::post('/cart-offers/details', [CartOfferController::class, 'availOfferDetails']);
-        Route::get('/cart-offers/redeem/{id}', [CartOfferController::class, 'redeem']);
+        Route::post('/cart-offers/redeem', [CartOfferController::class, 'redeem']);
     });
 });
 

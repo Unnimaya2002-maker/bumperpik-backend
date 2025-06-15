@@ -43,14 +43,40 @@ class CartOfferController extends Controller
         ], 200);
     }
 
-    public function redeem($id){
+    public function redeem(Request $request)
+    {
+        $offerId = $request->input('offer_id');
+        $customerId = $request->input('customer_id');
 
-        $redeem_offer = $this->cartOfferService->redeem($id);
+        // Validate input
+        if (!$offerId || !$customerId) {
+            return response()->json([
+                'code' => 422,
+                'message' => 'offer_id and customer_id are required.',
+            ], 422);
+        }
+
+        // Find all cart offers for this customer and offer
+        $cartOffers = \App\Models\CartOffer::where('customer_id', $customerId)
+            ->where('offer_id', $offerId)
+            ->get();
+
+        if ($cartOffers->isEmpty()) {
+            return response()->json([
+                'code' => 404,
+                'message' => 'No cart offers found for this offer and customer.',
+            ], 404);
+        }
+
+        // Redeem all matching cart offers
+        foreach ($cartOffers as $cartOffer) {
+            $this->cartOfferService->redeem($cartOffer->id);
+        }
 
         return response()->json([
             'code' => 200,
-            'message' => 'Offer redeem successfully!',
-            'data' => new CartOfferResource($redeem_offer)
+            'message' => 'Offer redeemed successfully!',
+            'data' => new CartOfferResource($cartOffers->first())
         ], 200);
     }
 
