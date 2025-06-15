@@ -28,7 +28,7 @@ class OfferController extends Controller
     }
 
     public function index()
-    {        
+    {
         $offers = $this->offerService->getAll();
 
         return response()->json([
@@ -100,7 +100,21 @@ class OfferController extends Controller
 
     public function customeroffers(){
 
-        $offers = $this->offerService->customerOffers();
+        $customerId = auth()->id(); // Or pass customer ID as a parameter
+         // Get offer IDs already in the customer's cart
+        $cartOfferIds = \DB::table('cart_offers')
+            ->where('customer_id', $customerId)
+            ->pluck('offer_id')
+            ->toArray();
+
+        // Get offers not in cart and within valid date range
+        $offers =  Offer::with('media')
+            ->whereNotIn('id', $cartOfferIds)
+            ->whereDate('start_date', '<=', now())
+            ->whereDate('end_date', '>=', now())
+            ->latest()
+            ->get();
+
         $categories = $this->categoryService->getAll();
 
         return response()->json([
