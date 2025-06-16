@@ -56,7 +56,12 @@ class VendorController extends Controller
     public function approvalUpdate(Request $request)
     {
         $vendor = Vendor::findOrFail($request->vendor_id);
+
+        $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+
         $vendor->approval = $request->approval;
+        $vendor->rejection_reason = $reason;
+
         $vendor->save();
 
         if (!empty($vendor->email)) {

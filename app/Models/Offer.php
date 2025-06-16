@@ -24,6 +24,7 @@ class Offer extends Model
         'start_date',
         'end_date',
         'approval',
+        'rejection_reason',
         'quantity',
         'deleted_at',
         'deleted_reason',

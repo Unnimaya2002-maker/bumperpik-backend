@@ -64,6 +64,7 @@
                             <table id="datatable-basic" class="table table-bordered text-nowrap w-100">
                                 <thead>
                                     <tr>
+                                        <th>Icon</th>
                                         <th>Name</th>
                                         <th>Slug</th>
                                         <th>Actions</th>
@@ -72,6 +73,11 @@
                                 <tbody>
                                     @foreach($categories as $category)
                                         <tr>
+                                            <td>
+                                                @if($category->image) 
+                                                    <img src="{{ Storage::disk('s3')->url($category->image) }}" width="16" height="16" alt="Category Icon"> 
+                                                @endif
+                                            </td>
                                             <td>{{ $category->name }}</td>
                                             <td>{{ $category->slug }}</td>
                                             <td>
@@ -87,6 +93,9 @@
                                                     <div class="modal-dialog modal-dialog-centered">
                                                         <div class="modal-content">
                                                             <div class="modal-header">
+                                                                @if($category->image) 
+                                                                    <img src="{{ Storage::disk('s3')->url($category->image) }}" width="16" height="16" class="me-2" alt="Category Icon"> 
+                                                                @endif
                                                                 <h6 class="modal-title"
                                                                     id="categoryViewModalLabel-{{ $category->id }}">{{ $category->name }}
                                                                 </h6>

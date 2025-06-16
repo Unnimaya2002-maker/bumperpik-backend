@@ -21,6 +21,10 @@
                             <p>Your vendor account approval status has been updated to:</p>
                             <p><strong>{{ ucfirst($vendor->approval) }}</strong></p>
 
+                            @if($vendor->approval === 'Rejected' && $vendor->rejection_reason)
+                                <p><strong>Rejection Reason:</strong> {{ $vendor->rejection_reason }}</p>
+                            @endif
+
                             <p>If you have any questions, feel free to reach out to our support team at 
                                 <a href="mailto:support@example.com" style="color: #DB353F;">[Support Email]</a>.
                             </p>
