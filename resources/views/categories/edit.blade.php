@@ -63,8 +63,11 @@
                                     <input type="text" class="form-control" id="slug" name="slug" value="{{ old('slug', $category->slug) }}" placeholder="Auto-generated if empty">
                                 </div>
                                 <div class="col-lg-4 col-md-6 col-sm-12">
-                                    <label for="image" class="form-label">Image</label>
-                                    <input type="file" class="form-control" id="image" name="image">
+                                    <label for="icon" class="form-label">Icon</label>
+                                    <input type="file" class="form-control" id="icon" name="icon">
+                                    <div id="icon" class="form-text">
+                                        Icon size should be of 16x16.
+                                    </div>
                                     @if ($category->image)
                                         <a href="{{ Storage::disk('s3')->url($category->image) }}" target="_blank" class="link-primary"><small>View Image</small></a>
                                     @endif

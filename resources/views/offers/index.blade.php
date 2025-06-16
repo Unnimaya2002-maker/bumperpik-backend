@@ -76,7 +76,10 @@
                                             <td>{{ $offer->start_date ?? 'N/A' }}</td>
                                             <td>{{ $offer->end_date ?? 'N/A' }}</td>
                                             @can('offer edit')
-                                                <td>
+                                                <td class="position-relative">
+                                                    @if ($offer->approval != 'Accepted')
+                                                        <div class="position-absolute top-0 start-0 w-100 {{ $offer->approval == 'Pending' ? 'bg-warning' : ($offer->approval == 'Rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
+                                                    @endif
                                                     <form method="POST" action="{{ route('offers.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="offer_id" value="{{ $offer->id }}">

@@ -66,8 +66,11 @@
                                         placeholder="Auto-generated if empty">
                                 </div>
                                 <div class="col-lg-4 col-md-6 col-sm-12">
-                                    <label for="image" class="form-label">Image</label>
-                                    <input type="file" class="form-control" id="image" name="image">
+                                    <label for="icon" class="form-label">Icon</label>
+                                    <input type="file" class="form-control" id="icon" name="icon">
+                                    <div id="icon" class="form-text">
+                                        Icon size should be of 16x16.
+                                    </div>
                                 </div>
                             </div>
                             <div class="card shadow-none border-0 bg-light my-3">

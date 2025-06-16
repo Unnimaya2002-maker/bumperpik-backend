@@ -43,13 +43,13 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:categories,slug',
-            'image' => 'required|file|mimes:jpg,jpeg,png|max:2048',
+            'icon' => 'required|file|mimes:jpg,jpeg,png|max:2048|dimensions:width=16,height=16',
             'subcategories.*.name' => 'nullable|string|max:255',
             'subcategories.*.slug' => 'nullable|string|max:255|unique:categories,slug',
         ]);
 
-        if ($request->has('image')) {
-            $image = Storage::disk('s3')->putFile('categories', $request->file('image'), 'public');
+        if ($request->has('icon')) {
+            $image = Storage::disk('s3')->putFile('categories', $request->file('icon'), 'public');
         }
 
         $category = Category::create([
@@ -97,7 +97,7 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:categories,slug,' . $category->id,
-            'image' => 'required|file|mimes:jpg,jpeg,png|max:2048',
+            'icon' => 'required|file|mimes:jpg,jpeg,png|max:2048|dimensions:width=16,height=16',
             'subcategories' => 'nullable|array',
             'subcategories.*.name' => 'nullable|string|max:255',
         ]);
@@ -105,12 +105,12 @@ class CategoryController extends Controller
         $category->name = $request->name;
         $category->slug = $request->slug ?? null;
 
-        if ($request->has('image')) {
+        if ($request->has('icon')) {
             if ($category->image && Storage::disk('s3')->exists($category->image)) {
                 Storage::disk('s3')->delete($category->image);
             }
 
-            $category->image = Storage::disk('s3')->putFile('categories', $request->file('image'), 'public');
+            $category->image = Storage::disk('s3')->putFile('categories', $request->file('icon'), 'public');
         }
 
         $category->save();

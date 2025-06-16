@@ -52,13 +52,16 @@ class OfferController extends Controller
     public function approvalUpdate(Request $request)
     {
         $offer = Offer::findOrFail($request->offer_id);
-        $offer->approval = $request->approval;
-        $offer->save();
 
         $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+        
+        $offer->approval = $request->approval;
+        $offer->rejection_reason = $reason;
+
+        $offer->save();
 
         if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {
-            Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer, $reason));
+            Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer));
         }
 
         return back()->with('success', 'Offer approval updated successfully.');

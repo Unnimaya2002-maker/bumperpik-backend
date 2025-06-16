@@ -94,16 +94,39 @@
                                                         </div>
                                                     </form>
                                                 </td>
-                                                <td>
+                                                <td class="position-relative">
+                                                    @if ($vendor->approval != 'Accepted')
+                                                        <div class="position-absolute top-0 start-0 w-100 {{ $vendor->approval == 'Pending' ? 'bg-warning' : ($vendor->approval == 'Rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
+                                                    @endif
                                                     <form method="POST" action="{{ route('vendors.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="vendor_id" value="{{ $vendor->id }}">
-                                                        <select name="approval" id="approval" class="form-select" onchange="this.form.submit()">
+                                                        <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $vendor->id }}">
+
+                                                        <select name="approval" id="approval" class="form-select approval-select" data-vendor-id="{{ $vendor->id }}">
                                                             <option value="Pending" {{ $vendor->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="Accepted" {{ $vendor->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
                                                             <option value="Rejected" {{ $vendor->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                                                         </select>
                                                     </form>
+                                                    <!-- Modal -->
+                                                    <div class="modal fade" id="rejectionModal-{{ $vendor->id }}" tabindex="-1" aria-labelledby="rejectionModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Rejection Reason</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <textarea id="rejectionModalTextarea-{{ $vendor->id }}" class="form-control" rows="4" placeholder="Enter reason for rejection..."></textarea>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                                    <button type="button" class="btn btn-danger" onclick="submitRejection({{ $vendor->id }})">Submit</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             @endcan
                                             <td>
@@ -229,4 +252,38 @@
 @endsection
 
 @section('custom-js')
+    <script>
+        document.querySelectorAll('.approval-select').forEach(select => {
+            select.addEventListener('change', function () {
+                const vendorId = this.dataset.vendorId;
+                const selectedValue = this.value;
+
+                if (selectedValue === 'Rejected') {
+                    const modal = new bootstrap.Modal(document.getElementById('rejectionModal-' + vendorId));
+                    modal.show();
+                    // Store temporarily selected "Rejected" in dataset for later
+                    this.dataset.pending = true;
+                    // Reset textarea
+                    document.getElementById('rejectionModalTextarea-' + vendorId).value = '';
+                } else {
+                    // Directly submit form for Accepted or Pending
+                    this.closest('form').submit();
+                }
+            });
+        });
+
+        function submitRejection(vendorId) {
+            const reason = document.getElementById('rejectionModalTextarea-' + vendorId).value.trim();
+            if (!reason) {
+                alert('Please enter a rejection reason.');
+                return;
+            }
+
+            // Set hidden input in form
+            document.getElementById('rejection_reason_' + vendorId).value = reason;
+
+            // Submit the related form
+            document.querySelector(`select[data-vendor-id="${vendorId}"]`).closest('form').submit();
+        }
+    </script>
 @endsection
