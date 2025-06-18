@@ -11,10 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('offers', function (Blueprint $table) {
+        Schema::create('promotions', function (Blueprint $table) {
             $table->id();
+            $table->string('type');
             $table->foreignId('vendor_id')->constrained()->onDelete('cascade');
-            $table->string('offer_template')->nullable();
+            $table->string('template')->nullable();
             $table->string('image_appearance')->nullable();
             $table->string('heading')->nullable();
             $table->string('discount')->nullable();
@@ -35,6 +36,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('offers');
+        Schema::dropIfExists('promotions');
     }
 };

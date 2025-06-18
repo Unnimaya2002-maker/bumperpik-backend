@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Offer;
+use App\Models\Promotion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\OfferApprovalUpdated;
@@ -23,14 +23,14 @@ class OfferController extends Controller
      */
     public function index()
     {
-        $offers = Offer::all();
+        $offers = Promotion::all();
         return view('offers.index', compact('offers'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Offer $offer)
+    public function destroy(Promotion $offer)
     {
         if ($offer->brand_logo && Storage::disk('s3')->exists($offer->brand_logo)) {
             Storage::disk('s3')->delete($offer->brand_logo);
@@ -51,7 +51,7 @@ class OfferController extends Controller
      */
     public function approvalUpdate(Request $request)
     {
-        $offer = Offer::findOrFail($request->offer_id);
+        $offer = Promotion::findOrFail($request->offer_id);
 
         $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
         

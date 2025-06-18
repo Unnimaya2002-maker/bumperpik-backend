@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\DeleteOfferMediaRequest;
 use App\Http\Requests\DeleteOfferRequest;
 use App\Http\Resources\CategoryResource;
-use App\Models\Offer;
+use App\Models\CartPromotion;
+use App\Models\Promotion;
 use App\Models\User;
 use App\Services\CategoryService;
 use Illuminate\Http\Request;
@@ -53,7 +54,7 @@ class OfferController extends Controller
 
     public function show($id)
     {
-        $offer = Offer::with('media')->findOrFail($id);
+        $offer = Promotion::with('media')->findOrFail($id);
 
         return response()->json([
             'code' => 200,
@@ -64,7 +65,7 @@ class OfferController extends Controller
 
     public function update(StoreOfferRequest $request, $id)
     {
-        $offer = Offer::with('media')->findOrFail($id);
+        $offer = Promotion::with('media')->findOrFail($id);
 
         $data = $request->validated();
 
@@ -83,7 +84,7 @@ class OfferController extends Controller
 
     public function destroy(DeleteOfferRequest $request, $id)
     {
-        $offer = Offer::with('media')->findOrFail($id);
+        $offer = Promotion::with('media')->findOrFail($id);
 
         $this->offerService->softDelete($offer, $request->validated()['deleted_reason']);
 
@@ -100,15 +101,13 @@ class OfferController extends Controller
 
     public function customeroffers(){
 
-        $customerId = auth()->id(); // Or pass customer ID as a parameter
-         // Get offer IDs already in the customer's cart
-        $cartOfferIds = \DB::table('cart_offers')
-            ->where('customer_id', $customerId)
-            ->pluck('offer_id')
+        $customerId = auth()->id();
+
+        $cartOfferIds = CartPromotion::where('customer_id', $customerId)
+            ->pluck('promotion_id')
             ->toArray();
 
-        // Get offers not in cart and within valid date range
-        $offers =  Offer::with('media')
+        $offers =  Promotion::with('media')->where('type', 'offer')
             ->whereNotIn('id', $cartOfferIds)
             ->whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now())

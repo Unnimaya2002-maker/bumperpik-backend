@@ -2,7 +2,7 @@
 
 namespace App\Notifications;
 
-use App\Models\Offer;
+use App\Models\Promotion;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -19,7 +19,7 @@ class VendorOfferModified extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct(Offer $offer, string $action)
+    public function __construct(Promotion $offer, string $action)
     {
         $this->offer = $offer;
         $this->action = $action;

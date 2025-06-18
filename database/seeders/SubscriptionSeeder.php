@@ -12,6 +12,7 @@ class SubscriptionSeeder extends Seeder
     {
         $plans = [
             'Platinum' => [
+                'time_period' => 'month',
                 'price' => 575,
                 'features' => [
                     'Logo on home screen' => ['boolean', '1'],
@@ -27,6 +28,7 @@ class SubscriptionSeeder extends Seeder
                 ]
             ],
             'Gold' => [
+                'time_period' => 'month',
                 'price' => 575,
                 'features' => [
                     'Logo on home screen' => ['boolean', '0'],
@@ -42,6 +44,7 @@ class SubscriptionSeeder extends Seeder
                 ]
             ],
             'Silver' => [
+                'time_period' => 'month',
                 'price' => 575,
                 'features' => [
                     'Logo on home screen' => ['boolean', '0'],

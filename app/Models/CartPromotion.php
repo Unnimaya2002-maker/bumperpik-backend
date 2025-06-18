@@ -5,20 +5,20 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class CartOffer extends Model
+class CartPromotion extends Model
 {
     use SoftDeletes;
     
     protected $fillable = [
-        'offer_id',
+        'promotion_id',
         'customer_id',
         'qr_code',
         'status',
     ];
 
-    public function offer()
+    public function promotion()
     {
-        return $this->belongsTo(Offer::class, 'offer_id');
+        return $this->belongsTo(Promotion::class, 'promotion_id');
     }
 
     public function customer()

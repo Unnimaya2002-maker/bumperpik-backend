@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OfferController;
+use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\VendorController;
@@ -13,6 +14,15 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Subscription
+    Route::get('/subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index')->middleware('can:subscription list');
+    Route::get('/subscriptions/create', [SubscriptionController::class, 'create'])->name('subscriptions.create')->middleware('can:subscription create');
+    Route::post('/subscriptions', [SubscriptionController::class, 'store'])->name('subscriptions.store')->middleware('can:subscription create');
+    Route::get('/subscriptions/{subscription}', [SubscriptionController::class, 'show'])->name('subscriptions.show')->middleware('can:subscription view');
+    Route::get('/subscriptions/{subscription}/edit', [SubscriptionController::class, 'edit'])->name('subscriptions.edit')->middleware('can:subscription edit');
+    Route::put('/subscriptions/{subscription}', [SubscriptionController::class, 'update'])->name('subscriptions.update')->middleware('can:subscription edit');
+    Route::delete('/subscriptions/{subscription}', [SubscriptionController::class, 'destroy'])->name('subscriptions.destroy')->middleware('can:subscription delete');
 
     // Offers
     Route::get('/offers', [OfferController::class, 'index'])->name('offers.index')->middleware('can:offer list');

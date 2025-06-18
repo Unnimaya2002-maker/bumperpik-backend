@@ -25,7 +25,7 @@ class DeleteOfferMediaRequest extends FormRequest
     {
         return [
             'media_ids' => 'required|array',
-            'media_ids.*' => 'exists:offer_media,id',
+            'media_ids.*' => 'exists:promotion_media,id',
         ];
     }
 

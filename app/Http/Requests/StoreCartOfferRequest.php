@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use App\Models\CartOffer;
+use App\Models\CartPromotion;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCartOfferRequest extends FormRequest
@@ -23,7 +23,7 @@ class StoreCartOfferRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'offer_id' => 'required|exists:offers,id',
+            'offer_id' => 'required|exists:promotions,id',
         ];
     }
 
@@ -33,8 +33,8 @@ class StoreCartOfferRequest extends FormRequest
             $customerId = $this->input('customer_id');
             $offerId = $this->input('offer_id');
 
-            $exists = CartOffer::where('customer_id', $customerId)
-                ->where('offer_id', $offerId)
+            $exists = CartPromotion::where('customer_id', $customerId)
+                ->where('promotion_id', $offerId)
                 ->whereNull('deleted_at')
                 ->where('status', false)
                 ->exists();

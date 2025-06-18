@@ -9,6 +9,8 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 class Vendor extends Authenticatable implements JWTSubject
 {
     protected $fillable = [
+        'image',
+        'name',
         'subscription_id',
         'establishment_name',
         'brand_name',
