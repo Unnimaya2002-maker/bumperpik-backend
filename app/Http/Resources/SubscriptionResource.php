@@ -17,6 +17,7 @@ class SubscriptionResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'time_period' => $this->time_period,
             'price' => $this->price,
             'features' => $this->features->map(function ($feature) {
                 $rawValue = $feature->pivot->value;

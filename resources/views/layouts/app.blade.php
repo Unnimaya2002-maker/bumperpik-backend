@@ -1670,16 +1670,18 @@
                             <!-- End::slide -->
                         @endcan
 
-                        <!-- Start::slide -->
-                        <li class="slide">
-                            <a href="#" class="side-menu__item">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 448 512">
-                                    <path d="M0 80L0 229.5c0 17 6.7 33.3 18.7 45.3l176 176c25 25 65.5 25 90.5 0L418.7 317.3c25-25 25-65.5 0-90.5l-176-176c-12-12-28.3-18.7-45.3-18.7L48 32C21.5 32 0 53.5 0 80zm112 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>
-                                </svg>
-                                <span class="side-menu__label">Subscriptions</span>
-                            </a>
-                        </li>
-                        <!-- End::slide -->
+                        @can('subscription list')
+                            <!-- Start::slide -->
+                            <li class="slide {{ request()->routeIs('subscriptions.index') ? 'active' : '' }}">
+                                <a href="{{ route('subscriptions.index') }}" class="side-menu__item {{ request()->routeIs('subscriptions.index') ? 'active' : '' }}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 448 512">
+                                        <path d="M0 80L0 229.5c0 17 6.7 33.3 18.7 45.3l176 176c25 25 65.5 25 90.5 0L418.7 317.3c25-25 25-65.5 0-90.5l-176-176c-12-12-28.3-18.7-45.3-18.7L48 32C21.5 32 0 53.5 0 80zm112 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>
+                                    </svg>
+                                    <span class="side-menu__label">Subscriptions</span>
+                                </a>
+                            </li>
+                            <!-- End::slide -->
+                        @endcan
 
                         @can('user list')
                             <!-- Start::slide -->
