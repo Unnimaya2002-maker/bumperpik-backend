@@ -12,7 +12,7 @@ class SubscriptionSeeder extends Seeder
     {
         $plans = [
             'Platinum' => [
-                'time_period' => 'month',
+                'time_period' => 'monthly',
                 'price' => 575,
                 'features' => [
                     'Logo on home screen' => ['boolean', '1'],
@@ -28,7 +28,7 @@ class SubscriptionSeeder extends Seeder
                 ]
             ],
             'Gold' => [
-                'time_period' => 'month',
+                'time_period' => 'monthly',
                 'price' => 575,
                 'features' => [
                     'Logo on home screen' => ['boolean', '0'],
@@ -44,7 +44,7 @@ class SubscriptionSeeder extends Seeder
                 ]
             ],
             'Silver' => [
-                'time_period' => 'month',
+                'time_period' => 'monthly',
                 'price' => 575,
                 'features' => [
                     'Logo on home screen' => ['boolean', '0'],
@@ -65,6 +65,7 @@ class SubscriptionSeeder extends Seeder
             $subscription = Subscription::create([
                 'name' => $planName,
                 'price' => $data['price'],
+                'time_period' => $data['time_period'],
             ]);
 
             foreach ($data['features'] as $featureName => [$type, $value]) {
