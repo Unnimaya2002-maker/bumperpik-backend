@@ -40,7 +40,7 @@ class StoreOfferRequest extends FormRequest
             'quantity' => 'nullable|integer|min:1',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:51200',
             'delete_media_ids' => 'nullable|array',
-            'delete_media_ids.*' => 'integer|exists:offer_media,id',
+            'delete_media_ids.*' => 'nullable|integer|exists:promotion_media,id',
         ];
     }
 

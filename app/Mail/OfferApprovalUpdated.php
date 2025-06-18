@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\Models\Offer;
+use App\Models\Promotion;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -19,7 +19,7 @@ class OfferApprovalUpdated extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(Offer $offer)
+    public function __construct(Promotion $offer)
     {
         $this->offer = $offer;
     }

@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\Api\CartOfferController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\ContestController;
+use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\OfferController;
+use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\VendorAuthController;
@@ -29,6 +32,10 @@ Route::prefix('vendor')->group(function () {
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
 
+        // Profile
+        Route::get('/profile', [VendorController::class, 'index']);
+        Route::post('/profile/update', [VendorController::class, 'update']);
+
         // Offers
         Route::get('/offers', [OfferController::class, 'index']);
         Route::post('/offers-store', [OfferController::class, 'store']);
@@ -36,6 +43,22 @@ Route::prefix('vendor')->group(function () {
         Route::post('/offers-update/{id}', [OfferController::class, 'update']);
         Route::post('/offers-destroy/{id}', [OfferController::class, 'destroy']);
         Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
+
+        // Scratch Card
+        Route::get('/scratch-cards', [ScratchCardController::class, 'index']);
+        Route::post('/scratch-cards/store', [ScratchCardController::class, 'store']);
+        Route::get('/scratch-cards/show/{id}', [ScratchCardController::class, 'show']);
+        Route::post('/scratch-cards/update/{id}', [ScratchCardController::class, 'update']);
+        Route::post('/scratch-cards/destroy/{id}', [ScratchCardController::class, 'destroy']);
+        Route::post('scratch-cards-medias/destroy', [ScratchCardController::class, 'deleteMultipleMedia']);
+
+        // Contest
+        Route::get('/contests', [ContestController::class, 'index']);
+        Route::post('/contests/store', [ContestController::class, 'store']);
+        Route::get('/contests/show/{id}', [ContestController::class, 'show']);
+        Route::post('/contests/update/{id}', [ContestController::class, 'update']);
+        Route::post('/contests/destroy/{id}', [ContestController::class, 'destroy']);
+        Route::post('contests-medias/destroy', [ContestController::class, 'deleteMultipleMedia']);
 
         // Offer Redeem
         Route::post('/cart-offers/details', [CartOfferController::class, 'availOfferDetails']);
@@ -52,6 +75,10 @@ Route::prefix('customer')->group(function () {
     Route::post('/auth-google', [CustomerAuthController::class, 'authGoogle']);
 
     Route::middleware('auth:customer')->group(function () {
+
+        // Profile
+        Route::get('/profile', [CustomerController::class, 'index']);
+        Route::post('/profile/update', [CustomerController::class, 'update']);
 
         // Search
         Route::post('/search', [SearchController::class, 'index']);

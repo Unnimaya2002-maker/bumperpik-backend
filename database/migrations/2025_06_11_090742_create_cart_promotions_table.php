@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cart_offers', function (Blueprint $table) {
+        Schema::create('cart_promotions', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('offer_id')->nullable();
+            $table->unsignedBigInteger('promotion_id')->nullable();
             $table->unsignedBigInteger('customer_id')->nullable();
             $table->boolean('status')->default(false);
             $table->softDeletes();
             $table->timestamps();
 
-            $table->foreign('offer_id')->references('id')->on('offers')->onDelete('set null');
+            $table->foreign('promotion_id')->references('id')->on('promotions')->onDelete('set null');
             $table->foreign('customer_id')->references('id')->on('customers')->onDelete('set null');
         });
     }
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('cart_offers');
+        Schema::dropIfExists('cart_promotions');
     }
 };

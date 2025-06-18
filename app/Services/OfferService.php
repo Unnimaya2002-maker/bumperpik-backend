@@ -2,18 +2,18 @@
 
 namespace App\Services;
 
-use App\Models\Offer;
-use App\Models\OfferMedia;
+use App\Models\Promotion;
+use App\Models\PromotionMedia;
 use Illuminate\Support\Facades\Storage;
 
 class OfferService
 {
     public function getAll()
     {
-        return Offer::with('media')->where('vendor_id', auth('vendor')->id())->latest()->get();
+        return Promotion::with('media')->where('type', 'offer')->where('vendor_id', auth('vendor')->id())->latest()->get();
     }
 
-    public function create(array $data, array $mediaFiles = [], $brandLogo = null): Offer
+    public function create(array $data, array $mediaFiles = [], $brandLogo = null)
     {
         if ($brandLogo) {
             $data['brand_logo'] = Storage::disk('s3')->putFile('offers/brand_logos', $brandLogo, 'public');
@@ -24,14 +24,17 @@ class OfferService
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
             : null;
 
-        $offer = Offer::create($data);
+        $data['type'] = 'offer';
+        $data['template'] = $data['offer_template'];
+
+        $offer = Promotion::create($data);
 
         foreach ($mediaFiles as $file) {
             $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
             $path = Storage::disk('s3')->putFile('offers/media', $file, 'public');
 
-            OfferMedia::create([
-                'offer_id' => $offer->id,
+            PromotionMedia::create([
+                'promotion_id' => $offer->id,
                 'type' => $type,
                 'file_path' => $path,
             ]);
@@ -40,7 +43,7 @@ class OfferService
         return $offer->load('media');
     }
 
-    public function update(Offer $offer, array $data, array $mediaFiles = [], $brandLogo = null, array $deleteMediaIds = []): Offer
+    public function update(Promotion $offer, array $data, array $mediaFiles = [], $brandLogo = null, array $deleteMediaIds = [])
     {
         if ($brandLogo) {
             if ($offer->brand_logo && Storage::disk('s3')->exists($offer->brand_logo)) {
@@ -55,21 +58,23 @@ class OfferService
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
             : null;
 
+        $data['template'] = $data['offer_template'];
+
         $offer->update($data);
 
         foreach ($mediaFiles as $file) {
             $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
             $path = Storage::disk('s3')->putFile('offers/media', $file, 'public');
 
-            OfferMedia::create([
-                'offer_id' => $offer->id,
+            PromotionMedia::create([
+                'promotion_id' => $offer->id,
                 'type' => $type,
                 'file_path' => $path,
             ]);
         }
 
         if (!empty($deleteMediaIds)) {
-            $mediaItems = OfferMedia::whereIn('id', $deleteMediaIds)->get();
+            $mediaItems = PromotionMedia::whereIn('id', $deleteMediaIds)->get();
 
             foreach ($mediaItems as $media) {
                 if (Storage::disk('s3')->exists($media->file_path)) {
@@ -84,7 +89,7 @@ class OfferService
 
     public function deleteMultipleMedia(array $mediaIds): void
     {
-        $mediaItems = OfferMedia::whereIn('id', $mediaIds)->get();
+        $mediaItems = PromotionMedia::whereIn('id', $mediaIds)->get();
 
         foreach ($mediaItems as $media) {
             if (Storage::disk('s3')->exists($media->file_path)) {
@@ -94,7 +99,7 @@ class OfferService
         }
     }
 
-    public function softDelete(Offer $offer, string $reason): void
+    public function softDelete(Promotion $offer, string $reason): void
     {
         $offer->update(['deleted_reason' => $reason]);
         $offer->delete();
@@ -102,6 +107,6 @@ class OfferService
 
     public function customerOffers()
     {
-        return Offer::with('media')->latest()->get();
+        return Promotion::with('media')->latest()->get();
     }
 }

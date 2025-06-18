@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+
+class VendorProfileResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'image_url' => $this->image ? Storage::disk('s3')->url($this->image) : null,
+            'name' => $this->name,
+            'phone_number' => $this->phone_number,
+            'email' => $this->email,
+            'establishment_name' => $this->establishment_name,
+            'brand_name' => $this->brand_name,
+            'establishment_address' => $this->establishment_address,
+            'outlet_address' => $this->outlet_address,
+            'gst_number' => $this->gst_number,
+        ];
+    }
+}

@@ -11,12 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('offer_media', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('offer_id')->constrained()->onDelete('cascade');
-            $table->enum('type', ['image', 'video']);
-            $table->string('file_path');
-            $table->timestamps();
+        Schema::table('promotions', function (Blueprint $table) {
+            $table->softDeletes()->after('approval');
+            $table->string('deleted_reason')->nullable()->after('deleted_at');
         });
     }
 
@@ -25,6 +22,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('offer_media');
+        Schema::table('promotions', function (Blueprint $table) {
+            $table->dropSoftDeletes();
+            $table->dropColumn('deleted_reason');
+        });
     }
 };

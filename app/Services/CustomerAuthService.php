@@ -76,4 +76,10 @@ class CustomerAuthService
             'token' => $token
         ];
     }
+
+    public function updateProfile($vendor, array $data)
+    {
+        $vendor->update($data);
+        return $vendor;
+    }
 }

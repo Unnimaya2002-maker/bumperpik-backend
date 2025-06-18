@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('offers', function (Blueprint $table) {
-            $table->softDeletes()->after('approval');
-            $table->string('deleted_reason')->nullable()->after('deleted_at');
+        Schema::table('subscriptions', function (Blueprint $table) {
+            $table->string('time_period', 255)->after('name');
         });
     }
 
@@ -22,9 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('offers', function (Blueprint $table) {
-            $table->dropSoftDeletes();
-            $table->dropColumn('deleted_reason');
+        Schema::table('subscriptions', function (Blueprint $table) {
+            $table->dropColumn(['time_period']);
         });
     }
 };

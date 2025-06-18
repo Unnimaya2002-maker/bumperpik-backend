@@ -2,31 +2,32 @@
 
 namespace App\Services;
 
-use App\Models\CartOffer;
+use App\Models\CartPromotion;
 use App\Models\Customer;
-use App\Models\Offer;
+use App\Models\Promotion;
 
 class CartOfferService
 {
     public function getAllAvailOffers()
     {
-        return CartOffer::where('status', 0)->where('customer_id', auth('customer')->id())->latest()->get();
+        return CartPromotion::where('status', 0)->where('customer_id', auth('customer')->id())->latest()->get();
     }
 
     public function getAllRedeemOffers()
     {
-        return CartOffer::where('status', 1)->where('customer_id', auth('customer')->id())->latest()->get();
+        return CartPromotion::where('status', 1)->where('customer_id', auth('customer')->id())->latest()->get();
     }
 
     public function create($data)
     {
         $data['customer_id'] = auth('customer')->id();
-        return CartOffer::create($data);
+        $data['promotion_id'] = $data['offer_id'];
+        return CartPromotion::create($data);
     }
 
     public function redeem($id)
     {
-        $cart_offer = CartOffer::find($id);
+        $cart_offer = CartPromotion::find($id);
         $cart_offer->status = 1;
         $cart_offer->save();
 
@@ -35,7 +36,7 @@ class CartOfferService
 
     public function delete($id)
     {
-        $cart_offer = CartOffer::find($id);
+        $cart_offer = CartPromotion::find($id);
         $cart_offer->delete();
 
         return $cart_offer;
@@ -43,7 +44,7 @@ class CartOfferService
 
     public function availOfferDetails($data)
     {
-        $cart_offer = CartOffer::where('offer_id', $data['offer_id'])
+        $cart_offer = CartPromotion::where('promotion_id', $data['offer_id'])
             ->where('customer_id', $data['customer_id'])
             ->where('status', 0)
             ->first();
@@ -52,7 +53,7 @@ class CartOfferService
             throw new \Exception('Cart offer not found or already used.');
         }
 
-        $offer = Offer::find($data['offer_id']);
+        $offer = Promotion::find($data['offer_id']);
         if (!$offer) {
             throw new \Exception('Associated offer not found.');
         }

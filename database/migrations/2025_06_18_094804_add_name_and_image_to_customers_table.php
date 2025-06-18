@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('offers', function (Blueprint $table) {
-            $table->integer('quantity')->nullable()->after('approval');
-            $table->string('subheading')->nullable()->after('heading');
+        Schema::table('customers', function (Blueprint $table) {
+            $table->string('name', 255)->nullable()->after('id');
+            $table->string('image', 255)->nullable()->after('name');
         });
     }
 
@@ -22,9 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('offers', function (Blueprint $table) {
-            $table->dropColumn('quantity');
-            $table->dropColumn('subheading');
+        Schema::table('customers', function (Blueprint $table) {
+            $table->dropColumn(['name', 'image']);
         });
     }
 };

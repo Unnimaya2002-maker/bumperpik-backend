@@ -5,19 +5,30 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Offer extends Model
+class Promotion extends Model
 {
     use SoftDeletes;
 
     protected $fillable = [
+        'type',
         'vendor_id',
-        'offer_template',
+        'template',
         'image_appearance',
         'heading',
         'subheading',
+        'discount_type',
         'discount',
         'brand_name',
         'brand_logo',
+        'winner_limit',
+        'minimum_purchase_limit',
+        'claim_count',
+        'how_it_works_video',
+        'no_of_participants',
+        'winner_price_1st',
+        'winner_price_2nd',
+        'winner_price_3rd',
+        'select_winner',
         'title',
         'description',
         'terms',
@@ -31,7 +42,7 @@ class Offer extends Model
     ];
 
     /**
-     * Relationship: Offer belongs to a vendor
+     * Relationship: Promotion belongs to a vendor
      */
     public function vendor()
     {
@@ -39,15 +50,15 @@ class Offer extends Model
     }
 
     /**
-     * Relationship: Offer has many media items
+     * Relationship: Promotion has many media items
      */
     public function media()
     {
-        return $this->hasMany(OfferMedia::class);
+        return $this->hasMany(PromotionMedia::class);
     }
 
     public function customer()
     {
-        return $this->hasMany(CartOffer::class, 'offer_id');
+        return $this->hasMany(CartPromotion::class, 'promotion_id');
     }
 }

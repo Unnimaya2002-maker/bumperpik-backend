@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Notifications;
+
+use App\Models\Promotion;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
+
+class VendorContestModified extends Notification
+{
+    use Queueable;
+
+    protected $contest;
+    protected $action;
+
+
+    /**
+     * Create a new notification instance.
+     */
+    public function __construct(Promotion $contest, string $action)
+    {
+        $this->contest = $contest;
+        $this->action = $action;
+    }
+
+    /**
+     * Get the notification's delivery channels.
+     *
+     * @return array<int, string>
+     */
+    public function via(object $notifiable): array
+    {
+        return ['database'];
+    }
+
+    /**
+     * Get the array representation of the notification.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(object $notifiable): array
+    {
+        return [
+            'title' => 'Vendor Contest ' . ucfirst($this->action),
+            'message' => "Vendor '{$this->contest->vendor->establishment_name}' has {$this->action} an contest titled '{$this->contest->title}'.",
+            'contest_id' => $this->contest->id,
+            'vendor_id' => $this->contest->vendor_id,
+            'action' => $this->action,
+        ];
+    }
+}

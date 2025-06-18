@@ -8,7 +8,7 @@ use App\Http\Requests\VendorOfferAvailRequest;
 use App\Http\Resources\CartOfferResource;
 use App\Http\Resources\CustomerResource;
 use App\Http\Resources\OfferResource;
-use App\Models\CartOffer;
+use App\Models\CartPromotion;
 use App\Services\CartOfferService;
 use Illuminate\Http\Request;
 
@@ -57,8 +57,8 @@ class CartOfferController extends Controller
         }
 
         // Find all cart offers for this customer and offer
-        $cartOffers = \App\Models\CartOffer::where('customer_id', $customerId)
-            ->where('offer_id', $offerId)
+        $cartOffers = CartPromotion::where('customer_id', $customerId)
+            ->where('promotion_id', $offerId)
             ->get();
 
         if ($cartOffers->isEmpty()) {

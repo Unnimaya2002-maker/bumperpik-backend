@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Subscription extends Model
 {
-    protected $fillable = ['name', 'price'];
+    protected $fillable = ['name', 'time_period', 'price'];
 
     public function features()
     {
