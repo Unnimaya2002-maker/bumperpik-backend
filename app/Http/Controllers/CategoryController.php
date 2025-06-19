@@ -101,8 +101,7 @@ class CategoryController extends Controller
             $category->image ? 'nullable' : 'required',
                 'file',
                 'mimes:jpg,jpeg,png',
-                'max:2048',
-                'dimensions:width=16,height=16',
+                'max:2048'
             ],
             'subcategories' => 'nullable|array',
             'subcategories.*.name' => 'nullable|string|max:255',
