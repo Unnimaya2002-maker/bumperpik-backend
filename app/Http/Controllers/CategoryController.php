@@ -43,7 +43,7 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:categories,slug',
-            'icon' => 'required|file|mimes:jpg,jpeg,png|max:2048|dimensions:width=16,height=16',
+            'icon' => 'required|file|mimes:jpg,jpeg,png|max:2048',
             'subcategories.*.name' => 'nullable|string|max:255',
             'subcategories.*.slug' => 'nullable|string|max:255|unique:categories,slug',
         ]);
