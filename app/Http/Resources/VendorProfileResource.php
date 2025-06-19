@@ -21,11 +21,13 @@ class VendorProfileResource extends JsonResource
             'name' => $this->name,
             'phone_number' => $this->phone_number,
             'email' => $this->email,
+            'category' => optional($this->category)->name,
             'establishment_name' => $this->establishment_name,
             'brand_name' => $this->brand_name,
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
+            'subscription' => optional($this->subscription)->name .' ('. ucfirst(optional($this->subscription)->time_period) .' Plan)',
         ];
     }
 }
