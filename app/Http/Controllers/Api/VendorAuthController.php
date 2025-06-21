@@ -140,4 +140,26 @@ class VendorAuthController extends Controller
             ]
         ]);
     }
+
+    public function refresh()
+    {
+        $vendor = auth('vendor')->user();
+
+        $newToken = auth('vendor')->refresh();
+
+        $isRegistered = !empty($vendor->establishment_name) ? 1 : 0;
+        $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
+
+        return (new VendorLoginResource($vendor, $isRegistered))->additional([
+            'code' => 200,
+            'message' => 'Token refreshed successfully!',
+            'is_registered' => $isRegistered,
+            'is_approved' => $isApproved,
+            'meta' => [
+                'token' => $newToken,
+                'token_type' => 'bearer',
+                'expires_in' => auth('vendor')->factory()->getTTL() * 60,
+            ]
+        ]);
+    }
 }

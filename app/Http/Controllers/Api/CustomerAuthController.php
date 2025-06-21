@@ -83,4 +83,21 @@ class CustomerAuthController extends Controller
             ]
         ]);
     }
+
+    public function refresh()
+    {
+        $customer = auth('customer')->user();
+        
+        $newToken = auth('customer')->refresh();
+
+        return (new CustomerResource($customer))->additional([
+            'code' => 200,
+            'message' => 'Token refreshed successfully!',
+            'meta' => [
+                'token' => $newToken,
+                'token_type' => 'bearer',
+                'expires_in' => auth('customer')->factory()->getTTL() * 60,
+            ]
+        ]);
+    }
 }

@@ -29,6 +29,7 @@ Route::prefix('vendor')->group(function () {
     Route::post('/auth-google', [VendorAuthController::class, 'authGoogle']);
 
     Route::middleware('auth:vendor')->group(function () {
+        Route::get('/refresh-token', [VendorAuthController::class, 'refresh']);
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
 
@@ -75,6 +76,7 @@ Route::prefix('customer')->group(function () {
     Route::post('/auth-google', [CustomerAuthController::class, 'authGoogle']);
 
     Route::middleware('auth:customer')->group(function () {
+        Route::get('/refresh-token', [CustomerAuthController::class, 'refresh']);
 
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
