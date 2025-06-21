@@ -25,7 +25,7 @@ class VendorOfferAvailRequest extends FormRequest
     {
         return [
             'customer_id' => 'required|exists:customers,id',
-            'offer_id' => 'required|exists:offers,id',
+            'offer_id' => 'required|exists:promotions,id',
         ];
     }
 
