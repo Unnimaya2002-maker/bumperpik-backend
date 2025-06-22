@@ -15,6 +15,7 @@ class VendorProfileResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        // dd($this->subscription);
         return [
             'id' => $this->id,
             'image_url' => $this->image ? Storage::disk('s3')->url($this->image) : null,
@@ -27,23 +28,24 @@ class VendorProfileResource extends JsonResource
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
-            'subscription' => [
-                'id' => $this->subscription->id,
-                'name' => $this->subscription->name,
-                'time_period' => $this->subscription->time_period,
-                'price' => $this->subscription->price,
-                'features' => $this->subscription->features->map(function ($feature) {
-                    $rawValue = $feature->pivot->value;
-                    return [
-                        'id' => $feature->id,
-                        'name' => $feature->name,
-                        'type' => $feature->type,
-                        'value' => $feature->type === 'boolean'
-                            ? ($rawValue === '1' || $rawValue === 1 || $rawValue === '✔' ? true : false)
-                            : $rawValue,
-                    ];
-                }),
-            ]
+            'subscription' => $this->subscription ? [
+            'id' => $this->subscription->id,
+            'name' => $this->subscription->name,
+            'time_period' => $this->subscription->time_period,
+            'price' => $this->subscription->price,
+            'features' => $this->subscription->features->map(function ($feature) {
+                $rawValue = $feature->pivot->value;
+                return [
+                'id' => $feature->id,
+                'name' => $feature->name,
+                'type' => $feature->type,
+                'value' => $feature->type === 'boolean'
+                    ? ($rawValue === '1' || $rawValue === 1 || $rawValue === '✔' ? true : false)
+                    : $rawValue,
+                ];
+            }),
+            ] : (object)[],
         ];
+
     }
 }
