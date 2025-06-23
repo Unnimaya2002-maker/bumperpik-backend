@@ -25,6 +25,7 @@ class CustomerOfferRequest extends FormRequest
     {
         return [
             'category_id' => 'nullable|exists:categories,id',
+            'sub_category_id' => 'nullable|exists:categories,id',
         ];
     }
 
