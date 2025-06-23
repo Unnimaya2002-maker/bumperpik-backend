@@ -27,6 +27,8 @@ class VendorProfileResource extends JsonResource
             'brand_name' => $this->brand_name,
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
+            'shop_opening_time' => $this->shop_opening_time,
+            'shop_closing_time' => $this->shop_closing_time,
             'gst_number' => $this->gst_number,
             'subscription' => $this->subscription ? [
             'id' => $this->subscription->id,
