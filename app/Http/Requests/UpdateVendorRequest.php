@@ -27,7 +27,7 @@ class UpdateVendorRequest extends FormRequest
         $vendorId = auth('vendor')->user()->id;
 
         return [
-            'image' => 'required|file|mimes:jpg,jpeg,png|max:51200',
+            'image' => 'nullable|file|mimes:jpg,jpeg,png|max:51200',
             'name' => 'required|string|max:255',
             'email' => [
                 'required',
@@ -46,6 +46,8 @@ class UpdateVendorRequest extends FormRequest
             'establishment_address' => 'required|string|max:500',
             'outlet_address'     => 'required|string|max:500',
             'gst_number'         => 'nullable|string|max:20',
+            'shop_opening_time'  => 'required|date_format:H:i',
+            'shop_closing_time'  => 'required|date_format:H:i|after:shop_opening_time',
         ];
     }
 
