@@ -64,7 +64,7 @@ class StoreOfferRequest extends FormRequest
             $periodStart = $activeSubscription->start_date;
             $periodEnd = $activeSubscription->end_date;
 
-            if ($limit !== null && $limit !== 'unlimited') {
+            if ($limit !== null && $limit !== 'Unlimited') {
                 $currentOffers = Promotion::withTrashed()
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])
