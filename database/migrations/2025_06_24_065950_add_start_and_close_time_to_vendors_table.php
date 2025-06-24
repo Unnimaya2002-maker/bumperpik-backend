@@ -9,8 +9,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('vendors', function (Blueprint $table) {
-            $table->string('start_time')->nullable()->change();  // change type from time to string
-            $table->string('close_time')->nullable()->change();  // same here
+            $table->time('start_time')->nullable()->after('approval');
+            $table->time('close_time')->nullable()->after('start_time');
         });
     }
 
