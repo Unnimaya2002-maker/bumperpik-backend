@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\Subscription;
 use App\Models\Vendor;
 use App\Models\VendorSubscription;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
+use Carbon\Carbon;
 
 class VendorAuthService
 {
@@ -86,16 +88,34 @@ class VendorAuthService
 
     public function selectSubscription($vendor, $data)
     {
+        $subscription = Subscription::find($data['subscription_id']);
+        $startDate = Carbon::today();
+
+        // Set end date based on time period
+        switch ($subscription->time_period) {
+            case 'monthly':
+                $endDate = $startDate->copy()->addMonth();
+                break;
+            case 'quarterly':
+                $endDate = $startDate->copy()->addMonths(3);
+                break;
+            case 'annually':
+                $endDate = $startDate->copy()->addYear();
+                break;
+            default:
+                throw new \Exception("Invalid subscription time period.");
+        }
+
         VendorSubscription::updateOrCreate(
             [
                 'vendor_id' => $vendor->id,
-                'subscription_id' => $data['subscription_id'],
+                'subscription_id' => $subscription->id,
             ],
             [
                 'payment_transaction_id' => $data['payment_transaction_id'] ?? null,
                 'status' => $data['status'] ?? 0,
-                'start_date' => $data['start_date'],
-                'end_date' => $data['end_date'],
+                'start_date' => $startDate->format('Y-m-d'),
+                'end_date' => $endDate->format('Y-m-d'),
             ]
         );
 

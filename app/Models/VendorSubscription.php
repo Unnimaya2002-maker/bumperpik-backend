@@ -14,4 +14,14 @@ class VendorSubscription extends Model
         'start_date',
         'end_date',
     ];
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
+
+    public function subscription()
+    {
+        return $this->belongsTo(Subscription::class);
+    }
 }
