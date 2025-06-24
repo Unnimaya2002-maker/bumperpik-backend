@@ -11,7 +11,7 @@ class Vendor extends Authenticatable implements JWTSubject
     protected $fillable = [
         'image',
         'name',
-        'subscription_id',
+        // 'subscription_id',
         'establishment_name',
         'brand_name',
         'phone_number',
@@ -48,5 +48,10 @@ class Vendor extends Authenticatable implements JWTSubject
     public function subscription()
     {
         return $this->belongsTo(Subscription::class);
+    }
+
+    public function activeSubscription()
+    {
+        return $this->hasOne(VendorSubscription::class);
     }
 }

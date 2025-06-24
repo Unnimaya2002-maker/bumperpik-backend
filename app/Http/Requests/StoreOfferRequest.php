@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Promotion;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -25,7 +26,7 @@ class StoreOfferRequest extends FormRequest
     {
         return [
             'vendor_id' => 'required|exists:vendors,id',
-            'sub_category_id' => 'required|exists:categories,id',
+            'sub_category_id' => 'nullable|exists:categories,id',
             'offer_template' => 'nullable|string',
             'image_appearance' => 'nullable|string',
             'heading' => 'nullable|string',
@@ -43,6 +44,37 @@ class StoreOfferRequest extends FormRequest
             'delete_media_ids' => 'nullable|array',
             'delete_media_ids.*' => 'nullable|integer|exists:promotion_media,id',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $vendor = auth('vendor')->user();
+
+            if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
+                $validator->errors()->add('subscription', 'Active subscription not found.');
+                return;
+            }
+
+            $activeSubscription = $vendor->activeSubscription;
+            $features = $vendor->activeSubscription->subscription->features ?? [];
+
+            $limit = collect($features)->firstWhere('name', 'Offer upload per quarter')->pivot['value'] ?? null;
+
+            $periodStart = $activeSubscription->start_date;
+            $periodEnd = $activeSubscription->end_date;
+
+            if ($limit !== null) {
+                $currentOffers = Promotion::withTrashed()
+                    ->where('vendor_id', $vendor->id)
+                    ->whereBetween('created_at', [$periodStart, $periodEnd])
+                    ->count();
+
+                if ($currentOffers >= (int) $limit) {
+                    $validator->errors()->add('offer_limit', 'You have reached your offer upload limit.');
+                }
+            }
+        });
     }
 
     protected function failedValidation(Validator $validator)

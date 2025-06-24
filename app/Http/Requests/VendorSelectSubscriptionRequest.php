@@ -25,34 +25,23 @@ class VendorSelectSubscriptionRequest extends FormRequest
     {
         return [
             'subscription_id' => 'required|exists:subscriptions,id',
+            'payment_transaction_id' => 'nullable|required_if:status,1|string|max:255',
+            'status' => 'required|boolean',
         ];
-    }
-
-    public function prepareForValidation()
-    {
-        $vendor = auth('vendor')->user();
-
-        if ($vendor && $vendor->subscription_id) {
-            throw new HttpResponseException(
-                response()->json([
-                    'code' => 403,
-                    'message' => 'You have already selected a subscription plan.',
-                ], 403)
-            );
-        }
     }
 
     /**
      * Handle a failed validation attempt.
      */
 
-    public function failedValidation(Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
+        $firstError = collect($validator->errors()->all())->first();
+
         throw new HttpResponseException(
             response()->json([
                 'code' => 422,
-                'message' => 'Invalid subscription request',
-                'errors' => $validator->errors()
+                'message' => $firstError,
             ], 422)
         );
     }
