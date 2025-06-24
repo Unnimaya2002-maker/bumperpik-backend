@@ -46,8 +46,8 @@ class UpdateVendorRequest extends FormRequest
             'establishment_address' => 'required|string|max:500',
             'outlet_address'     => 'required|string|max:500',
             'gst_number'         => 'nullable|string|max:20',
-            'shop_opening_time'  => 'required|date_format:H:i',
-            'shop_closing_time'  => 'required|date_format:H:i|after:shop_opening_time',
+            'start_time'  => 'required|date_format:h:i A',
+            'close_time'  => 'required|date_format:h:i A',
         ];
     }
 

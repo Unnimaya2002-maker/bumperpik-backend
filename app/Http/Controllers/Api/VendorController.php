@@ -33,6 +33,15 @@ class VendorController extends Controller
         $vendor = auth('vendor')->user();
         $data = $request->validated();
 
+        // Add start_time and close_time only if provided
+        if ($request->filled('start_time')) {
+            $data['start_time'] = $request->input('start_time');
+        }
+
+        if ($request->filled('close_time')) {
+            $data['close_time'] = $request->input('close_time');
+        }
+
         if ($request->hasFile('image')) {
             if ($vendor->image && Storage::disk('s3')->exists($vendor->image)) {
                 Storage::disk('s3')->delete($vendor->image);
