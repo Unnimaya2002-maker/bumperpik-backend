@@ -25,9 +25,11 @@ class Vendor extends Authenticatable implements JWTSubject
         'gst_certificate',
         'status',
         'approval',
-        'rejection_reason'
+        'rejection_reason',
+        'start_time',
+        'close_time',
     ];
-    
+
     public function getJWTIdentifier()
     {
         return $this->getKey();
