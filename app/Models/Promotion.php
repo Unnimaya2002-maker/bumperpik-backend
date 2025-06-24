@@ -12,6 +12,7 @@ class Promotion extends Model
     protected $fillable = [
         'type',
         'vendor_id',
+        'sub_category_id',
         'template',
         'image_appearance',
         'heading',

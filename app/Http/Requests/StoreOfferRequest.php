@@ -25,6 +25,7 @@ class StoreOfferRequest extends FormRequest
     {
         return [
             'vendor_id' => 'required|exists:vendors,id',
+            'sub_category_id' => 'required|exists:categories,id',
             'offer_template' => 'nullable|string',
             'image_appearance' => 'nullable|string',
             'heading' => 'nullable|string',

@@ -86,7 +86,7 @@ Route::prefix('customer')->group(function () {
         Route::post('/search', [SearchController::class, 'index']);
 
         // Offers
-        Route::get('/offers', [OfferController::class, 'customeroffers']);
+        Route::post('/offers', [OfferController::class, 'customeroffers']);
         Route::get('/offers-details/{id}', [OfferController::class, 'show']);
 
         // Cart Offer

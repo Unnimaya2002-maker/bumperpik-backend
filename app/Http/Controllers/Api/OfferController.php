@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\CustomerOfferRequest;
 use App\Http\Requests\DeleteOfferMediaRequest;
 use App\Http\Requests\DeleteOfferRequest;
 use App\Http\Resources\CategoryResource;
@@ -99,20 +100,39 @@ class OfferController extends Controller
         ]);
     }
 
-    public function customeroffers(){
-
+    public function customeroffers(CustomerOfferRequest $request)
+    {
         $customerId = auth()->id();
 
         $cartOfferIds = CartPromotion::where('customer_id', $customerId)
             ->pluck('promotion_id')
             ->toArray();
 
-        $offers =  Promotion::with('media')->where('type', 'offer')
+        // Single category ID from request
+        $validated = $request->validated();
+        $categoryId = $validated['category_id'] ?? null;
+        $subCategoryId = $validated['sub_category_id'] ?? null;
+
+        // Build base query
+        $offersQuery = Promotion::with(['media', 'vendor'])
+            ->where('type', 'offer')
             ->whereNotIn('id', $cartOfferIds)
             ->whereDate('start_date', '<=', now())
-            ->whereDate('end_date', '>=', now())
-            ->latest()
-            ->get();
+            ->whereDate('end_date', '>=', now());
+
+        // Apply category filter via vendor relationship
+        if (!empty($categoryId)) {
+            $offersQuery->whereHas('vendor', function ($q) use ($categoryId) {
+                $q->where('category_id', $categoryId);
+            });
+        }
+
+        // Apply Sub-Category filter
+        if (!empty($subCategoryId)) {
+            $offersQuery->where('sub_category_id', $subCategoryId);
+        }
+
+        $offers = $offersQuery->latest()->get();
 
         $categories = $this->categoryService->getAll();
 
@@ -123,5 +143,4 @@ class OfferController extends Controller
             'categories' => CategoryResource::collection($categories),
         ]);
     }
-
 }

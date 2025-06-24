@@ -25,6 +25,7 @@ class OfferResource extends JsonResource
         return [
             'id' => $this->id,
             'vendor_id' => $this->vendor_id,
+            'sub_category_id' => $this->sub_category_id,
             'offer_template' => $this->template,
             'image_appearance' => $this->image_appearance,
             'title' => $this->title,
