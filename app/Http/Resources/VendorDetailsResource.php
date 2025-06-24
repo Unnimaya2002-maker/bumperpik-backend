@@ -17,7 +17,6 @@ class VendorDetailsResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'subscription' => optional($this->subscription)->name,
             'establishment_name' => $this->establishment_name,
             'brand_name' => $this->brand_name,
             'phone_number' => $this->phone_number,
@@ -28,6 +27,13 @@ class VendorDetailsResource extends JsonResource
             'gst_number' => $this->gst_number,
             'gst_certificate_url' => $this->gst_certificate ? Storage::disk('s3')->url($this->gst_certificate) : null,
             'created_at' => $this->created_at->toDateTimeString(),
+            'active_subscription' => [
+                'subscription_id' => $this->activeSubscription->subscription_id,
+                'payment_transaction_id' => $this->activeSubscription->payment_transaction_id,
+                'status' => $this->activeSubscription->status,
+                'start_date' => $this->activeSubscription->start_date,
+                'end_date' => $this->activeSubscription->end_date,
+            ]
         ];
     }
 }

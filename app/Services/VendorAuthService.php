@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Vendor;
+use App\Models\VendorSubscription;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
@@ -83,10 +84,20 @@ class VendorAuthService
         ];
     }
 
-    public function selectSubscription($vendor, $subscriptionId)
+    public function selectSubscription($vendor, $data)
     {
-        $vendor->subscription_id = $subscriptionId;
-        $vendor->save();
+        VendorSubscription::updateOrCreate(
+            [
+                'vendor_id' => $vendor->id,
+                'subscription_id' => $data['subscription_id'],
+            ],
+            [
+                'payment_transaction_id' => $data['payment_transaction_id'] ?? null,
+                'status' => $data['status'] ?? 0,
+                'start_date' => $data['start_date'],
+                'end_date' => $data['end_date'],
+            ]
+        );
 
         return $vendor;
     }

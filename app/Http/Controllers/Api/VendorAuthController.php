@@ -104,7 +104,7 @@ class VendorAuthController extends Controller
     {
         $vendor = auth('vendor')->user();
 
-        $this->vendorAuthService->selectSubscription($vendor, $request->subscription_id);
+        $this->vendorAuthService->selectSubscription($vendor, $request->validated());
 
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
