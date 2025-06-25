@@ -100,13 +100,12 @@ class VendorAuthService
         } else {
             $findEndDate = Carbon::today();
         }
-        dd($subscription->time_period);
         // Set end date based on time period
         switch ($subscription->time_period) {
             case 'monthly':
                 $endDate = $findEndDate->copy()->addMonth();
                 break;
-            case 'quarterly':
+            case 'quaterly':
                 $endDate = $findEndDate->copy()->addMonths(3);
                 break;
             case 'annually':
