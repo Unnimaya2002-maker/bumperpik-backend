@@ -17,6 +17,7 @@ use App\Http\Resources\OfferResource;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreOfferRequest;
 use App\Notifications\VendorOfferModified;
+use DB;
 
 class OfferController extends Controller
 {
@@ -103,7 +104,7 @@ class OfferController extends Controller
     public function customeroffers(CustomerOfferRequest $request)
     {
         $customerId = auth()->id();
-
+        DB::enableQueryLog();
         $cartOfferIds = CartPromotion::where('customer_id', $customerId)
             ->pluck('promotion_id')
             ->toArray();
@@ -117,7 +118,7 @@ class OfferController extends Controller
         $offersQuery = Promotion::with(['media', 'vendor'])
             ->where('type', 'offer')
             ->whereNotIn('id', $cartOfferIds)
-            ->where('approval', '===', 'Accepted')
+            ->where('approval', '==', 'Accepted')
             ->whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now());
 
@@ -134,7 +135,7 @@ class OfferController extends Controller
         }
 
         $offers = $offersQuery->latest()->get();
-
+        dd(DB::getQueryLog());
         $categories = $this->categoryService->getAll();
 
         return response()->json([
