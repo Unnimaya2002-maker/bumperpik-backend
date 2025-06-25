@@ -135,7 +135,7 @@ class OfferController extends Controller
         }
 
         $offers = $offersQuery->latest()->get();
-        dd(DB::getQueryLog());
+        // dd(DB::getQueryLog());
         $categories = $this->categoryService->getAll();
 
         return response()->json([
