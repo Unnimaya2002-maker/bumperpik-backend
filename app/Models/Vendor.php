@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
+use Carbon\Carbon;
 
 class Vendor extends Authenticatable implements JWTSubject
 {
@@ -52,6 +53,9 @@ class Vendor extends Authenticatable implements JWTSubject
 
     public function activeSubscription()
     {
-        return $this->hasOne(VendorSubscription::class);
+        return $this->hasOne(VendorSubscription::class)
+            ->where('status', 1)
+            ->where('start_date', '<=', Carbon::now())
+            ->where('end_date', '>=', Carbon::now());
     }
 }

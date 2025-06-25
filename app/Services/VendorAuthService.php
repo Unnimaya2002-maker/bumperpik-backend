@@ -89,6 +89,7 @@ class VendorAuthService
     public function selectSubscription($vendor, $data)
     {
         $subscription = Subscription::find($data['subscription_id']);
+        $activeSubscription = $vendor->activeSubscription;
         $startDate = Carbon::today();
 
         // Set end date based on time period
