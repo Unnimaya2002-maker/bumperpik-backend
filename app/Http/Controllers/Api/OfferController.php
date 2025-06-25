@@ -118,7 +118,7 @@ class OfferController extends Controller
         $offersQuery = Promotion::with(['media', 'vendor'])
             ->where('type', 'offer')
             ->whereNotIn('id', $cartOfferIds)
-            ->where('approval', '==', 'Accepted')
+            ->where('approval', 'Accepted')
             ->whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now());
 
