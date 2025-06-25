@@ -91,17 +91,26 @@ class VendorAuthService
         $subscription = Subscription::find($data['subscription_id']);
         $activeSubscription = $vendor->activeSubscription;
         $startDate = Carbon::today();
-
+        if ($activeSubscription && 
+            Carbon::parse($activeSubscription->end_date) >= $startDate && 
+            ($activeSubscription->subscription->time_period !== $subscription->time_period || 
+            Carbon::parse($activeSubscription->start_date) < $startDate)) 
+        {
+            $findEndDate = Carbon::parse($activeSubscription->end_date);
+        } else {
+            $findEndDate = Carbon::today();
+        }
+        
         // Set end date based on time period
         switch ($subscription->time_period) {
             case 'monthly':
-                $endDate = $startDate->copy()->addMonth();
+                $endDate = $findEndDate->copy()->addMonth();
                 break;
             case 'quarterly':
-                $endDate = $startDate->copy()->addMonths(3);
+                $endDate = $findEndDate->copy()->addMonths(3);
                 break;
             case 'annually':
-                $endDate = $startDate->copy()->addYear();
+                $endDate = $findEndDate->copy()->addYear();
                 break;
             default:
                 throw new \Exception("Invalid subscription time period.");
@@ -110,9 +119,9 @@ class VendorAuthService
         VendorSubscription::updateOrCreate(
             [
                 'vendor_id' => $vendor->id,
-                'subscription_id' => $subscription->id,
             ],
             [
+                'subscription_id' => $subscription->id,
                 'payment_transaction_id' => $data['payment_transaction_id'] ?? null,
                 'status' => $data['status'] ?? 0,
                 'start_date' => $startDate->format('Y-m-d'),

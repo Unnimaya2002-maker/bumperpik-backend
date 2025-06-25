@@ -8,10 +8,11 @@ class SubscriptionResource extends ResourceCollection
 {
     public function toArray($request)
     {
-        return $this->collection->groupBy('name')->map(function ($group) {
-            return $group->map(function ($subscription) {
+        return $this->collection->groupBy('name')->map(function ($group, $name) {
+            return $group->map(function ($subscription) use ($name) {
                 return [
                     'id' => $subscription->id,
+                    'name' => $name,
                     'time_period' => $subscription->time_period,
                     'price' => $subscription->price,
                     'features' => $subscription->features->map(function ($feature) {

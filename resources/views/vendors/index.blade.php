@@ -81,7 +81,7 @@
                                             <td>{{ $vendor->establishment_name }}</td>
                                             <td>{{ $vendor->phone_number }}</td>
                                             <td>{{ $vendor->email }}</td>
-                                            <td>{{ $vendor->subscription->name ?? 'N/A' }}</td>
+                                            <td>{{ $vendor->activeSubscription->subscription->name ?? 'N/A' }}</td>
                                             @can('vendor edit')
                                                 <td>
                                                     <form method="POST" action="{{ route('vendors.status-update') }}">
@@ -190,7 +190,7 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Subscription</th>
-                                                                                    <td scope="col">{{ $vendor->subscription->name ?? 'N/A' }}</td>
+                                                                                    <td scope="col">{{ $vendor->activeSubscription->subscription->name ?? 'N/A' }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Status</th>

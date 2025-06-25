@@ -27,13 +27,26 @@ class VendorDetailsResource extends JsonResource
             'gst_number' => $this->gst_number,
             'gst_certificate_url' => $this->gst_certificate ? Storage::disk('s3')->url($this->gst_certificate) : null,
             'created_at' => $this->created_at->toDateTimeString(),
-            'active_subscription' => [
-                'subscription_id' => $this->activeSubscription->subscription_id,
-                'payment_transaction_id' => $this->activeSubscription->payment_transaction_id,
-                'status' => $this->activeSubscription->status,
+            'subscription' => $this->activeSubscription ? [
+                'id' => $this->activeSubscription->subscription_id,
+                'name' => $this->activeSubscription->subscription->name,
+                'time_period' => $this->activeSubscription->subscription->time_period,
+                'price' => $this->activeSubscription->subscription->price,
+                'status' => $this->status,
                 'start_date' => $this->activeSubscription->start_date,
                 'end_date' => $this->activeSubscription->end_date,
-            ]
+                'features' => $this->activeSubscription->subscription->features->map(function ($feature) {
+                    $rawValue = $feature->pivot->value;
+                    return [
+                        'id' => $feature->id,
+                        'name' => $feature->name,
+                        'type' => $feature->type,
+                        'value' => $feature->type === 'boolean'
+                            ? ($rawValue === '1' || $rawValue === 1 || $rawValue === '✔' ? true : false)
+                            : $rawValue,
+                    ];
+                }),
+            ] : (object)[],
         ];
     }
 }

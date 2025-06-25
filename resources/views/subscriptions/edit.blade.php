@@ -64,7 +64,7 @@
                                 <select name="time_period" id="time_period" class="form-select">
                                     <option value="monthly" {{ old('time_period', $subscription->time_period) == 'monthly' ? 'selected' : '' }}>Monthly</option>
                                     <option value="quaterly" {{ old('time_period', $subscription->time_period) == 'quaterly' ? 'selected' : '' }}>Quaterly</option>
-                                    <option value="annual" {{ old('time_period', $subscription->time_period) == 'annual' ? 'selected' : '' }}>Annual</option>
+                                    <option value="annually" {{ old('time_period', $subscription->time_period) == 'annually' ? 'selected' : '' }}>Annually</option>
                                 </select>
                             </div>
                             <div class="col-sm-4">
