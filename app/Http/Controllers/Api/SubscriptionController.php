@@ -22,7 +22,7 @@ class SubscriptionController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Subscriptions fetched successfully',
-            'data' => SubscriptionResource::collection($subscriptions),
+            'data' => new SubscriptionResource($subscriptions),
         ]);
     }
 }
