@@ -91,16 +91,16 @@ class VendorAuthService
         $subscription = Subscription::find($data['subscription_id']);
         $activeSubscription = $vendor->activeSubscription;
         $startDate = Carbon::today();
-        if ($activeSubscription && 
-            Carbon::parse($activeSubscription->end_date) >= $startDate && 
-            ($activeSubscription->subscription->time_period !== $subscription->time_period || 
-            Carbon::parse($activeSubscription->start_date) < $startDate)) 
+        if ($activeSubscription &&
+            Carbon::parse($activeSubscription->end_date) >= $startDate &&
+            ($activeSubscription->subscription->time_period !== $subscription->time_period ||
+            Carbon::parse($activeSubscription->start_date) < $startDate))
         {
             $findEndDate = Carbon::parse($activeSubscription->end_date);
         } else {
             $findEndDate = Carbon::today();
         }
-        
+        dd($subscription->time_period);
         // Set end date based on time period
         switch ($subscription->time_period) {
             case 'monthly':
