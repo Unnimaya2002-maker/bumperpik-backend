@@ -15,7 +15,6 @@ class VendorProfileResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        // dd($this->subscription);
         return [
             'id' => $this->id,
             'image_url' => $this->image ? Storage::disk('s3')->url($this->image) : null,
@@ -30,22 +29,25 @@ class VendorProfileResource extends JsonResource
             'gst_number' => $this->gst_number,
             'start_time' => $this->start_time,
             'close_time' => $this->close_time,
-            'subscription' => $this->subscription ? [
-            'id' => $this->subscription->id,
-            'name' => $this->subscription->name,
-            'time_period' => $this->subscription->time_period,
-            'price' => $this->subscription->price,
-            'features' => $this->subscription->features->map(function ($feature) {
-                $rawValue = $feature->pivot->value;
-                return [
-                'id' => $feature->id,
-                'name' => $feature->name,
-                'type' => $feature->type,
-                'value' => $feature->type === 'boolean'
-                    ? ($rawValue === '1' || $rawValue === 1 || $rawValue === '✔' ? true : false)
-                    : $rawValue,
-                ];
-            }),
+            'subscription' => $this->activeSubscription ? [
+                'id' => $this->activeSubscription->subscription_id,
+                'name' => $this->activeSubscription->subscription->name,
+                'time_period' => $this->activeSubscription->subscription->time_period,
+                'price' => $this->activeSubscription->subscription->price,
+                'status' => $this->status,
+                'start_date' => $this->activeSubscription->start_date,
+                'end_date' => $this->activeSubscription->end_date,
+                'features' => $this->activeSubscription->subscription->features->map(function ($feature) {
+                    $rawValue = $feature->pivot->value;
+                    return [
+                        'id' => $feature->id,
+                        'name' => $feature->name,
+                        'type' => $feature->type,
+                        'value' => $feature->type === 'boolean'
+                            ? ($rawValue === '1' || $rawValue === 1 || $rawValue === '✔' ? true : false)
+                            : $rawValue,
+                    ];
+                }),
             ] : (object)[],
         ];
 

@@ -67,7 +67,7 @@
                                             Monthly</option>
                                         <option value="quaterly" {{ old('time_period') == 'quaterly' ? 'selected' : '' }}>
                                             Quaterly</option>
-                                        <option value="annual" {{ old('time_period') == 'annual' ? 'selected' : '' }}>Annual
+                                        <option value="annually" {{ old('time_period') == 'annually' ? 'selected' : '' }}>Annually
                                         </option>
                                     </select>
                                 </div>
