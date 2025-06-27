@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/customers/{customer}/edit', [CustomerController::class, 'edit'])->name('customers.edit')->middleware('can:customer edit');
     Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update')->middleware('can:customer edit');
     Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])->name('customers.destroy')->middleware('can:customer delete');
+    Route::post('/customers/status-update', [CustomerController::class, 'statusUpdate'])->name('customers.status-update')->middleware('can:customer edit');
 
     // Vendors
     Route::get('/vendors', [VendorController::class, 'index'])->name('vendors.index')->middleware('can:vendor list');

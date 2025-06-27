@@ -75,7 +75,7 @@ Route::prefix('customer')->group(function () {
     Route::post('/verify-otp', [CustomerAuthController::class, 'verifyOtp']);
     Route::post('/auth-google', [CustomerAuthController::class, 'authGoogle']);
 
-    Route::middleware('auth:customer')->group(function () {
+    Route::middleware(['auth:customer', 'check.customer.status'])->group(function () {
         Route::get('/refresh-token', [CustomerAuthController::class, 'refresh']);
 
         // Profile

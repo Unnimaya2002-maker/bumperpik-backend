@@ -18,7 +18,7 @@ class PermissionSyncSeeder extends Seeder
             'user' => ['create', 'edit', 'delete', 'view', 'list'],
             'role' => ['create', 'edit', 'delete', 'view', 'list'],
             'vendor' => ['edit', 'delete', 'view', 'list'],
-            'customer' => ['delete', 'view', 'list'],
+            'customer' => ['edit', 'delete', 'view', 'list'],
             'category' => ['create', 'edit', 'delete', 'view', 'list'],
             'offer' => ['edit', 'delete', 'view', 'list'],
             'subscription' => ['create', 'edit', 'delete', 'view', 'list'],

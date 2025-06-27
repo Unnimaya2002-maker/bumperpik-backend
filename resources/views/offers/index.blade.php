@@ -56,7 +56,7 @@
                             <table id="datatable-basic" class="table table-bordered text-nowrap w-100">
                                 <thead>
                                     <tr>
-                                        <th>Vendor</th>
+                                        <th>Client</th>
                                         <th>Title</th>
                                         <th>Discount</th>
                                         <th>Start Date</th>
@@ -135,7 +135,7 @@
                                                                         <table class="table text-nowrap table-bordered">
                                                                             <tbody>
                                                                                 <tr>
-                                                                                    <th scope="col">Vendor</th>
+                                                                                    <th scope="col">Client</th>
                                                                                     <td scope="col">{{ $offer->vendor->establishment_name }}</td>
                                                                                 </tr>
                                                                                 <tr>

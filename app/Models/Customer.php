@@ -8,7 +8,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class Customer extends Authenticatable implements JWTSubject
 {
-    protected $fillable = ['image','name' , 'phone_number', 'email'];
+    protected $fillable = ['image','name' , 'phone_number', 'email', 'status'];
 
     public function getJWTIdentifier()
     {

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Customer;
 use Illuminate\Http\Request;
+use App\Mail\CustomerStatusChanged;
+use Illuminate\Support\Facades\Mail;
 
 class CustomerController extends Controller
 {
@@ -30,5 +32,18 @@ class CustomerController extends Controller
     {
         $customer->delete();
         return redirect()->back()->with('success', 'Customer deleted successfully!');
+    }
+
+    public function statusUpdate(Request $request)
+    {
+        $customer = Customer::findOrFail($request->customer_id);
+        $customer->status = $request->status ? 1 : 0;
+        $customer->save();
+
+        if (!empty($customer->email)) {
+            Mail::to($customer->email)->send(new CustomerStatusChanged($customer));
+        }
+
+        return back()->with('success', 'Customer status updated successfully.');
     }
 }
