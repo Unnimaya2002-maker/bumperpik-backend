@@ -18,7 +18,10 @@ class Category extends Model
     {
         return $this->hasMany(Category::class, 'parent_id');
     }
-
+    public function subcategory()
+    {
+        return $this->hasMany(Category::class, 'parent_id');
+    }
     protected static function boot()
     {
         parent::boot();

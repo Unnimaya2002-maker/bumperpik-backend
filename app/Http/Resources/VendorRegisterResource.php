@@ -20,7 +20,26 @@ class VendorRegisterResource extends JsonResource
             'brand_name' => $this->brand_name,
             'phone_number' => $this->phone_number,
             'email' => $this->email,
-            'category' => $this->category,
+            'category' => [
+                        'id' => $this->category->id ?? null,
+                        'name' => $this->category->name ?? null,
+                        'slug' => $this->category->slug ?? null,
+                        'image' => $this->category->image ?? null,
+                        'created_at' => $this->category->created_at ?? null,
+                        'updated_at' => $this->category->updated_at ?? null,
+                        'parent_id' => $this->category->parent_id ?? null,
+                        'subcategory' => $this->category->subcategory ? $this->category->subcategory->map(function ($sub) {
+                            return [
+                                'id' => $sub->id,
+                                'name' => $sub->name,
+                                'slug' => $sub->slug,
+                                'image' => $sub->image,
+                                'created_at' => $sub->created_at,
+                                'updated_at' => $sub->updated_at,
+                                'parent_id' => $sub->parent_id,
+                            ];
+                        }) : [],
+                    ],
             'subscription' => $this->activeSubscription ? [
                 'id' => $this->activeSubscription->subscription_id,
                 'name' => $this->activeSubscription->subscription->name,

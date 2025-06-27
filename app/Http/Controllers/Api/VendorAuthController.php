@@ -61,6 +61,7 @@ class VendorAuthController extends Controller
 
     public function verifyOtp(VendorVerifyOtpRequest $request)
     {
+        // dd('helo');
         $result = $this->vendorAuthService->verifyOtp($request->phone_number, $request->otp);
 
         if (!$result['success']) {
