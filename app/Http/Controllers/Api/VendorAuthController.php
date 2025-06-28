@@ -144,9 +144,9 @@ class VendorAuthController extends Controller
 
     public function refresh()
     {
-        $vendor = auth('vendor')->user();
-
-        $newToken = auth('vendor')->refresh();
+        $expiredToken = JWTAuth::getToken();
+        $newToken = JWTAuth::refresh($expiredToken);
+        $vendor = JWTAuth::setToken($newToken)->authenticate();
 
         $isRegistered = !empty($vendor->establishment_name) ? 1 : 0;
         $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
