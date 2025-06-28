@@ -10,6 +10,7 @@ use App\Models\CartPromotion;
 use App\Models\Promotion;
 use App\Models\User;
 use App\Services\CategoryService;
+use App\Services\SearchService;
 use Illuminate\Http\Request;
 use App\Services\OfferService;
 use App\Http\Controllers\Controller;
@@ -17,16 +18,18 @@ use App\Http\Resources\OfferResource;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreOfferRequest;
 use App\Notifications\VendorOfferModified;
-use DB;
+use App\Helpers\Helper;
 
 class OfferController extends Controller
 {
     protected $offerService;
+    protected $searchService;
     protected $categoryService;
 
-    public function __construct(OfferService $offerService, CategoryService $categoryService)
+    public function __construct(OfferService $offerService, CategoryService $categoryService, SearchService $searchService)
     {
         $this->offerService = $offerService;
+        $this->searchService = $searchService;
         $this->categoryService = $categoryService;
     }
 
@@ -103,18 +106,21 @@ class OfferController extends Controller
 
     public function customeroffers(CustomerOfferRequest $request)
     {
-        $customerId = auth()->id();
-        DB::enableQueryLog();
-        $cartOfferIds = CartPromotion::where('customer_id', $customerId)
+        $customer = auth()->user();
+        $customerLat = $customer->latitude;
+        $customerLng = $customer->longitude;
+
+        $cartOfferIds = CartPromotion::where('customer_id', $customer->id)
             ->pluck('promotion_id')
             ->toArray();
 
-        // Single category ID from request
         $validated = $request->validated();
         $categoryId = $validated['category_id'] ?? null;
         $subCategoryId = $validated['sub_category_id'] ?? null;
+        $sortBy = $validated['sort_by'] ?? null;
+        $distanceFilter = $validated['distance_filter'] ?? null;
+        $search = $validated['search'] ?? null;
 
-        // Build base query
         $offersQuery = Promotion::with(['media', 'vendor'])
             ->where('type', 'offer')
             ->whereNotIn('id', $cartOfferIds)
@@ -122,21 +128,61 @@ class OfferController extends Controller
             ->whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now());
 
-        // Apply category filter via vendor relationship
         if (!empty($categoryId)) {
-            $offersQuery->whereHas('vendor', callback: function ($q) use ($categoryId) {
+            $offersQuery->whereHas('vendor', function ($q) use ($categoryId) {
                 $q->where('category_id', $categoryId);
             });
         }
 
-        // Apply Sub-Category filter
         if (!empty($subCategoryId)) {
             $offersQuery->where('sub_category_id', $subCategoryId);
         }
 
-        $offers = $offersQuery->latest()->get();
-        // dd(DB::getQueryLog());
+        if (!empty($sortBy) && in_array($sortBy, [1, 2])) {
+            $offersQuery->latest();
+        }
+
+        $offers = $offersQuery->get();
+
+        // Add distance
+        $offers->each(function ($offer) use ($customerLat, $customerLng) {
+            $vendor = $offer->vendor;
+            $offer->distance = Helper::geo_distance(
+                $customerLat,
+                $customerLng,
+                $vendor->latitude ?? 0,
+                $vendor->longitude ?? 0
+            );
+        });
+
+        // Apply Distance Filter
+        if ($distanceFilter) {
+            $offers = $offers->filter(function ($offer) use ($distanceFilter) {
+                return $offer->distance <= (int)$distanceFilter;
+            })->values();
+        }
+
+        // Sort
+        if ($sortBy == 2) {
+            $offers = $offers->sortBy('distance')->values();
+        } elseif ($sortBy == 3) {
+            $offers = $offers->sortByDesc('distance')->values();
+        }
+
         $categories = $this->categoryService->getAll();
+
+        if (!empty($search)) {
+            $offersQuery->where(function ($query) use ($search) {
+                $query->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%")
+                    ->orWhereHas('vendor', function ($q) use ($search) {
+                        $q->where('establishment_name', 'LIKE', "%{$search}%")
+                            ->orWhere('brand_name', 'LIKE', "%{$search}%");
+                    });
+            });
+
+            $this->searchService->create($request->validated());
+        }
 
         return response()->json([
             'code' => 200,

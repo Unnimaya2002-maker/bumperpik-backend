@@ -26,6 +26,9 @@ class CustomerOfferRequest extends FormRequest
         return [
             'category_id' => 'nullable|exists:categories,id',
             'sub_category_id' => 'nullable|exists:categories,id',
+            'sort_by' => 'nullable|in:1,2,3',
+            'distance_filter' => 'nullable|in:1,3,5,10,beyond',
+            'search' => 'nullable|string',
         ];
     }
 
