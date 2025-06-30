@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\CartOfferController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
@@ -30,6 +31,14 @@ Route::prefix('vendor')->group(function () {
     Route::get('/refresh-token', [VendorAuthController::class, 'refresh']);
 
     Route::middleware('auth:vendor')->group(function () {
+
+        // Events
+        Route::get('/events', [EventController::class, 'index']);
+        Route::post('/events/store', [EventController::class, 'store']);
+        Route::get('/events/show/{id}', [EventController::class, 'show']);
+        Route::post('/events/update/{id}', [EventController::class, 'update']);
+        Route::post('/events/destroy/{id}', [EventController::class, 'destroy']);
+
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
 
