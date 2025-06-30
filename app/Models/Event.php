@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Event extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = ['vendor_id', 'banner_image', 'title', 'description', 'address', 'start_date', 'end_date', 'approval'];
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
+}
