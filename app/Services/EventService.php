@@ -9,6 +9,11 @@ class EventService
 {
     public function getAll()
     {
+        return Event::latest()->get();
+    }
+
+    public function getAllVendorSpecific()
+    {
         return Event::where('vendor_id', auth('vendor')->id())->latest()->get();
     }
 

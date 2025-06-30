@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\CustomerOfferRequest;
 use App\Http\Requests\DeleteOfferMediaRequest;
 use App\Http\Requests\DeleteOfferRequest;
+use App\Http\Resources\CartOfferResource;
 use App\Http\Resources\CategoryResource;
 use App\Models\CartPromotion;
 use App\Models\Promotion;
 use App\Models\User;
+use App\Services\CartOfferService;
 use App\Services\CategoryService;
 use App\Services\SearchService;
 use Illuminate\Http\Request;
@@ -23,12 +25,14 @@ use App\Helpers\Helper;
 class OfferController extends Controller
 {
     protected $offerService;
+    protected $cartOfferService;
     protected $searchService;
     protected $categoryService;
 
-    public function __construct(OfferService $offerService, CategoryService $categoryService, SearchService $searchService)
+    public function __construct(OfferService $offerService, CartOfferService $cartOfferService, CategoryService $categoryService, SearchService $searchService)
     {
         $this->offerService = $offerService;
+        $this->cartOfferService = $cartOfferService;
         $this->searchService = $searchService;
         $this->categoryService = $categoryService;
     }
@@ -190,5 +194,16 @@ class OfferController extends Controller
             'offers' => OfferResource::collection($offers),
             'categories' => CategoryResource::collection($categories),
         ]);
+    }
+
+    public function history($id)
+    {
+        $avail_offers = $this->cartOfferService->getAllRedeemOffers($id);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Data fetched successfully!',
+            'data' => CartOfferResource::collection($avail_offers),
+        ], 200);
     }
 }

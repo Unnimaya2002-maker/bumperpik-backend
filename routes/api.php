@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\EventRegisterController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
@@ -53,6 +54,7 @@ Route::prefix('vendor')->group(function () {
         Route::post('/offers-update/{id}', [OfferController::class, 'update']);
         Route::post('/offers-destroy/{id}', [OfferController::class, 'destroy']);
         Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
+        Route::get('/offers-history/{id}', [OfferController::class, 'history']);
 
         // Scratch Card
         Route::get('/scratch-cards', [ScratchCardController::class, 'index']);
@@ -89,6 +91,14 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+
+        // Event Register
+        Route::get('/event-registers', [EventRegisterController::class, 'index']);
+        Route::post('/event-registers/store', [EventRegisterController::class, 'store']);
+        Route::post('/event-registers/destroy/{id}', [EventRegisterController::class, 'destroy']);
+
+        // Events
+        Route::get('/events', [EventController::class, 'customerIndex']);
 
         // Search
         Route::post('/search', [SearchController::class, 'index']);
