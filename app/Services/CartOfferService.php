@@ -13,9 +13,15 @@ class CartOfferService
         return CartPromotion::where('status', 0)->where('customer_id', auth('customer')->id())->latest()->get();
     }
 
-    public function getAllRedeemOffers()
+    public function getAllRedeemOffers($offerId = null)
     {
-        return CartPromotion::where('status', 1)->where('customer_id', auth('customer')->id())->latest()->get();
+        $query = CartPromotion::where('status', 1);
+
+        if ($offerId) {
+            $query->where('promotion_id', $offerId);
+        }
+
+        return $query->latest()->get();
     }
 
     public function create($data)
