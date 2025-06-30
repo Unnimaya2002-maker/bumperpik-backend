@@ -52,7 +52,7 @@ class StoreOfferRequest extends FormRequest
             $vendor = auth('vendor')->user();
 
             if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
-                $validator->errors()->add('subscription', 'Active subscription not found.');
+                $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
                 return;
             }
 

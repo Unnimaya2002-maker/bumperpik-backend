@@ -58,6 +58,7 @@
                                     <tr>
                                         <th>Phone Number</th>
                                         <th>Email</th>
+                                        <th>Active</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -66,6 +67,17 @@
                                         <tr>
                                             <td>{{ $customer->phone_number }}</td>
                                             <td>{{ $customer->email }}</td>
+                                            <td>
+                                                <form method="POST" action="{{ route('customers.status-update') }}">
+                                                    @csrf
+                                                    <input type="hidden" name="customer_id" value="{{ $customer->id }}">
+                                                    <div class="form-check form-check-md form-switch">
+                                                        <input class="form-check-input" type="checkbox" name="status"
+                                                            role="switch" {{ $customer->status ? 'checked' : '' }}
+                                                            onchange="this.form.submit()">
+                                                    </div>
+                                                </form>
+                                            </td>
                                             <td>
                                                 @can('customer view')
                                                     <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"

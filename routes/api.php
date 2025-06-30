@@ -27,9 +27,9 @@ Route::prefix('vendor')->group(function () {
     Route::post('/resend-otp', [VendorAuthController::class, 'resendOtp']);
     Route::post('/verify-otp', [VendorAuthController::class, 'verifyOtp']);
     Route::post('/auth-google', [VendorAuthController::class, 'authGoogle']);
+    Route::get('/refresh-token', [VendorAuthController::class, 'refresh']);
 
     Route::middleware('auth:vendor')->group(function () {
-        Route::get('/refresh-token', [VendorAuthController::class, 'refresh']);
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
 
@@ -74,10 +74,9 @@ Route::prefix('customer')->group(function () {
     Route::post('/resend-otp', [CustomerAuthController::class, 'resendOtp']);
     Route::post('/verify-otp', [CustomerAuthController::class, 'verifyOtp']);
     Route::post('/auth-google', [CustomerAuthController::class, 'authGoogle']);
+    Route::get('/refresh-token', [CustomerAuthController::class, 'refresh']);
 
-    Route::middleware('auth:customer')->group(function () {
-        Route::get('/refresh-token', [CustomerAuthController::class, 'refresh']);
-
+    Route::middleware(['auth:customer', 'check.customer.status'])->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);

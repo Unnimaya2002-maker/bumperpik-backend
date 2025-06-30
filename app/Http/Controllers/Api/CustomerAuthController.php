@@ -10,6 +10,7 @@ use App\Http\Requests\GoogleAuthRequest;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Resources\CustomerResource;
 use App\Services\CustomerAuthService;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class CustomerAuthController extends Controller
 {
@@ -86,10 +87,10 @@ class CustomerAuthController extends Controller
 
     public function refresh()
     {
-        $customer = auth('customer')->user();
+        $expiredToken = JWTAuth::getToken();
+        $newToken = JWTAuth::refresh($expiredToken);
+        $customer = JWTAuth::setToken($newToken)->authenticate();
         
-        $newToken = auth('customer')->refresh();
-
         return (new CustomerResource($customer))->additional([
             'code' => 200,
             'message' => 'Token refreshed successfully!',

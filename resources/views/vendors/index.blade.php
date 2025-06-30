@@ -12,11 +12,11 @@
         <!-- Page Header -->
         <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
             <div class="my-auto">
-                <h5 class="page-title fs-21 mb-1">Vendors</h5>
+                <h5 class="page-title fs-21 mb-1">Clients</h5>
                 <nav>
                     <ol class="breadcrumb mb-0">
                         <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Vendors</li>
+                        <li class="breadcrumb-item active" aria-current="page">Clients</li>
                     </ol>
                 </nav>
             </div>
@@ -57,7 +57,7 @@
             <div class="col-xl-12">
                 <div class="card custom-card">
                     <div class="card-header">
-                        <div class="card-title">Vendor List</div>
+                        <div class="card-title">Client List</div>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -143,7 +143,7 @@
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="vendorViewModalLabel-{{ $vendor->id }}">Vendor Details
+                                                                        id="vendorViewModalLabel-{{ $vendor->id }}">Client Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
@@ -190,7 +190,19 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Subscription</th>
-                                                                                    <td scope="col">{{ $vendor->activeSubscription->subscription->name ?? 'N/A' }}</td>
+                                                                                    <td scope="col">
+                                                                                        @if ($vendor->activeSubscription)
+                                                                                            <div class="d-flex justify-content-between">
+                                                                                                <div class="flex-grow-1 ms-3">
+                                                                                                    {{ $vendor->activeSubscription->subscription->name ?? 'N/A' }}<br>
+                                                                                                    <span class="text-muted">{{ ucfirst($vendor->activeSubscription->subscription->time_period) ?? 'N/A' }} ({{ $vendor->activeSubscription->start_date }} - {{ $vendor->activeSubscription->end_date }})</span>
+                                                                                                </div>
+                                                                                                <div class="flex-shrink-0">
+                                                                                                    {{ $vendor->activeSubscription->subscription->price ?? 'N/A' }}
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        @endif
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Status</th>
