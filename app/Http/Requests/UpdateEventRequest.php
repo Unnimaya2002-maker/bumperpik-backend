@@ -28,6 +28,7 @@ class UpdateEventRequest extends FormRequest
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'address' => 'required|string|max:255',
+            'number_of_participant' => 'required|integer|min:1',
             'start_date' => 'required|date|after_or_equal:today',
             'end_date' => 'required|date|after_or_equal:start_date',
         ];

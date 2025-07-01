@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('address')->nullable();
+            $table->integer('number_of_participant');
             $table->dateTime('start_date');
             $table->dateTime('end_date');
             $table->enum('approval', ['pending', 'approved', 'rejected'])->default('pending');
