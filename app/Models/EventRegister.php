@@ -12,4 +12,9 @@ class EventRegister extends Model
     {
         return $this->belongsTo(Event::class);
     }
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
 }

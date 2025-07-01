@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
+use App\Http\Resources\CustomerEventResource;
+use App\Http\Resources\EventDetailsResource;
 use App\Http\Resources\EventResource;
 use App\Models\Event;
 use App\Models\User;
@@ -67,7 +69,7 @@ class EventController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Event fetched successfully',
-            'data' => new EventResource($event),
+            'data' => new EventDetailsResource($event),
         ]);
     }
 
@@ -95,7 +97,7 @@ class EventController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Events fetched successfully!',
-            'data' => EventResource::collection($events),
+            'data' => CustomerEventResource::collection($events),
         ]);
     }
 }

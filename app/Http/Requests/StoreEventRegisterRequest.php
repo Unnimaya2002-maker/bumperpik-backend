@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Event;
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
@@ -33,6 +34,21 @@ class StoreEventRegisterRequest extends FormRequest
             'email' => 'required|email',
             'phone' => 'required|string|regex:/^\+?[0-9]{10,15}$/',
         ];
+    }
+
+    protected function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $eventId = $this->input('event_id');
+            $event = Event::find($eventId);
+
+            if ($event) {
+                $registeredCount = $event->registrations()->count();
+                if ($registeredCount >= $event->number_of_participant) {
+                    $validator->errors()->add('event_id', 'This event has reached its participant limit.');
+                }
+            }
+        });
     }
 
     protected function failedValidation(Validator $validator)

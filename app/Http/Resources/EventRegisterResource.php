@@ -33,6 +33,7 @@ class EventRegisterResource extends JsonResource
             'title' => $this->event->title,
             'description' => $this->event->description,
             'address' => $this->event->address,
+            'number_of_participant' => $this->number_of_participant,
             'start_date' => $this->event->start_date,
             'end_date' => $this->event->end_date,
             'approval' => $this->event->approval,

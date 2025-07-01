@@ -13,12 +13,16 @@ class CartOfferService
         return CartPromotion::where('status', 0)->where('customer_id', auth('customer')->id())->latest()->get();
     }
 
-    public function getAllRedeemOffers($offerId = null)
+    public function getAllRedeemOffers($offerId = null, $customerId = null)
     {
         $query = CartPromotion::where('status', 1);
 
         if ($offerId) {
             $query->where('promotion_id', $offerId);
+        }
+
+        if ($customerId) {
+            $query->where('customer_id', $customerId);
         }
 
         return $query->latest()->get();

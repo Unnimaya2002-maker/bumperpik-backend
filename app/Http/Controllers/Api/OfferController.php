@@ -206,4 +206,15 @@ class OfferController extends Controller
             'data' => CartOfferResource::collection($avail_offers),
         ], 200);
     }
+
+    public function customerHistory()
+    {
+        $avail_offers = $this->cartOfferService->getAllRedeemOffers(null, auth('customer')->id());
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Data fetched successfully!',
+            'data' => CartOfferResource::collection($avail_offers),
+        ], 200);
+    }
 }
