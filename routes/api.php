@@ -1,11 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\CampaignController;
+use App\Http\Controllers\Api\CampaignRegisterController;
 use App\Http\Controllers\Api\CartOfferController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CustomerController;
-use App\Http\Controllers\Api\EventController;
-use App\Http\Controllers\Api\EventRegisterController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
@@ -33,12 +33,12 @@ Route::prefix('vendor')->group(function () {
 
     Route::middleware('auth:vendor')->group(function () {
 
-        // Events
-        Route::get('/events', [EventController::class, 'index']);
-        Route::post('/events/store', [EventController::class, 'store']);
-        Route::get('/events/show/{id}', [EventController::class, 'show']);
-        Route::post('/events/update/{id}', [EventController::class, 'update']);
-        Route::post('/events/destroy/{id}', [EventController::class, 'destroy']);
+        // Campaigns
+        Route::get('/campaigns', [CampaignController::class, 'index']);
+        Route::post('/campaigns/store', [CampaignController::class, 'store']);
+        Route::get('/campaigns/show/{id}', [CampaignController::class, 'show']);
+        Route::post('/campaigns/update/{id}', [CampaignController::class, 'update']);
+        Route::post('/campaigns/destroy/{id}', [CampaignController::class, 'destroy']);
 
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
@@ -92,13 +92,13 @@ Route::prefix('customer')->group(function () {
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
 
-        // Event Register
-        Route::get('/event-registers', [EventRegisterController::class, 'index']);
-        Route::post('/event-registers/store', [EventRegisterController::class, 'store']);
-        Route::post('/event-registers/destroy/{id}', [EventRegisterController::class, 'destroy']);
+        // Campaign Register
+        Route::get('/campaign-registers', [CampaignRegisterController::class, 'index']);
+        Route::post('/campaign-registers/store', [CampaignRegisterController::class, 'store']);
+        Route::post('/campaign-registers/destroy/{id}', [CampaignRegisterController::class, 'destroy']);
 
-        // Events
-        Route::get('/events', [EventController::class, 'customerIndex']);
+        // Campaigns
+        Route::get('/campaigns', [CampaignController::class, 'customerIndex']);
 
         // Search
         Route::post('/search', [SearchController::class, 'index']);
