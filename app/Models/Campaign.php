@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Event extends Model
+class Campaign extends Model
 {
     use SoftDeletes;
 
@@ -18,6 +18,6 @@ class Event extends Model
 
     public function registrations()
     {
-        return $this->hasMany(EventRegister::class);
+        return $this->hasMany(CampaignRegister::class);
     }
 }

@@ -2,13 +2,13 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Event;
+use App\Models\Campaign;
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
-class StoreEventRegisterRequest extends FormRequest
+class StoreCampaignRegisterRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -26,9 +26,9 @@ class StoreEventRegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'event_id' => [
+            'campaign_id' => [
                 'required',
-                Rule::exists('events', 'id')->whereNull('deleted_at'),
+                Rule::exists('campaigns', 'id')->whereNull('deleted_at'),
             ],
             'name' => 'required|string|max:255',
             'email' => 'required|email',
@@ -39,13 +39,13 @@ class StoreEventRegisterRequest extends FormRequest
     protected function withValidator($validator)
     {
         $validator->after(function ($validator) {
-            $eventId = $this->input('event_id');
-            $event = Event::find($eventId);
+            $campaignId = $this->input('campaign_id');
+            $campaign = Campaign::find($campaignId);
 
-            if ($event) {
-                $registeredCount = $event->registrations()->count();
-                if ($registeredCount >= $event->number_of_participant) {
-                    $validator->errors()->add('event_id', 'This event has reached its participant limit.');
+            if ($campaign) {
+                $registeredCount = $campaign->registrations()->count();
+                if ($registeredCount >= $campaign->number_of_participant) {
+                    $validator->errors()->add('campaign_id', 'This campaign has reached its participant limit.');
                 }
             }
         });

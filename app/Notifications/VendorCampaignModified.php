@@ -2,25 +2,25 @@
 
 namespace App\Notifications;
 
-use App\Models\Event;
+use App\Models\Campaign;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class VendorEventModified extends Notification
+class VendorCampaignModified extends Notification
 {
     use Queueable;
 
-    protected $event;
+    protected $campaign;
     protected $action;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct(Event $event, string $action)
+    public function __construct(Campaign $campaign, string $action)
     {
-        $this->event = $event;
+        $this->campaign = $campaign;
         $this->action = $action;
     }
 
@@ -42,10 +42,10 @@ class VendorEventModified extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => 'Vendor Event ' . ucfirst($this->action),
-            'message' => "Vendor '{$this->event->vendor->establishment_name}' has {$this->action} an event titled '{$this->event->title}'.",
-            'event_id' => $this->event->id,
-            'vendor_id' => $this->event->vendor_id,
+            'title' => 'Vendor Campaign ' . ucfirst($this->action),
+            'message' => "Vendor '{$this->campaign->vendor->establishment_name}' has {$this->action} an campaign titled '{$this->campaign->title}'.",
+            'campaign_id' => $this->campaign->id,
+            'vendor_id' => $this->campaign->vendor_id,
             'action' => $this->action,
         ];
     }

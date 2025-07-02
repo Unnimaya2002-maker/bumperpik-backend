@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
-class UpdateEventRequest extends FormRequest
+class StoreCampaignRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,7 +24,7 @@ class UpdateEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'banner_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'banner_image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'address' => 'required|string|max:255',

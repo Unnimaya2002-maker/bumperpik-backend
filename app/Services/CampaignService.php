@@ -2,25 +2,25 @@
 
 namespace App\Services;
 
-use App\Models\Event;
+use App\Models\Campaign;
 use Illuminate\Support\Facades\Storage;
 
-class EventService
+class CampaignService
 {
     public function getAll()
     {
-        return Event::latest()->get();
+        return Campaign::latest()->get();
     }
 
     public function getAllVendorSpecific()
     {
-        return Event::where('vendor_id', auth('vendor')->id())->latest()->get();
+        return Campaign::where('vendor_id', auth('vendor')->id())->latest()->get();
     }
 
     public function create(array $data, $brandImage = null)
     {
         if ($brandImage) {
-            $data['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $brandImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('campaigns/brand_image', $brandImage, 'public');
         }
 
         $data['vendor_id'] = auth('vendor')->user()->id;
@@ -30,17 +30,17 @@ class EventService
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
             : null;
 
-        return Event::create($data);
+        return Campaign::create($data);
     }
 
-    public function update(Event $event, array $data, $brandImage = null)
+    public function update(Campaign $campaign, array $data, $brandImage = null)
     {
         if ($brandImage) {
-            if ($event->banner_image && Storage::disk('s3')->exists($event->banner_image)) {
-                Storage::disk('s3')->delete($event->banner_image);
+            if ($campaign->banner_image && Storage::disk('s3')->exists($campaign->banner_image)) {
+                Storage::disk('s3')->delete($campaign->banner_image);
             }
 
-            $data['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $brandImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('campaigns/brand_image', $brandImage, 'public');
         }
 
         $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');
@@ -48,12 +48,12 @@ class EventService
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
             : null;        
 
-        $event->update($data);
-        return $event;
+        $campaign->update($data);
+        return $campaign;
     }
 
-    public function softDelete(Event $event): void
+    public function softDelete(Campaign $campaign): void
     {
-        $event->delete();
+        $campaign->delete();
     }
 }
