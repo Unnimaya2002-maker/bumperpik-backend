@@ -29,7 +29,7 @@ class EventRegisterResource extends JsonResource
             'phone' => $this->phone,
             'event_id' => $this->event->id,
             'vendor_id' => $this->event->vendor_id,
-            'banner_image_url' => $this->event->banner_image ? Storage::disk('s3')->url($this->banner_image) : null,
+            'banner_image_url' => $this->event->banner_image ? Storage::disk('s3')->url($this->event->banner_image) : null,
             'title' => $this->event->title,
             'description' => $this->event->description,
             'address' => $this->event->address,
