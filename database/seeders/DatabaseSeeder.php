@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             PermissionSyncSeeder::class,
             CategorySeeder::class,
             SubscriptionSeeder::class,
+            AdsPackageSeeder::class,
         ]);
     }
 }
