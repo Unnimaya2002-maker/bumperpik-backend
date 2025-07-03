@@ -15,11 +15,10 @@ class EventResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $isExpired = $this->end_date && \Carbon\Carbon::parse($this->end_date)->isPast();
-
         $now = \Carbon\Carbon::now();
         $startDate = \Carbon\Carbon::parse($this->start_date);
         $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date) : null;
+        $isExpired = $endDate && $endDate->isPast();
         $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
 
         return [
@@ -31,7 +30,7 @@ class EventResource extends JsonResource
             'address' => $this->address,
             'number_of_participant' => $this->number_of_participant,
             'start_date' => $startDate->format('Y-m-d'),
-            'end_date' => $endDate->format('Y-m-d'),
+            'end_date' => $endDate?->format('Y-m-d'),
             'approval' => $this->approval,
             'expire' => $isExpired,
             'status' => $isActive ? 'active' : 'inactive',
