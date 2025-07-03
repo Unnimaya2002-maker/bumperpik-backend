@@ -26,10 +26,8 @@ class EventService
 
         $data['vendor_id'] = auth('vendor')->user()->id;
 
-        $data['start_date'] = isset($data['start_date']) && $data['start_date']
-            ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d')
-            : null;
-        $data['end_date'] = isset($data['end_date']) && $data['end_date']
+        $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');
+        $data['end_date'] = isset($data['end_date'])
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
             : null;
 
@@ -55,7 +53,7 @@ class EventService
         return $event;
     }
 
-    public function softDelete(Event $event): void
+    public function delete(Event $event): void
     {
         $event->delete();
     }

@@ -19,4 +19,9 @@ class Event extends Model
         'facebook_link',
         'youtube_link',
     ];
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
 use App\Http\Resources\EventResource;
+use App\Models\Event;
 use App\Models\User;
 use App\Notifications\VendorEventModified;
 use App\Services\EventService;
@@ -32,28 +33,45 @@ class EventController extends Controller
     }
     public function store(StoreEventRequest $request)
     {
-        $campaign = $this->eventService->create($request->validated(), $request->file('banner_image'));
+        $event = $this->eventService->create($request->validated(), $request->file('banner_image'));
 
         return response()->json([
             'code' => 201,
-            'message' => 'Events created successfully!',
-            'data' => new EventResource($campaign),
+            'message' => 'Event created successfully!',
+            'data' => new EventResource($event),
         ], 201);
     }
     public function update(UpdateEventRequest $request, $id)
     {
-        $campaign = EventResource::findOrFail($id);
+        $event = Event::findOrFail($id);
 
-        $campaign = $this->eventService->update($campaign, $request->validated(), $request->file('banner_image'));
+        $event = $this->eventService->update($event, $request->validated(), $request->file('banner_image'));
 
-        User::role('admin')->get()->each(function ($admin) use ($campaign) {
-            $admin->notify(new VendorEventModified($campaign, 'edited'));
+        User::role('admin')->get()->each(function ($admin) use ($event) {
+            $admin->notify(new VendorEventModified($event, 'edited'));
         });
 
         return response()->json([
             'code' => 200,
-            'message' => 'Campaign updated successfully!',
-            'data' => new EventResource($campaign),
+            'message' => 'Event updated successfully!',
+            'data' => new EventResource($event),
+        ]);
+    }
+
+    public function destroy(Request $request, $id)
+    {
+        $event = Event::findOrFail($id);
+
+        $this->eventService->delete($event);
+
+        // Notify admins
+        User::role('admin')->get()->each(function ($admin) use ($event) {
+            $admin->notify(new VendorEventModified($event, 'deleted'));
+        });
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Event deleted successfully!',
         ]);
     }
 }
