@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+
+class EventResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $now = \Carbon\Carbon::now();
+        $startDate = \Carbon\Carbon::parse($this->start_date);
+        $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date) : null;
+        $isExpired = $endDate && $endDate->isPast();
+        $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
+
+        return [
+            'id' => $this->id,
+            'vendor_id' => $this->vendor_id,
+            'banner_image_url' => $this->banner_image ? Storage::disk('s3')->url($this->banner_image) : null,
+            'title' => $this->title,
+            'description' => $this->description,
+            'address' => $this->address,
+            'facebook_link' => $this->facebook_link,
+            'youtube_link' => $this->youtube_link,
+            'start_date' => $startDate->format('Y-m-d'),
+            'start_time' => $this->start_time,
+            'end_date' => $endDate?->format('Y-m-d'),
+            'end_time' => $this->end_time,
+            'approval' => $this->approval,
+            'expire' => $isExpired,
+            'status' => $isActive ? 'active' : 'inactive',
+        ];
+    }
+}

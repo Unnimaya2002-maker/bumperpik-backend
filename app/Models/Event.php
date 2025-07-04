@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Event extends Model
+{
+    protected $fillable = [
+        'vendor_id',
+        'banner_image',
+        'title',
+        'description',
+        'address',
+        'start_date',
+        'start_time',
+        'end_date',
+        'end_time',
+        'facebook_link',
+        'youtube_link',
+    ];
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
+}

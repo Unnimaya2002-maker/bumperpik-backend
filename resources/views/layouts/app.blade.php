@@ -1571,8 +1571,8 @@
                         <!-- End::slide -->
 
                         <!-- Start::slide -->
-                        <li class="slide">
-                            <a href="#" class="side-menu__item">
+                        <li class="slide {{ request()->routeIs('ads_packages.index') ? 'active' : '' }}">
+                            <a href="{{ route('ads-packages.index') }}" class="side-menu__item {{ request()->routeIs('ads-packages.index') ? 'active' : '' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 512 512"><path d="M234.5 5.7c13.9-5 29.1-5 43.1 0l192 68.6C495 83.4 512 107.5 512 134.6l0 242.9c0 27-17 51.2-42.5 60.3l-192 68.6c-13.9 5-29.1 5-43.1 0l-192-68.6C17 428.6 0 404.5 0 377.4L0 134.6c0-27 17-51.2 42.5-60.3l192-68.6zM256 66L82.3 128 256 190l173.7-62L256 66zm32 368.6l160-57.1 0-188L288 246.6l0 188z"/></svg>
                                 <span class="side-menu__label">Ads Packages</span>
                             </a>
@@ -1590,6 +1590,15 @@
                             <!-- End::slide -->
                         @endcan
 
+                        @can('campaign list')
+                            <!-- Start::slide -->
+                            <li class="slide {{ request()->routeIs('campaign.index') ? 'active' : '' }}">
+                                <a href="{{ route('campaign.index') }}" class="side-menu__item {{ request()->routeIs('campaign.index') ? 'active' : '' }}">
+                                    <svg class="side-menu__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M64 32C64 14.3 49.7 0 32 0S0 14.3 0 32L0 64 0 368 0 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128 64.3-16.1c41.1-10.3 84.6-5.5 122.5 13.4c44.2 22.1 95.5 24.8 141.7 7.4l34.7-13c12.5-4.7 20.8-16.6 20.8-30l0-247.7c0-23-24.2-38-44.8-27.7l-9.6 4.8c-46.3 23.2-100.8 23.2-147.1 0c-35.1-17.6-75.4-22-113.5-12.5L64 48l0-16z"/></svg>                                    <span class="side-menu__label">Campaigns</span>
+                                </a>
+                            </li>
+                            <!-- End::slide -->
+                        @endcan
                         @can('category list')
                             <!-- Start::slide -->
                             <li class="slide {{ request()->routeIs('categories.index') ? 'active' : '' }}">

@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\AdsPackageController;
 use App\Http\Controllers\Api\CampaignController;
 use App\Http\Controllers\Api\CampaignRegisterController;
 use App\Http\Controllers\Api\CartOfferController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
@@ -21,6 +23,9 @@ Route::get('/categories', [CategoryController::class, 'index']);
 // Subscriptions
 Route::get('/subscriptions', [SubscriptionController::class, 'index']);
 
+// Ads Packages
+Route::get('/ads-packages', [AdsPackageController::class, 'index']);
+
 Route::prefix('vendor')->group(function () {
 
     // Vendor Auth
@@ -32,6 +37,13 @@ Route::prefix('vendor')->group(function () {
     Route::get('/refresh-token', [VendorAuthController::class, 'refresh']);
 
     Route::middleware('auth:vendor')->group(function () {
+
+        // Event
+        Route::get('/events', [EventController::class, 'index']);
+        Route::post('/events/store', [EventController::class, 'store']);
+        Route::get('/events/show/{id}', [EventController::class, 'show']);
+        Route::post('/events/update/{id}', [EventController::class, 'update']);
+        Route::post('/events/destroy/{id}', [EventController::class, 'destroy']);
 
         // Campaigns
         Route::get('/campaigns', [CampaignController::class, 'index']);
@@ -91,6 +103,9 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+
+        // Events
+        Route::get('/events', [EventController::class, 'customerIndex']);
 
         // Campaign Register
         Route::get('/campaign-registers', [CampaignRegisterController::class, 'index']);
