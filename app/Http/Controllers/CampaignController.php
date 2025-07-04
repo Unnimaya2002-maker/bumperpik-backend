@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Promotion;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\OfferApprovalUpdated;
-use App\Models\Campaign;
 use Illuminate\Support\Facades\Storage;
+use App\Mail\CampaignApprovalUpdated;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Http\Request;
+use App\Models\Campaign;
 
 class CampaignController extends Controller
 {
@@ -43,7 +42,7 @@ class CampaignController extends Controller
         
 
         $campaign->delete();
-        return redirect()->back()->with('message', '');
+        return redirect()->back()->with('message', 'Campaign deleted successfully!');
     }
 
     /**
@@ -61,10 +60,10 @@ class CampaignController extends Controller
 
         $campaign->save();
 
-        if (!empty($offer->vendor->email) && $request->approval === 'rejected') {
-            Mail::to($campaign->vendor->email)->send(new OfferApprovalUpdated($campaign));
+        if (!empty($campaign->vendor->email) && $request->approval === 'rejected') {
+            Mail::to($campaign->vendor->email)->send(new CampaignApprovalUpdated($campaign));
         }
 
-        return back()->with('success', 'Offer approval updated successfully.');
+        return back()->with('success', 'Campaign approval updated successfully!');
     }
 }

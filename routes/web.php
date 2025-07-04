@@ -4,6 +4,7 @@ use App\Http\Controllers\AdsPackageController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\OfferController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserController;
@@ -17,6 +18,11 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('da
 
 Route::middleware('auth')->group(function () {
 
+    //Events
+    Route::get('/events', [EventController::class, 'index'])->name('events.index')->middleware('can:event list');
+    Route::delete('/events/{adsPackage}', [EventController::class, 'destroy'])->name('events.destroy')->middleware('can:event delete');
+    Route::post('/events/approval-update', [EventController::class, 'approvalUpdate'])->name('events.approval-update')->middleware('can:event edit');
+
     // Subscription
     Route::get('/subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index')->middleware('can:subscription list');
     Route::get('/subscriptions/create', [SubscriptionController::class, 'create'])->name('subscriptions.create')->middleware('can:subscription create');
@@ -25,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/subscriptions/{subscription}/edit', [SubscriptionController::class, 'edit'])->name('subscriptions.edit')->middleware('can:subscription edit');
     Route::put('/subscriptions/{subscription}', [SubscriptionController::class, 'update'])->name('subscriptions.update')->middleware('can:subscription edit');
     Route::delete('/subscriptions/{subscription}', [SubscriptionController::class, 'destroy'])->name('subscriptions.destroy')->middleware('can:subscription delete');
+
     //ads packages
     Route::get('/ads-packages', [AdsPackageController::class, 'index'])->name('ads-packages.index')->middleware('can:ads-packages list');
     Route::get('/ads-packages/create', [AdsPackageController::class, 'create'])->name('ads-packages.create')->middleware('can:ads-packages create');
