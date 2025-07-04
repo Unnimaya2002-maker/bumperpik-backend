@@ -77,7 +77,7 @@ class AdsPackageController extends Controller
     public function update(Request $request, AdsPackage $adsPackage)
     {
         $validated = $request->validate([
-            'name' => 'required|unique|string|max:255',
+            'name' => 'required|string|max:255|unique:ads_packages,name,' . $adsPackage->id,
             'price' => 'required|numeric',
             'features' => 'nullable|array',
         ]);

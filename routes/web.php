@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AdsPackageController;
+use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OfferController;
@@ -23,11 +25,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/subscriptions/{subscription}/edit', [SubscriptionController::class, 'edit'])->name('subscriptions.edit')->middleware('can:subscription edit');
     Route::put('/subscriptions/{subscription}', [SubscriptionController::class, 'update'])->name('subscriptions.update')->middleware('can:subscription edit');
     Route::delete('/subscriptions/{subscription}', [SubscriptionController::class, 'destroy'])->name('subscriptions.destroy')->middleware('can:subscription delete');
+    //ads packages
+    Route::get('/ads-packages', [AdsPackageController::class, 'index'])->name('ads-packages.index')->middleware('can:ads-packages list');
+    Route::get('/ads-packages/create', [AdsPackageController::class, 'create'])->name('ads-packages.create')->middleware('can:ads-packages create');
+    Route::post('/ads-packages', [AdsPackageController::class, 'store'])->name('ads-packages.store')->middleware('can:ads-packages create');
+    Route::get('/ads-packages/{adsPackage}/edit', [AdsPackageController::class, 'edit'])->name('ads-packages.edit')->middleware('can:ads-packages edit');
+    Route::put('/ads-packages/{adsPackage}', [AdsPackageController::class, 'update'])->name('ads-packages.update')->middleware('can:ads-packages edit');
+    Route::delete('/ads-packages/{adsPackage}', [AdsPackageController::class, 'destroy'])->name('ads-packages.destroy')->middleware('can:ads-packages delete');
 
     // Offers
     Route::get('/offers', [OfferController::class, 'index'])->name('offers.index')->middleware('can:offer list');
     Route::delete('/offers/{offer}', [OfferController::class, 'destroy'])->name('offers.destroy')->middleware('can:offer delete');
     Route::post('/offers/approval-update', [OfferController::class, 'approvalUpdate'])->name('offers.approval-update')->middleware('can:offer edit');
+    
+    //campaigns
+    Route::get('/campaigns', [CampaignController::class, 'index'])->name('campaign.index')->middleware('can:campaign list');
+    Route::delete('/campaigns/{campaign}', [CampaignController::class, 'destroy'])->name('campaign.destroy')->middleware('can:campaign delete');
+    Route::post('/campaigns/approval-update', [CampaignController::class, 'approvalUpdate'])->name('campaign.approval-update')->middleware('can:campaign edit');
 
     // Categories
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index')->middleware('can:category list');
