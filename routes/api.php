@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AdsPackageController;
 use App\Http\Controllers\Api\CampaignController;
 use App\Http\Controllers\Api\CampaignRegisterController;
 use App\Http\Controllers\Api\CartOfferController;
@@ -21,6 +22,9 @@ Route::get('/categories', [CategoryController::class, 'index']);
 
 // Subscriptions
 Route::get('/subscriptions', [SubscriptionController::class, 'index']);
+
+// Ads Packages
+Route::get('/ads-packages', [AdsPackageController::class, 'index']);
 
 Route::prefix('vendor')->group(function () {
 
@@ -99,6 +103,9 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+
+        // Events
+        Route::get('/events', [EventController::class, 'customerIndex']);
 
         // Campaign Register
         Route::get('/campaign-registers', [CampaignRegisterController::class, 'index']);

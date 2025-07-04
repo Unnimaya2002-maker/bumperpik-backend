@@ -58,6 +58,17 @@ class EventController extends Controller
         ]);
     }
 
+    public function show($id)
+    {
+        $event = Event::findOrFail($id);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Event fetched successfully',
+            'data' => new EventResource($event),
+        ]);
+    }
+
     public function destroy(Request $request, $id)
     {
         $event = Event::findOrFail($id);
@@ -72,6 +83,17 @@ class EventController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Event deleted successfully!',
+        ]);
+    }
+
+    public function customerIndex(){
+
+        $events = $this->eventService->getAll();
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Event fetched successfully!',
+            'data' => EventResource::collection($events),
         ]);
     }
 }
