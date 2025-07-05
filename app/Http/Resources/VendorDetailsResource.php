@@ -15,6 +15,7 @@ class VendorDetailsResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        // dd($this->activeSubscription);
         return [
             'id' => $this->id,
             'establishment_name' => $this->establishment_name,
@@ -27,6 +28,7 @@ class VendorDetailsResource extends JsonResource
             'gst_number' => $this->gst_number,
             'gst_certificate_url' => $this->gst_certificate ? Storage::disk('s3')->url($this->gst_certificate) : null,
             'created_at' => $this->created_at->toDateTimeString(),
+            'adsSubscription' => $this->activeAdsSubscription ? $this->activeAdsSubscription->toArray() : (object)[],
             'subscription' => $this->activeSubscription ? [
                 'id' => $this->activeSubscription->subscription_id,
                 'name' => $this->activeSubscription->subscription->name,

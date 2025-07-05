@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SubscriptionController;
+use App\Http\Controllers\Api\AdsController;
 use App\Http\Controllers\Api\VendorAuthController;
 use App\Http\Controllers\Api\CustomerAuthController;
 use App\Http\Controllers\Api\VendorController;
@@ -55,6 +56,8 @@ Route::prefix('vendor')->group(function () {
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
 
+        Route::post('/subscribe-ads-subscription', [VendorAuthController::class, 'subscribeAdsSubscription']);
+
         // Profile
         Route::get('/profile', [VendorController::class, 'index']);
         Route::post('/profile/update', [VendorController::class, 'update']);
@@ -87,6 +90,10 @@ Route::prefix('vendor')->group(function () {
         // Offer Redeem
         Route::post('/cart-offers/details', [CartOfferController::class, 'availOfferDetails']);
         Route::post('/cart-offers/redeem', [CartOfferController::class, 'redeem']);
+
+        //vedor Ads
+        Route::post('/vendor-ads/store', [AdsController::class, 'store']);
+
     });
 });
 

@@ -13,6 +13,7 @@ use App\Http\Requests\VendorVerifyOtpRequest;
 use App\Http\Resources\VendorDetailsResource;
 use App\Http\Resources\VendorLoginResource;
 use App\Http\Resources\VendorRegisterResource;
+use App\Http\Requests\VendorSelectAdsSubscriptionRequest;
 use App\Services\VendorAuthService;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
@@ -161,6 +162,18 @@ class VendorAuthController extends Controller
                 'token_type' => 'bearer',
                 'expires_in' => auth('vendor')->factory()->getTTL() * 60,
             ]
+        ]);
+    }
+
+    public function subscribeAdsSubscription(VendorSelectAdsSubscriptionRequest $request)
+    {
+        $vendor = auth('vendor')->user();
+        // dd($vendor);
+        $this->vendorAuthService->subscribeAdsSubscription($vendor, $request->validated());
+
+        return (new VendorDetailsResource($vendor))->additional([
+            'code' => 200,
+            'message' => 'Ads subscription subscribed successfully'
         ]);
     }
 }

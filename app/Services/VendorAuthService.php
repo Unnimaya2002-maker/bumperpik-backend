@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\Subscription;
 use App\Models\Vendor;
 use App\Models\VendorSubscription;
+use App\Models\AdsPackage;
+use App\Models\SubscribeAdsSubscriptions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
@@ -153,5 +155,30 @@ class VendorAuthService
             'is_registered' => $isRegistered ? 1 : 0,
             'is_approved' => $isApproved,
         ];
+    }
+
+    public function subscribeAdsSubscription($vendor, $data)
+    {
+        $adsPackage = AdsPackage::find($data['ads_subscription_id']);
+        $durationDays = (int) $adsPackage?->getFeatureValue('duration_days') ?? 30;
+
+        $adsSubscription = SubscribeAdsSubscriptions::where('vendor_id', $vendor->id)
+            ->where('ads_subscription_id', $data['ads_subscription_id'])
+            ->first();
+
+        if (!$adsSubscription) {
+            SubscribeAdsSubscriptions::create([
+                'vendor_id' => $vendor->id,
+                'ads_subscription_id' => $data['ads_subscription_id'],
+                'status' => 'active',
+                'payment_transaction_id' => $data['payment_transaction_id'] ?? null,
+                'start_date' => now(),
+                'end_date' => now()->addDays( $durationDays), // Example duration
+            ]);
+        } else {
+            $adsSubscription->update(['status' => 'active']);
+        }
+
+        return $vendor;
     }
 }
