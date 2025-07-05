@@ -275,28 +275,31 @@ class OfferController extends Controller
             $offers = $offers->sortByDesc('distance')->values();
         }
 
-        // Fetch up to 5 active ads
+        // Fetch all active ads (not just 5, since we may need more for multiple blocks)
         $ads = \App\Models\VendrAds::whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now())
-            ->limit(5)
             ->get();
 
-        // Prepare offers and ads for interleaving
         $offersArray = $offers->values()->all();
         $adsArray = $ads->values()->all();
         $finalList = [];
         $adsIndex = 0;
+        $offersIndex = 0;
         $offersCount = count($offersArray);
+        $adsCount = count($adsArray);
 
-        for ($i = 0; $i < $offersCount; $i++) {
-            // Add offer with is_ads = false
-            $offer = $offersArray[$i];
-            $offerResource = (new \App\Http\Resources\OfferResource($offer))->toArray(request());
-            $offerResource['is_ads'] = false;
-            $finalList[] = $offerResource;
+        while ($offersIndex < $offersCount) {
+            // Add up to 3 offers
+            for ($i = 0; $i < 3 && $offersIndex < $offersCount; $i++, $offersIndex++) {
+                $offer = $offersArray[$offersIndex];
+                $offerResource = (new \App\Http\Resources\OfferResource($offer))->toArray(request());
+                $offerResource['is_ads'] = false;
+                $finalList[] = $offerResource;
+            }
 
-            // After every 3 offers, insert an ad if available
-            if ((($i + 1) % 3 == 0) && isset($adsArray[$adsIndex])) {
+            // Add up to 5 ads
+            $adsAdded = 0;
+            while ($adsAdded < 5 && $adsIndex < $adsCount) {
                 $ad = $adsArray[$adsIndex];
                 $adResource = [
                     'id' => $ad->id,
@@ -307,22 +310,9 @@ class OfferController extends Controller
                 ];
                 $finalList[] = $adResource;
                 $adsIndex++;
-
-                // If 5 ads are shown, stop inserting ads
-                if ($adsIndex >= 5) {
-                    break;
-                }
+                $adsAdded++;
             }
-        }
-
-        // If there are remaining offers after last ad, add them
-        if ($adsIndex >= 5 && $i < $offersCount - 1) {
-            for ($j = $i + 1; $j < $offersCount; $j++) {
-                $offer = $offersArray[$j];
-                $offerResource = (new \App\Http\Resources\OfferResource($offer))->toArray(request());
-                $offerResource['is_ads'] = false;
-                $finalList[] = $offerResource;
-            }
+            // If no ads left, just continue with offers in next loop
         }
 
         $categories = $this->categoryService->getAll();

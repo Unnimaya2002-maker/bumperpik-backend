@@ -18,7 +18,7 @@ class VendorAdsResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'banner' => $this->banner_image,
+            'banner' => $this->banner_image ? Storage::disk('s3')->url($this->banner_image) : null,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'created_at' => $this->created_at,
