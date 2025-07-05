@@ -28,7 +28,12 @@ class AdsController extends Controller
      */
     public function index()
     {
-        //
+        $ads = $this->vendorAdsService->getAll();
+        return response()->json([
+            'code' => 200,
+            'message' => 'Ads list fetched successfully!',
+            'data' => VendorAdsResource::collection($ads),
+        ]);
     }
 
     /**
@@ -58,7 +63,20 @@ class AdsController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $vendorAd = $this->vendorAdsService->find($id);
+
+        if (!$vendorAd) {
+            return response()->json([
+                'code' => 404,
+                'message' => 'Ad not found!',
+            ], 404);
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Ad fetched successfully!',
+            'data' => new VendorAdsResource($vendorAd),
+        ]);
     }
 
     /**
@@ -66,7 +84,20 @@ class AdsController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $vendorAd = $this->vendorAdsService->find($id);
+
+        if (!$vendorAd) {
+            return response()->json([
+                'code' => 404,
+                'message' => 'Ad not found!',
+            ], 404);
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Ad fetched for editing!',
+            'data' => new VendorAdsResource($vendorAd),
+        ]);
     }
 
     /**
@@ -74,7 +105,20 @@ class AdsController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $vendorAd = $this->vendorAdsService->update($id, $request->all(), $request->file('banner_image'));
+
+        if (!$vendorAd) {
+            return response()->json([
+                'code' => 404,
+                'message' => 'Ad not found or update failed!',
+            ], 404);
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Ad updated successfully!',
+            'data' => new VendorAdsResource($vendorAd),
+        ]);
     }
 
     /**
@@ -82,6 +126,18 @@ class AdsController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $deleted = $this->vendorAdsService->delete($id);
+
+        if (!$deleted) {
+            return response()->json([
+                'code' => 404,
+                'message' => 'Ad not found or delete failed!',
+            ], 404);
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Ad deleted successfully!',
+        ]);
     }
 }

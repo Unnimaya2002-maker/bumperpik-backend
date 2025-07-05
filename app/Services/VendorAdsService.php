@@ -36,4 +36,52 @@ class VendorAdsService
 
         return VendrAds::create($data);
     }
+
+    public function update($id, array $data)
+    {
+        $ad = VendrAds::find($id);
+        if (!$ad) {
+            return false;
+        }
+
+        if (isset($data['banner']) && $data['banner']) {
+            // Delete old banner if exists
+            if ($ad->banner_image && Storage::disk('s3')->exists($ad->banner_image)) {
+                Storage::disk('s3')->delete($ad->banner_image);
+            }
+            $data['banner_image'] = Storage::disk('s3')->putFile('vendr_ads/banner_image', $data['banner'], 'public');
+        }
+
+        if (isset($data['start_date'])) {
+            $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');
+        }
+        if (isset($data['end_date'])) {
+            $data['end_date'] = $data['end_date']
+                ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
+                : null;
+        }
+
+        $ad->update($data);
+
+        return $ad;
+    }
+
+    public function find($id)
+    {
+        // dd(VendrAds::find($id));
+        return VendrAds::find($id);
+    }
+
+    public function delete($id)
+    {
+        $ad = VendrAds::find($id);
+        if ($ad) {
+            // Optionally delete banner image from storage
+            if ($ad->banner_image && Storage::disk('s3')->exists($ad->banner_image)) {
+                Storage::disk('s3')->delete($ad->banner_image);
+            }
+            return $ad->delete();
+        }
+        return false;
+    }
 }

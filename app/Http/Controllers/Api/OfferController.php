@@ -108,7 +108,7 @@ class OfferController extends Controller
         ]);
     }
 
-    public function customeroffers(CustomerOfferRequest $request)
+    /*public function customeroffers(CustomerOfferRequest $request)
     {
         $customer = auth()->user();
         $customerLat = $customer->latitude;
@@ -192,6 +192,145 @@ class OfferController extends Controller
             'code' => 200,
             'message' => 'Data fetched successfully',
             'offers' => OfferResource::collection($offers),
+            'categories' => CategoryResource::collection($categories),
+        ]);
+    }*/
+
+    public function customeroffers(CustomerOfferRequest $request)
+    {
+        $customer = auth()->user();
+        $customerLat = $customer->latitude;
+        $customerLng = $customer->longitude;
+
+        $cartOfferIds = CartPromotion::where('customer_id', $customer->id)
+            ->pluck('promotion_id')
+            ->toArray();
+
+        $validated = $request->validated();
+        $categoryId = $validated['category_id'] ?? null;
+        $subCategoryId = $validated['sub_category_id'] ?? null;
+        $sortBy = $validated['sort_by'] ?? null;
+        $distanceFilter = $validated['distance_filter'] ?? null;
+        $search = $validated['search'] ?? null;
+
+        $offersQuery = Promotion::with(['media', 'vendor'])
+            ->where('type', 'offer')
+            ->whereNotIn('id', $cartOfferIds)
+            ->where('approval', 'Accepted')
+            ->whereDate('start_date', '<=', now())
+            ->whereDate('end_date', '>=', now());
+
+        if (!empty($categoryId)) {
+            $offersQuery->whereHas('vendor', function ($q) use ($categoryId) {
+                $q->where('category_id', $categoryId);
+            });
+        }
+
+        if (!empty($subCategoryId)) {
+            $offersQuery->where('sub_category_id', $subCategoryId);
+        }
+
+        if (!empty($sortBy) && in_array($sortBy, [1, 2])) {
+            $offersQuery->latest();
+        }
+
+        // Handle search before fetching offers
+        if (!empty($search)) {
+            $offersQuery->where(function ($query) use ($search) {
+                $query->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%")
+                    ->orWhereHas('vendor', function ($q) use ($search) {
+                        $q->where('establishment_name', 'LIKE', "%{$search}%")
+                            ->orWhere('brand_name', 'LIKE', "%{$search}%");
+                    });
+            });
+
+            $this->searchService->create($request->validated());
+        }
+
+        $offers = $offersQuery->get();
+
+        // Add distance
+        $offers->each(function ($offer) use ($customerLat, $customerLng) {
+            $vendor = $offer->vendor;
+            $offer->distance = Helper::geo_distance(
+                $customerLat,
+                $customerLng,
+                $vendor->latitude ?? 0,
+                $vendor->longitude ?? 0
+            );
+        });
+
+        // Apply Distance Filter
+        if ($distanceFilter) {
+            $offers = $offers->filter(function ($offer) use ($distanceFilter) {
+                return $offer->distance <= (int)$distanceFilter;
+            })->values();
+        }
+
+        // Sort
+        if ($sortBy == 2) {
+            $offers = $offers->sortBy('distance')->values();
+        } elseif ($sortBy == 3) {
+            $offers = $offers->sortByDesc('distance')->values();
+        }
+
+        // Fetch up to 5 active ads
+        $ads = \App\Models\VendrAds::whereDate('start_date', '<=', now())
+            ->whereDate('end_date', '>=', now())
+            ->limit(5)
+            ->get();
+
+        // Prepare offers and ads for interleaving
+        $offersArray = $offers->values()->all();
+        $adsArray = $ads->values()->all();
+        $finalList = [];
+        $adsIndex = 0;
+        $offersCount = count($offersArray);
+
+        for ($i = 0; $i < $offersCount; $i++) {
+            // Add offer with is_ads = false
+            $offer = $offersArray[$i];
+            $offerResource = (new \App\Http\Resources\OfferResource($offer))->toArray(request());
+            $offerResource['is_ads'] = false;
+            $finalList[] = $offerResource;
+
+            // After every 3 offers, insert an ad if available
+            if ((($i + 1) % 3 == 0) && isset($adsArray[$adsIndex])) {
+                $ad = $adsArray[$adsIndex];
+                $adResource = [
+                    'id' => $ad->id,
+                    'banner_image' => $ad->banner_image,
+                    'start_date' => $ad->start_date,
+                    'end_date' => $ad->end_date,
+                    'is_ads' => true,
+                ];
+                $finalList[] = $adResource;
+                $adsIndex++;
+
+                // If 5 ads are shown, stop inserting ads
+                if ($adsIndex >= 5) {
+                    break;
+                }
+            }
+        }
+
+        // If there are remaining offers after last ad, add them
+        if ($adsIndex >= 5 && $i < $offersCount - 1) {
+            for ($j = $i + 1; $j < $offersCount; $j++) {
+                $offer = $offersArray[$j];
+                $offerResource = (new \App\Http\Resources\OfferResource($offer))->toArray(request());
+                $offerResource['is_ads'] = false;
+                $finalList[] = $offerResource;
+            }
+        }
+
+        $categories = $this->categoryService->getAll();
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Data fetched successfully',
+            'offers' => $finalList,
             'categories' => CategoryResource::collection($categories),
         ]);
     }
