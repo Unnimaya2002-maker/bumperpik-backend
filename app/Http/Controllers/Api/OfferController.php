@@ -199,7 +199,6 @@ class OfferController extends Controller
 
     public function customeroffers(CustomerOfferRequest $request)
     {
-        DB::enableQueryLog();
         $customer = auth()->user();
         $customerLat = $customer->latitude;
         $customerLng = $customer->longitude;
@@ -251,33 +250,8 @@ class OfferController extends Controller
         }
 
         $offers = $offersQuery->get();
-        // dd(DB::getQueryLog());
-        // Add distance
-       /* $offers->each(function ($offer) use ($customerLat, $customerLng) {
-            $vendor = $offer->vendor;
-            $offer->distance = Helper::geo_distance(
-                $customerLat,
-                $customerLng,
-                $vendor->latitude ?? 0,
-                $vendor->longitude ?? 0
-            );
-        });
 
-        // Apply Distance Filter
-        if ($distanceFilter) {
-            $offers = $offers->filter(function ($offer) use ($distanceFilter) {
-                return $offer->distance <= (int)$distanceFilter;
-            })->values();
-        }
-
-        // Sort
-        if ($sortBy == 2) {
-            $offers = $offers->sortBy('distance')->values();
-        } elseif ($sortBy == 3) {
-            $offers = $offers->sortByDesc('distance')->values();
-        }*/
-
-        // Fetch all active ads (not just 5, since we may need more for multiple blocks)
+        // Fetch all active ads
         $ads = \App\Models\VendrAds::whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now())
             ->get();
@@ -299,22 +273,29 @@ class OfferController extends Controller
                 $finalList[] = $offerResource;
             }
 
-            // Add up to 5 ads
+            // Add up to 5 ads as a media array
+            $adsMedia = [];
             $adsAdded = 0;
             while ($adsAdded < 5 && $adsIndex < $adsCount) {
                 $ad = $adsArray[$adsIndex];
-                $adResource = [
+                $adsMedia[] = [
                     'id' => $ad->id,
-                    'banner_image' => $ad->banner_image ? Storage::disk('s3')->url($ad->banner_image) : null,
+                    'type' => 'ads',
+                    'url' => $ad->banner_image ? Storage::disk('s3')->url($ad->banner_image) : null,
                     'start_date' => $ad->start_date,
                     'end_date' => $ad->end_date,
                     'is_ads' => true,
                 ];
-                $finalList[] = $adResource;
                 $adsIndex++;
                 $adsAdded++;
             }
-            // If no ads left, just continue with offers in next loop
+            if (count($adsMedia) > 0) {
+                // Insert ads as a single object with media key (array of ads)
+                $finalList[] = [
+                    'media' => $adsMedia,
+                    'is_ads' => true
+                ];
+            }
         }
 
         $categories = $this->categoryService->getAll();
