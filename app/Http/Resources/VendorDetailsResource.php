@@ -28,7 +28,14 @@ class VendorDetailsResource extends JsonResource
             'gst_number' => $this->gst_number,
             'gst_certificate_url' => $this->gst_certificate ? Storage::disk('s3')->url($this->gst_certificate) : null,
             'created_at' => $this->created_at->toDateTimeString(),
-            'adsSubscription' => $this->activeAdsSubscription ? $this->activeAdsSubscription->toArray() : (object)[],
+            'adsSubscription' => $this->activeAdsSubscription ? [
+                'id' => $this->activeAdsSubscription->id,
+                'banner' => $this->activeAdsSubscription->banner_image ? Storage::disk('s3')->url($this->activeAdsSubscription->banner_image) : null,
+                'start_date' => $this->activeAdsSubscription->start_date,
+                'end_date' => $this->activeAdsSubscription->end_date,
+                'created_at' => $this->activeAdsSubscription->created_at,
+                'updated_at' => $this->activeAdsSubscription->updated_at,
+            ] : (object)[],
             'subscription' => $this->activeSubscription ? [
                 'id' => $this->activeSubscription->subscription_id,
                 'name' => $this->activeSubscription->subscription->name,

@@ -29,7 +29,14 @@ class VendorProfileResource extends JsonResource
             'gst_number' => $this->gst_number,
             'start_time' => $this->start_time,
             'close_time' => $this->close_time,
-            'adsSubscription' => $this->activeAdsSubscription ? $this->activeAdsSubscription->toArray() : (object)[],
+            'adsSubscription' => $this->activeAdsSubscription ? [
+                'id' => $this->activeAdsSubscription->id,
+                'banner' => $this->activeAdsSubscription->banner_image ? Storage::disk('s3')->url($this->activeAdsSubscription->banner_image) : null,
+                'start_date' => $this->activeAdsSubscription->start_date,
+                'end_date' => $this->activeAdsSubscription->end_date,
+                'created_at' => $this->activeAdsSubscription->created_at,
+                'updated_at' => $this->activeAdsSubscription->updated_at,
+            ] : (object)[],
             'subscription' => $this->activeSubscription ? [
                 'id' => $this->activeSubscription->subscription_id,
                 'name' => $this->activeSubscription->subscription->name,
