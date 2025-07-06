@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreOfferRequest;
 use App\Notifications\VendorOfferModified;
 use App\Helpers\Helper;
+use DB;
 
 class OfferController extends Controller
 {
@@ -198,6 +199,7 @@ class OfferController extends Controller
 
     public function customeroffers(CustomerOfferRequest $request)
     {
+        DB::enableQueryLog();
         $customer = auth()->user();
         $customerLat = $customer->latitude;
         $customerLng = $customer->longitude;
@@ -249,9 +251,9 @@ class OfferController extends Controller
         }
 
         $offers = $offersQuery->get();
-
+        //dd(DB::getQueryLog());
         // Add distance
-        $offers->each(function ($offer) use ($customerLat, $customerLng) {
+       /* $offers->each(function ($offer) use ($customerLat, $customerLng) {
             $vendor = $offer->vendor;
             $offer->distance = Helper::geo_distance(
                 $customerLat,
@@ -273,7 +275,7 @@ class OfferController extends Controller
             $offers = $offers->sortBy('distance')->values();
         } elseif ($sortBy == 3) {
             $offers = $offers->sortByDesc('distance')->values();
-        }
+        }*/
 
         // Fetch all active ads (not just 5, since we may need more for multiple blocks)
         $ads = \App\Models\VendrAds::whereDate('start_date', '<=', now())
