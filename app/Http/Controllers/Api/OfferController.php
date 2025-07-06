@@ -305,7 +305,7 @@ class OfferController extends Controller
                 $ad = $adsArray[$adsIndex];
                 $adResource = [
                     'id' => $ad->id,
-                    'banner_image' => $this->banner_image ? Storage::disk('s3')->url($this->banner_image) : null,
+                    'banner_image' => $ad->banner_image ? Storage::disk('s3')->url($ad->banner_image) : null,
                     'start_date' => $ad->start_date,
                     'end_date' => $ad->end_date,
                     'is_ads' => true,
