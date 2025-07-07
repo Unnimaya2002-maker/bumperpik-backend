@@ -4,11 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\VendrAds;
-use App\Models\User;
-use App\Models\Category;
-use App\Models\Location;
-use App\Models\SubscribeAdsSubscriptions;
 use App\Http\Requests\VendorAdsRequest;
 use App\Http\Resources\VendorAdsResource;
 use App\Services\VendorAdsService;
@@ -49,7 +44,7 @@ class AdsController extends Controller
      */
     public function store(VendorAdsRequest $request)
     {
-        $vendorAds = $this->vendorAdsService->create($request->validated(), $request->file('banner_image'));
+        $vendorAds = $this->vendorAdsService->create($request->validated(), $request->file('banner'));
 
         return response()->json([
             'code' => 201,
@@ -105,7 +100,7 @@ class AdsController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $vendorAd = $this->vendorAdsService->update($id, $request->all(), $request->file('banner_image'));
+        $vendorAd = $this->vendorAdsService->update($id, $request->all(), $request->file('banner'));
 
         if (!$vendorAd) {
             return response()->json([

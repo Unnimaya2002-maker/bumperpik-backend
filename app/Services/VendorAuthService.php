@@ -6,7 +6,7 @@ use App\Models\Subscription;
 use App\Models\Vendor;
 use App\Models\VendorSubscription;
 use App\Models\AdsPackage;
-use App\Models\SubscribeAdsSubscriptions;
+use App\Models\SubscribeAdsSubscription;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
@@ -162,12 +162,12 @@ class VendorAuthService
         $adsPackage = AdsPackage::find($data['ads_subscription_id']);
         $durationDays = (int) $adsPackage?->getFeatureValue('duration_days') ?? 30;
 
-        $adsSubscription = SubscribeAdsSubscriptions::where('vendor_id', $vendor->id)
+        $adsSubscription = SubscribeAdsSubscription::where('vendor_id', $vendor->id)
             ->where('ads_subscription_id', $data['ads_subscription_id'])
             ->first();
 
         if (!$adsSubscription) {
-            SubscribeAdsSubscriptions::create([
+            SubscribeAdsSubscription::create([
                 'vendor_id' => $vendor->id,
                 'ads_subscription_id' => $data['ads_subscription_id'],
                 'status' => 'active',

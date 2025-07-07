@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdController;
 use App\Http\Controllers\AdsPackageController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
@@ -17,6 +18,11 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    //Events
+    Route::get('/ads', [AdController::class, 'index'])->name('ads.index')->middleware('can:ad list');
+    Route::delete('/ads/{adsPackage}', [AdController::class, 'destroy'])->name('ads.destroy')->middleware('can:ad delete');
+    Route::post('/ads/approval-update', [AdController::class, 'approvalUpdate'])->name('ads.approval-update')->middleware('can:ad edit');
 
     //Events
     Route::get('/events', [EventController::class, 'index'])->name('events.index')->middleware('can:event list');

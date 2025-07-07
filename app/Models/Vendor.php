@@ -53,7 +53,7 @@ class Vendor extends Authenticatable implements JWTSubject
 
     public function adsubscription()
     {
-        return $this->hasOne(SubscribeAdsSubscriptions::class)
+        return $this->hasOne(SubscribeAdsSubscription::class)
             ->where('status', 1)
             ->where('start_date', '<=', Carbon::now())
             ->where('end_date', '>=', Carbon::now());
@@ -69,7 +69,7 @@ class Vendor extends Authenticatable implements JWTSubject
 
     public function activeAdsSubscription()
     {
-        return $this->hasOne(SubscribeAdsSubscriptions::class)
+        return $this->hasOne(SubscribeAdsSubscription::class)
             ->where('status', 'active')
             ->where('start_date', '<=', Carbon::now())
             ->where('end_date', '>=', Carbon::now());

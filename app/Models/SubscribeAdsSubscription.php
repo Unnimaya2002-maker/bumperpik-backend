@@ -4,9 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class SubscribeAdsSubscriptions extends Model
+class SubscribeAdsSubscription extends Model
 {
-    protected $table = 'subscribe_ads_subscriptions';
     protected $fillable = [
         'vendor_id',
         'ads_subscription_id',

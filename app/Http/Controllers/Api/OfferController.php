@@ -10,6 +10,7 @@ use App\Http\Resources\CategoryResource;
 use App\Models\CartPromotion;
 use App\Models\Promotion;
 use App\Models\User;
+use App\Models\VendrAd;
 use App\Services\CartOfferService;
 use App\Services\CategoryService;
 use App\Services\SearchService;
@@ -252,7 +253,7 @@ class OfferController extends Controller
         $offers = $offersQuery->get();
 
         // Fetch all active ads
-        $ads = \App\Models\VendrAds::whereDate('start_date', '<=', now())
+        $ads = VendrAd::whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now())
             ->get();
 
