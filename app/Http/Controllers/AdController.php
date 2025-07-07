@@ -27,18 +27,14 @@ class AdController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(VendrAd $campaign)
+    public function destroy($id)
     {
-        if ($campaign->banner_image && Storage::disk('s3')->exists($campaign->banner_image)) {
-            Storage::disk('s3')->delete($campaign->banner_image);
+        $ad = VendrAd::findOrFail($id);
+        if ($ad->banner_image && Storage::disk('s3')->exists($ad->banner_image)) {
+            Storage::disk('s3')->delete($ad->banner_image);
         }
 
-            if (Storage::disk('s3')->exists($campaign->banner_image)) {
-                Storage::disk('s3')->delete($campaign->banner_image);
-            }
-        
-
-        $campaign->delete();
+        $ad->delete();
         return redirect()->back()->with('message', 'Campaign deleted successfully!');
     }
 }
