@@ -62,4 +62,14 @@ class Promotion extends Model
     {
         return $this->hasMany(CartPromotion::class, 'promotion_id');
     }
+
+    public function reviews()
+    {
+        return $this->hasMany(PromotionReview::class);
+    }
+
+    public function averageRating()
+    {
+        return $this->reviews()->avg('rating');
+    }
 }

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\OfferController;
+use App\Http\Controllers\Api\PromotionReviewController;
 use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SubscriptionController;
@@ -113,6 +114,13 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+
+        // Review
+        Route::get('/promotion-reviews', [PromotionReviewController::class, 'index']);
+        Route::post('/promotion-reviews/store', [PromotionReviewController::class, 'store']);
+        Route::get('/promotion-reviews/show/{id}', [PromotionReviewController::class, 'show']);
+        Route::post('/promotion-reviews/update/{id}', [PromotionReviewController::class, 'update']);
+        Route::post('/promotion-reviews/destroy/{id}', [PromotionReviewController::class, 'destroy']);
 
         // Events
         Route::get('/events', [EventController::class, 'customerIndex']);
