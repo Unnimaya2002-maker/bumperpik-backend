@@ -38,6 +38,7 @@ class OfferResource extends JsonResource
             'terms' => $this->terms,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
+            'average_rating' => $this->average_rating,
             'approval' => $this->approval,
             'quantity' => (int)$this->quantity,
             'expire' => $isExpired,

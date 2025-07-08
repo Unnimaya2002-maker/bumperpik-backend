@@ -68,8 +68,10 @@ class Promotion extends Model
         return $this->hasMany(PromotionReview::class);
     }
 
-    public function averageRating()
+    public function getAverageRatingAttribute()
     {
         return $this->reviews()->avg('rating');
     }
+
+    protected $appends = ['average_rating'];
 }

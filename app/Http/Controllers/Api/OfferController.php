@@ -269,7 +269,7 @@ class OfferController extends Controller
             // Add up to 3 offers
             for ($i = 0; $i < 3 && $offersIndex < $offersCount; $i++, $offersIndex++) {
                 $offer = $offersArray[$offersIndex];
-                $offerResource = (new \App\Http\Resources\OfferResource($offer))->toArray(request());
+                $offerResource = (new OfferResource($offer))->toArray(request());
                 $offerResource['is_ads'] = false;
                 $finalList[] = $offerResource;
             }
