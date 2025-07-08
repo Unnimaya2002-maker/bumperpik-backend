@@ -88,16 +88,13 @@
                                                         @csrf
                                                         <input type="hidden" name="vendor_id" value="{{ $vendor->id }}">
                                                         <div class="form-check form-check-md form-switch">
-                                                            <input class="form-check-input" type="checkbox" name="status"
+                                                            <input class="form-check-input {{ $vendor->approval == 'Accepted' ? 'form-checked-success' : ($vendor->approval == 'Rejected' ? 'form-checked-danger' : 'form-checked-secondary') }}" type="checkbox" name="status"
                                                                 role="switch" {{ $vendor->status ? 'checked' : '' }}
                                                                 onchange="this.form.submit()">
                                                         </div>
                                                     </form>
                                                 </td>
                                                 <td class="position-relative">
-                                                    @if ($vendor->approval != 'Accepted')
-                                                        <div class="position-absolute top-0 start-0 w-100 {{ $vendor->approval == 'Pending' ? 'bg-warning' : ($vendor->approval == 'Rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
-                                                    @endif
                                                     <form method="POST" action="{{ route('vendors.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="vendor_id" value="{{ $vendor->id }}">
