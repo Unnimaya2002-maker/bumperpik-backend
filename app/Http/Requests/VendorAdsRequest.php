@@ -15,7 +15,7 @@ class VendorAdsRequest extends FormRequest
     public function rules()
     {
         return [
-            'banner' => 'required|file|mimes:jpg,jpeg,png,gif,webp|max:2048',
+            'banner' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp|max:2048',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
         ];
@@ -24,7 +24,6 @@ class VendorAdsRequest extends FormRequest
     public function messages()
     {
         return [
-            'banner.required' => 'The banner image is required.',
             'banner.file' => 'The banner must be a valid file.',
             'banner.mimes' => 'The banner must be a file of type: jpg, jpeg, png, gif, webp.',
             'banner.max' => 'The banner may not be greater than 2MB.',

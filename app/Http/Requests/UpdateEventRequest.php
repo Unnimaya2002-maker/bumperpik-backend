@@ -30,7 +30,7 @@ class UpdateEventRequest extends FormRequest
             'description' => 'required|string',
             'address' => 'required|string|max:255',
             'facebook_link' => 'required|url',
-            'youtube_link' => 'required|url',
+            'youtube_link' => 'nullable|url',
             'start_date' => 'required|date|after_or_equal:today',
             'start_time' => 'required|date_format:h:i A',
             'end_date' => 'nullable|date|after_or_equal:start_date',
