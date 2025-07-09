@@ -20,7 +20,7 @@ class PermissionSyncSeeder extends Seeder
             'vendor' => ['edit', 'delete', 'view', 'list'],
             'customer' => ['edit', 'delete', 'view', 'list'],
             'category' => ['create', 'edit', 'delete', 'view', 'list'],
-            'offer' => ['edit', 'delete', 'view', 'list'],
+            'offer' => ['edit', 'view', 'list'],
             'campaign' => ['edit', 'delete', 'view', 'list'],
             'event' => ['edit', 'delete', 'view', 'list'],
             'ad' => ['edit', 'delete', 'view', 'list'],
@@ -28,15 +28,18 @@ class PermissionSyncSeeder extends Seeder
             'ads-packages' => ['create', 'edit', 'delete', 'view', 'list'],
         ];
 
-        $allPermissions = [];
+        $validPermissions = [];
 
         foreach ($modules as $module => $actions) {
             foreach ($actions as $action) {
                 $permName = "$module $action";
                 $permission = Permission::firstOrCreate(['name' => $permName]);
-                $allPermissions[] = $permission->id;
+                $validPermissions[] = $permission->name;
             }
         }
+
+        // Delete permissions not in the list
+        Permission::whereNotIn('name', $validPermissions)->delete();
 
         // Sync all permissions to the admin role
         $adminRole = Role::firstOrCreate(['name' => 'admin']);
