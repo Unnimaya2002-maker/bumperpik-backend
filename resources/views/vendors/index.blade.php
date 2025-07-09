@@ -100,7 +100,7 @@
                                                         <input type="hidden" name="vendor_id" value="{{ $vendor->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $vendor->id }}">
 
-                                                        <select name="approval" id="approval" class="form-select approval-select" data-vendor-id="{{ $vendor->id }}">
+                                                        <select name="approval" id="approval" class="form-select approval-select" data-vendor-id="{{ $vendor->id }}" {{ $vendor->approval != 'Pending' ? 'disabled' : '' }}>
                                                             <option value="Pending" {{ $vendor->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="Accepted" {{ $vendor->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
                                                             <option value="Rejected" {{ $vendor->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
@@ -190,7 +190,7 @@
                                                                                     <td scope="col">
                                                                                         @if ($vendor->activeSubscription)
                                                                                             <div class="d-flex justify-content-between">
-                                                                                                <div class="flex-grow-1 ms-3">
+                                                                                                <div class="flex-grow-1 me-3">
                                                                                                     {{ $vendor->activeSubscription->subscription->name ?? 'N/A' }}<br>
                                                                                                     <span class="text-muted">{{ ucfirst($vendor->activeSubscription->subscription->time_period) ?? 'N/A' }} ({{ $vendor->activeSubscription->start_date }} - {{ $vendor->activeSubscription->end_date }})</span>
                                                                                                 </div>
@@ -198,6 +198,8 @@
                                                                                                     {{ $vendor->activeSubscription->subscription->price ?? 'N/A' }}
                                                                                                 </div>
                                                                                             </div>
+                                                                                        @else
+                                                                                            N/A
                                                                                         @endif
                                                                                     </td>
                                                                                 </tr>

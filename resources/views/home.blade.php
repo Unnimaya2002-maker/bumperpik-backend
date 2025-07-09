@@ -11,9 +11,9 @@
         <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
             <div>
                 <h4 class="mb-0">Hi, welcome back!</h4>
-                <p class="mb-0 text-muted">Sales monitoring dashboard template.</p>
+                {{-- <p class="mb-0 text-muted">Sales monitoring dashboard template.</p> --}}
             </div>
-            <div class="main-dashboard-header-right">
+            {{-- <div class="main-dashboard-header-right">
                 <div>
                     <label class="fs-13 text-muted">Customer Ratings</label>
                     <div class="main-star">
@@ -32,12 +32,12 @@
                     <label class="fs-13 text-muted">Offline Sales</label>
                     <h5 class="mb-0 fw-semibold">783,675</h5>
                 </div>
-            </div>
+            </div> --}}
         </div>
         <!-- End Page Header -->
 
         <!-- row -->
-        <div class="row">
+        {{-- <div class="row">
             <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
                 <div class="card overflow-hidden sales-card bg-primary-gradient">
                     <div class="px-3 pt-3  pb-2 pt-0">
@@ -126,11 +126,11 @@
                     <div id="compositeline4"></div>
                 </div>
             </div>
-        </div>
+        </div> --}}
         <!-- row closed -->
 
         <!-- row opened -->
-        <div class="row">
+        {{-- <div class="row">
             <div class="col-md-12 col-lg-12 col-xl-7">
                 <div class="card">
                     <div class="card-header pb-0">
@@ -174,11 +174,11 @@
                     <div id="us-map1" class="pt-1"></div>
                 </div>
             </div>
-        </div>
+        </div> --}}
         <!-- row closed -->
 
         <!-- row opened -->
-        <div class="row">
+        {{-- <div class="row">
             <div class="col-xl-4 col-md-12 col-lg-12">
                 <div class="card overflow-hidden">
                     <div class="card-header pb-1">
@@ -352,11 +352,11 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
         <!-- row close -->
 
         <!-- row opened -->
-        <div class="row">
+        {{-- <div class="row">
             <div class="col-md-12 col-lg-4 col-xl-4">
                 <div class="card top-countries-card">
                     <div class="card-header p-0">
@@ -445,7 +445,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
         <!-- /row -->
 
     </div>

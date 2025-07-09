@@ -58,6 +58,7 @@ class VendorController extends Controller
         $vendor = Vendor::findOrFail($request->vendor_id);
 
         $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+        $message = $request->approval === 'Rejected' ? 'Subscription request was rejected.' : 'Subscription request was approved.';
 
         $vendor->approval = $request->approval;
         $vendor->rejection_reason = $reason;
@@ -68,6 +69,6 @@ class VendorController extends Controller
             Mail::to($vendor->email)->send(new VendorApprovalUpdated($vendor));
         }
 
-        return back()->with('success', 'Vendor approval updated successfully.');
+        return back()->with('success', $message);
     }
 }
