@@ -17,6 +17,7 @@ class Event extends Model
         'end_date',
         'end_time',
         'facebook_link',
+        'instagram_link',
         'youtube_link',
     ];
 

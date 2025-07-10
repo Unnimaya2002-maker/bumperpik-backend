@@ -29,6 +29,7 @@ class EventResource extends JsonResource
             'description' => $this->description,
             'address' => $this->address,
             'facebook_link' => $this->facebook_link,
+            'instagram_link' => $this->instagram_link,
             'youtube_link' => $this->youtube_link,
             'start_date' => $startDate->format('Y-m-d'),
             'start_time' => $this->start_time,
