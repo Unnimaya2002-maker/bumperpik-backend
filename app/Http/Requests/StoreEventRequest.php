@@ -27,7 +27,7 @@ class StoreEventRequest extends FormRequest
             'vendor_id' => 'required|exists:vendors,id',
             'banner_image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
             'address' => 'required|string|max:255',
             'facebook_link' => 'nullable|url',
             'instagram_link' => 'nullable|url',
