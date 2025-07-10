@@ -23,9 +23,12 @@ class CampaignController extends Controller
         $this->campaignService = $campaignService;
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $campaigns = $this->campaignService->getAllVendorSpecific();
+        if ($request->filled('search')) {
+            $campaigns = $this->campaignService->getSearch($campaigns, $request->search);
+        }
 
         return response()->json([
             'code' => 200,
@@ -90,9 +93,12 @@ class CampaignController extends Controller
         ]);
     }
 
-    public function customerIndex(){
+    public function customerIndex(Request $request){
 
         $campaigns = $this->campaignService->getAll();
+        if ($request->filled('search')) {
+            $campaigns = $this->campaignService->getSearch($campaigns, $request->search);
+        }
 
         return response()->json([
             'code' => 200,

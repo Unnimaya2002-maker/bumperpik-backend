@@ -21,9 +21,12 @@ class EventController extends Controller
         $this->eventService = $eventService;
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $events = $this->eventService->getAllVendorSpecific();
+        if ($request->filled('search')) {
+            $events = $this->eventService->getSearch($events, $request->input('search'));
+        }
 
         return response()->json([
             'code' => 200,
@@ -31,6 +34,7 @@ class EventController extends Controller
             'data' => EventResource::collection($events),
         ]);
     }
+
     public function store(StoreEventRequest $request)
     {
         $event = $this->eventService->create($request->validated(), $request->file('banner_image'));
@@ -86,9 +90,12 @@ class EventController extends Controller
         ]);
     }
 
-    public function customerIndex(){
+    public function customerIndex(Request $request){
 
         $events = $this->eventService->getAll();
+        if ($request->filled('search')) {
+            $events = $this->eventService->getSearch($events, $request->input('search'));
+        }
 
         return response()->json([
             'code' => 200,

@@ -17,6 +17,19 @@ class EventService
         return Event::where('vendor_id', auth('vendor')->id())->latest()->get();
     }
 
+    public function getSearch($events, $search = null)
+    {
+        if ($search) {
+            $search = strtolower($search);
+            return $events->filter(function ($event) use ($search) {
+                return stripos($event->title, $search) !== false ||
+                    stripos($event->description, $search) !== false;
+            })->values(); // reindex keys
+        }
+
+        return $events;
+    }
+
     public function create(array $data, $brandImage = null)
     {
         // dd($data);

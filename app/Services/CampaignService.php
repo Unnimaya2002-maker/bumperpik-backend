@@ -17,6 +17,19 @@ class CampaignService
         return Campaign::where('vendor_id', auth('vendor')->id())->latest()->get();
     }
 
+    public function getSearch($campaigns, $search = null)
+    {
+        if ($search) {
+            $search = strtolower($search);
+            return $campaigns->filter(function ($campaign) use ($search) {
+                return stripos($campaign->title, $search) !== false ||
+                    stripos($campaign->description, $search) !== false;
+            })->values(); // reindex keys
+        }
+
+        return $campaigns;
+    }
+
     public function create(array $data, $brandImage = null)
     {
         if ($brandImage) {
