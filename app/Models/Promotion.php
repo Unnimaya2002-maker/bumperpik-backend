@@ -75,4 +75,9 @@ class Promotion extends Model
     }
 
     protected $appends = ['average_rating'];
+
+    public function favouritedBy()
+    {
+        return $this->belongsToMany(Customer::class, 'favourites')->withTimestamps();
+    }
 }

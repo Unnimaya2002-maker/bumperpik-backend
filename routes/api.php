@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\FavouriteController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\PromotionReviewController;
 use App\Http\Controllers\Api\ScratchCardController;
@@ -116,6 +117,10 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+
+        // Favourite
+        Route::post('/favourites/toggle', [FavouriteController::class, 'toggleFavourite']);
+        Route::get('/favourites/my', [FavouriteController::class, 'myFavourites']);
 
         // Review
         Route::get('/promotion-reviews', [PromotionReviewController::class, 'index']);

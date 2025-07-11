@@ -7,6 +7,7 @@ use App\Http\Requests\DeleteOfferMediaRequest;
 use App\Http\Requests\DeleteOfferRequest;
 use App\Http\Resources\CartOfferResource;
 use App\Http\Resources\CategoryResource;
+use App\Http\Resources\OfferDetailsResource;
 use App\Models\CartPromotion;
 use App\Models\Promotion;
 use App\Models\User;
@@ -70,7 +71,7 @@ class OfferController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Offer fetched successfully',
-            'data' => new OfferResource($offer),
+            'data' => new OfferDetailsResource($offer),
         ]);
     }
 

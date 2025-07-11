@@ -24,4 +24,9 @@ class Customer extends Authenticatable implements JWTSubject
     {
         return $this->hasMany(CartPromotion::class, 'customer_id');
     }
+
+    public function favouritePromotions()
+    {
+        return $this->belongsToMany(Promotion::class, 'favourites')->withTimestamps();
+    }
 }

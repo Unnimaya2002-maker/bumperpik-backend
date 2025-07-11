@@ -37,6 +37,9 @@ class ScratchCardResource extends JsonResource
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'approval' => $this->approval,
+            'is_favourited' => auth('customer')->check()
+                ? $this->favouritedBy()->where('customer_id', auth('customer')->id())->exists()
+                : false,
             'expire' => $isExpired,
             'status' => $isActive ? 'active' : 'inactive',
             'media' => $this->media->map(function ($item) {

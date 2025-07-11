@@ -51,6 +51,18 @@ class OfferResource extends JsonResource
                     'url' => Storage::disk('s3')->url($item->file_path),
                 ];
             }),
+            'reviews' => $this->reviews ? $this->reviews->map(function ($review) {
+                return [
+                    'id' => $review->id,
+                    'promotion_id' => $review->promotion_id,
+                    'customer_id' => $review->customer_id,
+                    'rating' => $review->rating,
+                    'review' => $review->review,
+                ];
+            }) : [],
+            'is_favourited' => auth('customer')->check()
+                ? $this->favouritedBy()->where('customer_id', auth('customer')->id())->exists()
+                : false,
         ];
     }
 }

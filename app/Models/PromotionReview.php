@@ -18,8 +18,8 @@ class PromotionReview extends Model
         return $this->belongsTo(Promotion::class);
     }
 
-    public function user()
+    public function customer()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Customer::class);
     }
 }
