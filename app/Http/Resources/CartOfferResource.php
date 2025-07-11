@@ -54,7 +54,7 @@ class CartOfferResource extends JsonResource
                     ];
                 }) : [],
                 'is_favourited' => auth('customer')->check()
-                    ? $this->favouritedBy()->where('customer_id', auth('customer')->id())->exists()
+                    ? $this->promotion->favouritedBy()->where('customer_id', auth('customer')->id())->exists()
                     : false,
             ] : null,
         ];
