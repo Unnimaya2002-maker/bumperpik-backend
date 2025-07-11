@@ -35,7 +35,7 @@ class AdsPackageController extends Controller
         return response()->json([
             'code' => 200,
             'message' => 'Vendor Active Ads packages fetched successfully!',
-            'data' => VendorAdsPackageResource::collection($activeAdsPackages),
+            'data' => new VendorAdsPackageResource($activeAdsPackages),
         ]);
     }
 }
