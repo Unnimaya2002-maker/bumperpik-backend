@@ -38,6 +38,7 @@ class CustomerCampaignResource extends JsonResource
             'total_registered' => $this->registrations()->count(),
             'is_registered' => $this->registrations()->where('customer_id', auth('customer')->id())->exists(),
             'vendor' => [
+                'profile_code' => $this->vendor->profile_code,
                 'name' => $this->vendor->name,
                 'establishment_name' => $this->vendor->establishment_name,
                 'brand_name' => $this->vendor->brand_name,

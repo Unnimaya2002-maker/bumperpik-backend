@@ -10,6 +10,7 @@ use Carbon\Carbon;
 class Vendor extends Authenticatable implements JWTSubject
 {
     protected $fillable = [
+        'profile_code',
         'image',
         'name',
         // 'subscription_id',
@@ -30,6 +31,25 @@ class Vendor extends Authenticatable implements JWTSubject
         'start_time',
         'close_time',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($vendor) {
+            if (!$vendor->profile_code) {
+                $lastCode = static::latest('id')->value('profile_code');
+
+                if ($lastCode) {
+                    $numberPart = (int) substr($lastCode, 2);
+                    $newNumberPart = $numberPart + 1;
+                    $vendor->profile_code = 'BP' . str_pad($newNumberPart, 4, '0', STR_PAD_LEFT);
+                } else {
+                    $vendor->profile_code = 'BP0001';
+                }
+            }
+        });
+    }
 
     public function getJWTIdentifier()
     {

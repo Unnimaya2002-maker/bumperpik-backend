@@ -36,6 +36,7 @@ class CartOfferResource extends JsonResource
                 'end_date' => $this->promotion->end_date,
                 'approval' => $this->promotion->approval,
                 'quantity' => (int)$this->promotion->quantity,
+                'is_unlimited' => $this->promotion->is_unlimited,
                 'media' => $this->promotion->media->map(function ($data) {
                     return [
                         'id' => $data->id,

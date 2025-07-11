@@ -17,6 +17,7 @@ class VendorProfileResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'profile_code' => $this->profile_code,
             'image_url' => $this->image ? Storage::disk('s3')->url($this->image) : null,
             'name' => $this->name,
             'phone_number' => $this->phone_number,

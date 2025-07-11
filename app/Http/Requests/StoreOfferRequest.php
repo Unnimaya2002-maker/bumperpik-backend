@@ -40,6 +40,7 @@ class StoreOfferRequest extends FormRequest
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'quantity' => 'nullable|integer|min:1',
+            'is_unlimited' => 'nullable|boolean',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:51200',
             'delete_media_ids' => 'nullable|array',
             'delete_media_ids.*' => 'nullable|integer|exists:promotion_media,id',

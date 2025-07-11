@@ -18,6 +18,7 @@ class VendorDetailsResource extends JsonResource
         // dd($this->activeSubscription);
         return [
             'id' => $this->id,
+            'profile_code' => $this->profile_code,
             'establishment_name' => $this->establishment_name,
             'brand_name' => $this->brand_name,
             'phone_number' => $this->phone_number,

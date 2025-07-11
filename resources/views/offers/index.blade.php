@@ -58,6 +58,7 @@
                                     <tr>
                                         <th>Client</th>
                                         <th>Title</th>
+                                        <th>Category</th>
                                         <th>Discount</th>
                                         <th>Start Date</th>
                                         <th>End Date</th>
@@ -72,6 +73,7 @@
                                         <tr>
                                             <td>{{ $offer->vendor->establishment_name }}</td>
                                             <td>{{ $offer->title }}</td>
+                                            <td>{{ $offer->vendor->category->name }}</td>
                                             <td>{{ $offer->discount }}</td>
                                             <td>{{ $offer->start_date ?? 'N/A' }}</td>
                                             <td>{{ $offer->end_date ?? 'N/A' }}</td>
@@ -137,6 +139,10 @@
                                                                                 <tr>
                                                                                     <th scope="col">Client</th>
                                                                                     <td scope="col">{{ $offer->vendor->establishment_name }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th scope="col">Category</th>
+                                                                                    <td scope="col">{{ $offer->vendor->category->name }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Brand</th>

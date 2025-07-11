@@ -40,6 +40,8 @@ Route::prefix('vendor')->group(function () {
 
     Route::middleware('auth:vendor')->group(function () {
 
+        Route::get('/ads-packages/active', [AdsPackageController::class, 'active']);
+
         // Event
         Route::get('/events', [EventController::class, 'index']);
         Route::post('/events/store', [EventController::class, 'store']);

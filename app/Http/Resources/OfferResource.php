@@ -41,6 +41,7 @@ class OfferResource extends JsonResource
             'average_rating' => $this->average_rating,
             'approval' => $this->approval,
             'quantity' => (int)$this->quantity,
+            'is_unlimited' => $this->is_unlimited,
             'expire' => $isExpired,
             'status' => $isActive ? 'active' : 'inactive',
             'media' => $this->media->map(function ($item) {

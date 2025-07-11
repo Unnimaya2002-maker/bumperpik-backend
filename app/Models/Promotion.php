@@ -38,6 +38,7 @@ class Promotion extends Model
         'approval',
         'rejection_reason',
         'quantity',
+        'is_unlimited',
         'deleted_at',
         'deleted_reason',
     ];
