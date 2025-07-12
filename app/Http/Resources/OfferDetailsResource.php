@@ -65,6 +65,9 @@ class OfferDetailsResource extends JsonResource
                     'review' => $review->review,
                 ];
             }) : [],
+            'is_reviewed' => auth('customer')->check()
+                ? $this->reviews->contains('customer_id', auth('customer')->id())
+                : false,
         ];
 
         if (auth('customer')->check()) {

@@ -58,6 +58,9 @@ class CartOfferResource extends JsonResource
                         'review' => $review->review,
                     ];
                 }) : [],
+                'is_reviewed' => auth('customer')->check()
+                    ? $this->promotion->reviews->contains('customer_id', auth('customer')->id())
+                    : false,
                 'is_favourited' => auth('customer')->check()
                     ? $this->promotion->favouritedBy()->where('customer_id', auth('customer')->id())->exists()
                     : false,
