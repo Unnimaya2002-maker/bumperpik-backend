@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\PromotionReview;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -40,5 +41,21 @@ class StorePromotionReviewRequest extends FormRequest
                 'message' => $firstError,
             ], 422)
         );
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $customerId = auth('customer')->id();
+            $promotionId = $this->input('promotion_id');
+
+            $exists = PromotionReview::where('customer_id', $customerId)
+                ->where('promotion_id', $promotionId)
+                ->exists();
+
+            if ($exists) {
+                $validator->errors()->add('promotion_id', 'You have already submitted a review for this promotion.');
+            }
+        });
     }
 }

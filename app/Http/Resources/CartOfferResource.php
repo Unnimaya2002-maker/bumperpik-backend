@@ -24,6 +24,10 @@ class CartOfferResource extends JsonResource
             'offer' => $this->promotion ? [
                 'id' => $this->promotion->id,
                 'vendor_id' => $this->promotion->vendor_id,
+                'phone_number' => $this->promotion->vendor->phone_number,
+                'address' => $this->promotion->vendor->outlet_address,
+                'opening_time' => $this->promotion->vendor->start_time,
+                'closing_time' => $this->promotion->vendor->close_time,
                 'title' => $this->promotion->title,
                 'heading' => $this->promotion->heading,
                 'subheading' => $this->promotion->subheading,
@@ -49,6 +53,7 @@ class CartOfferResource extends JsonResource
                         'id' => $review->id,
                         'promotion_id' => $review->promotion_id,
                         'customer_id' => $review->customer_id,
+                        'customer_name' => $review->customer->name,
                         'rating' => $review->rating,
                         'review' => $review->review,
                     ];

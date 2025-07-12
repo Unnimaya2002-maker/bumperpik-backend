@@ -25,6 +25,10 @@ class OfferDetailsResource extends JsonResource
         $data = [
             'id' => $this->id,
             'vendor_id' => $this->vendor_id,
+            'phone_number' => $this->vendor->phone_number,
+            'address' => $this->vendor->outlet_address,
+            'opening_time' => $this->vendor->start_time,
+            'closing_time' => $this->vendor->close_time,
             'sub_category_id' => $this->sub_category_id,
             'offer_template' => $this->template,
             'image_appearance' => $this->image_appearance,
@@ -56,6 +60,7 @@ class OfferDetailsResource extends JsonResource
                     'id' => $review->id,
                     'promotion_id' => $review->promotion_id,
                     'customer_id' => $review->customer_id,
+                    'customer_name' => $review->customer->name,
                     'rating' => $review->rating,
                     'review' => $review->review,
                 ];

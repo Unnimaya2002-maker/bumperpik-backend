@@ -18,6 +18,7 @@ class PromotionReviewResource extends JsonResource
             'id' => $this->id,
             'promotion_id' => $this->promotion_id,
             'customer_id' => $this->customer_id,
+            'customer_name' => $this->customer->name,
             'rating' => $this->rating,
             'review' => $this->review,
         ];
