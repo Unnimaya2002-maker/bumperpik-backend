@@ -32,11 +32,19 @@ class VendorProfileResource extends JsonResource
             'close_time' => $this->close_time,
             'adsSubscription' => $this->activeAdsSubscription ? [
                 'id' => $this->activeAdsSubscription->id,
-                'banner' => $this->activeAdsSubscription->banner_image ? Storage::disk('s3')->url($this->activeAdsSubscription->banner_image) : null,
+                'name'   => $this->activeAdsSubscription->adsPackage->name,
+                'price'  => $this->activeAdsSubscription->adsPackage->price,
+                'payment_transaction_id' => $this->activeAdsSubscription->payment_transaction_id,
                 'start_date' => $this->activeAdsSubscription->start_date,
                 'end_date' => $this->activeAdsSubscription->end_date,
-                'created_at' => $this->activeAdsSubscription->created_at,
-                'updated_at' => $this->activeAdsSubscription->updated_at,
+                'features' => $this->activeAdsSubscription->adsPackage->features->map(function ($feature) {
+                    return [
+                        'id'    => $feature->id,
+                        'name'  => $feature->name,
+                        'type'  => $feature->type,
+                        'value' => $feature->pivot->value ?? null,
+                    ];
+                }),
             ] : (object)[],
             'subscription' => $this->activeSubscription ? [
                 'id' => $this->activeSubscription->subscription_id,
