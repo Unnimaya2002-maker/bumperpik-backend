@@ -23,7 +23,7 @@ class AdsController extends Controller
      */
     public function index()
     {
-        $ads = $this->vendorAdsService->getAll();
+        $ads = $this->vendorAdsService->getAllVendorSpecific();
         return response()->json([
             'code' => 200,
             'message' => 'Ads list fetched successfully!',
