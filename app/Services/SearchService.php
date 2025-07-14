@@ -6,9 +6,13 @@ use App\Models\Search;
 
 class SearchService
 {
-    public function getAll()
+    public function getTrendingValues()
     {
-        return Search::latest()->get();
+        return Search::select('value', \DB::raw('count(*) as total'))
+            ->groupBy('value')
+            ->orderByDesc('total')
+            ->limit(10)
+            ->pluck('value');
     }
 
     public function create(array $data)

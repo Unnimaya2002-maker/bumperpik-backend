@@ -16,13 +16,14 @@ class SearchController extends Controller
         $this->searchService = $searchService;
     }
 
-    public function index(StoreSearchRequest $request){
+    public function index(){
 
-        $this->searchService->create($request->validated());
+        $trendingSearches = $this->searchService->getTrendingValues();
 
         return response()->json([
             'code' => 200,
-            'message' => 'Search query run successfully!',
+            'message' => 'Trending searches fetched successfully!',
+            'data' => $trendingSearches,
         ]);
     }
 }

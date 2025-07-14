@@ -240,7 +240,7 @@ class OfferController extends Controller
             $offersQuery->where('sub_category_id', $subCategoryId);
         }
 
-        if (!empty($sortBy) && in_array($sortBy, [1, 2])) {
+        if (!empty($sortBy) && in_array($sortBy, [1, 2, 3, 4])) {
             $offersQuery->latest();
         }
 
@@ -284,6 +284,8 @@ class OfferController extends Controller
             $offers = $offers->sortBy('distance')->values();
         } elseif ($sortBy == 3) {
             $offers = $offers->sortByDesc('distance')->values();
+        } elseif ($sortBy == 4) {
+            $offers = $offers->sortByDesc('average_rating')->values();
         }
 
         // Fetch all active ads

@@ -142,7 +142,7 @@ Route::prefix('customer')->group(function () {
         Route::get('/campaigns', [CampaignController::class, 'customerIndex']);
 
         // Search
-        Route::post('/search', [SearchController::class, 'index']);
+        Route::get('/trending-searches', [SearchController::class, 'index']);
 
         // Offers
         Route::post('/offers', [OfferController::class, 'customeroffers']);
