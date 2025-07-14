@@ -29,6 +29,7 @@ class OfferResource extends JsonResource
             'address' => $this->vendor->outlet_address,
             'opening_time' => $this->vendor->start_time,
             'closing_time' => $this->vendor->close_time,
+             'category_id'=>$this->vendor->category_id,
             'sub_category_id' => $this->sub_category_id,
             'offer_template' => $this->template,
             'image_appearance' => $this->image_appearance,

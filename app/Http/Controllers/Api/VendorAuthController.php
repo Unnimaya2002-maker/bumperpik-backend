@@ -15,6 +15,7 @@ use App\Http\Resources\VendorLoginResource;
 use App\Http\Resources\VendorRegisterResource;
 use App\Http\Requests\VendorSelectAdsSubscriptionRequest;
 use App\Services\VendorAuthService;
+
 use Tymon\JWTAuth\Facades\JWTAuth;
 
 class VendorAuthController extends Controller
@@ -174,6 +175,20 @@ class VendorAuthController extends Controller
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
             'message' => 'Ads subscription subscribed successfully'
+        ]);
+    }
+
+    public function vendorDashboard()
+    {
+        $vendor = auth('vendor')->user();
+
+        // Get dashboard stats from service
+        $dashboardStats = $this->vendorAuthService->vendrDashboard($vendor->id);
+
+        return (new VendorDetailsResource($vendor))->additional([
+            'code' => 200,
+            'message' => 'Vendor dashboard fetched successfully!',
+            'dashboard_stats' => $dashboardStats
         ]);
     }
 }

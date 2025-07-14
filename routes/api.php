@@ -101,6 +101,7 @@ Route::prefix('vendor')->group(function () {
         Route::get('/vendor-ads/show/{id}', [AdsController::class, 'show']);
         Route::post('/vendor-ads/update/{id}', [AdsController::class, 'update']);
         Route::get('/vendor-ads/destroy/{id}', [AdsController::class, 'destroy']);
+        Route::get('vendor-dashboard', [VendorAuthController::class, 'vendorDashboard']);
     });
 });
 
@@ -152,5 +153,6 @@ Route::prefix('customer')->group(function () {
         Route::get('/cart-offers', [CartOfferController::class, 'index']);
         Route::post('/cart-offers/create', [CartOfferController::class, 'create']);
         Route::get('/cart-offers/delete/{id}', [CartOfferController::class, 'delete']);
+
     });
 });

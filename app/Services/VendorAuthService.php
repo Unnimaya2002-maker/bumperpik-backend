@@ -11,6 +11,12 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
 use Carbon\Carbon;
+use App\Models\Promotion;
+use App\Models\User;
+use App\Models\VendrAd;
+use App\Services\CartOfferService;
+use App\Models\Campaign;
+use App\Models\Event;
 
 class VendorAuthService
 {
@@ -180,5 +186,73 @@ class VendorAuthService
         }
 
         return $vendor;
+    }
+
+    public function vendrDashboard($vendorId)
+    {
+        // Active offers: approved and end_date >= today
+        $activeOffersCount = Promotion::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->whereDate('end_date', '>=', now())
+            ->count();
+
+        // Expired offers: approved and end_date < today
+        $expiredOffersCount = Promotion::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->whereDate('end_date', '<', now())
+            ->count();
+
+        // Offers availed: CartPromotion with status 1 and vendor's offers
+        // Count offers created by vendor that have been added to cart with status 1
+        $availedOffersCount = \App\Models\CartPromotion::where('status', 1)
+            ->whereHas('promotion', function ($q) use ($vendorId) {
+            $q->where('vendor_id', $vendorId);
+            $q->where('approval', 'Accepted');
+            })
+            ->count();
+
+        // Active campaigns: approved and end_date >= today
+        $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->whereDate('end_date', '>=', now())
+            ->count();
+
+        // Expired campaigns: approved and end_date < today
+        $expiredCampaignsCount = Campaign::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->whereDate('end_date', '<', now())
+            ->count();
+
+        // Active events: approved and end_date >= today
+        $activeEventsCount = Event::where('vendor_id', $vendorId)
+            ->whereDate('end_date', '>=', now())
+            ->count();
+
+        // Expired events: approved and end_date < today
+        $expiredEventsCount = Event::where('vendor_id', $vendorId)
+            ->whereDate('end_date', '<', now())
+            ->count();
+
+        // Active ads: end_date >= today
+        $activeAdsCount = VendrAd::where('vendor_id', $vendorId)
+            ->whereDate('end_date', '>=', now())
+            ->count();
+
+        // Expired ads: end_date < today
+        $expiredAdsCount = VendrAd::where('vendor_id', $vendorId)
+            ->whereDate('end_date', '<', now())
+            ->count();
+
+        return [
+            'active_offers_count' => $activeOffersCount,
+            'expired_offers_count' => $expiredOffersCount,
+            'availed_offers_count' => $availedOffersCount,
+            'active_campaigns_count' => $activeCampaignsCount,
+            'expired_campaigns_count' => $expiredCampaignsCount,
+            'active_events_count' => $activeEventsCount,
+            'expired_events_count' => $expiredEventsCount,
+            'active_ads_count' => $activeAdsCount,
+            'expired_ads_count' => $expiredAdsCount,
+        ];
     }
 }
