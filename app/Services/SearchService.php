@@ -15,8 +15,10 @@ class SearchService
             ->pluck('value');
     }
 
-    public function create(array $data)
+    public function create(string $data)
     {
-        return Search::create($data);
+        return Search::create([
+            'value' => $data
+        ]);
     }
 }

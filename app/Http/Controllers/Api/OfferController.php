@@ -255,7 +255,7 @@ class OfferController extends Controller
                     });
             });
 
-            $this->searchService->create($request->validated());
+            $this->searchService->create($search);
         }
 
         $offers = $offersQuery->get();
