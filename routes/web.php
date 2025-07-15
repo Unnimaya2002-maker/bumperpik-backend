@@ -9,6 +9,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\OfferController;
 use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\VendorController;
@@ -19,6 +20,15 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // FAQs
+    Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index')->middleware('can:ticket list');
+    Route::get('/tickets/create', [TicketController::class, 'create'])->name('tickets.create')->middleware('can:ticket create');
+    Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store')->middleware('can:ticket create');
+    Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show')->middleware('can:ticket view');
+    Route::get('/tickets/{ticket}/edit', [TicketController::class, 'edit'])->name('tickets.edit')->middleware('can:ticket edit');
+    Route::put('/tickets/{ticket}', [TicketController::class, 'update'])->name('tickets.update')->middleware('can:ticket edit');
+    Route::delete('/tickets/{ticket}', [TicketController::class, 'destroy'])->name('tickets.destroy')->middleware('can:ticket delete');
 
     // FAQs
     Route::get('/faqs', [FaqController::class, 'index'])->name('faqs.index')->middleware('can:faq list');
