@@ -6,6 +6,7 @@ use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\OfferController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserController;
@@ -18,6 +19,15 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // FAQs
+    Route::get('/faqs', [FaqController::class, 'index'])->name('faqs.index')->middleware('can:faq list');
+    Route::get('/faqs/create', [FaqController::class, 'create'])->name('faqs.create')->middleware('can:faq create');
+    Route::post('/faqs', [FaqController::class, 'store'])->name('faqs.store')->middleware('can:faq create');
+    Route::get('/faqs/{faq}', [FaqController::class, 'show'])->name('faqs.show')->middleware('can:faq view');
+    Route::get('/faqs/{faq}/edit', [FaqController::class, 'edit'])->name('faqs.edit')->middleware('can:faq edit');
+    Route::put('/faqs/{faq}', [FaqController::class, 'update'])->name('faqs.update')->middleware('can:faq edit');
+    Route::delete('/faqs/{faq}', [FaqController::class, 'destroy'])->name('faqs.destroy')->middleware('can:faq delete');
 
     //Events
     Route::get('/ads', [AdController::class, 'index'])->name('ads.index')->middleware('can:ad list');

@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\FavouriteController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\PromotionReviewController;
@@ -55,6 +56,9 @@ Route::prefix('vendor')->group(function () {
         Route::get('/tickets', [TicketController::class, 'index']);
         Route::post('/tickets/store', [TicketController::class, 'store']);
         Route::get('/tickets/{id}', [TicketController::class, 'show']);
+
+        // FAQs
+        Route::get('/faqs', [FaqController::class, 'index']);
 
         // Event
         Route::get('/events', [EventController::class, 'index']);
@@ -127,6 +131,9 @@ Route::prefix('customer')->group(function () {
         Route::get('/tickets', [TicketController::class, 'index']);
         Route::post('/tickets/store', [TicketController::class, 'store']);
         Route::get('/tickets/{id}', [TicketController::class, 'show']);
+
+        // FAQs
+        Route::get('/faqs', [FaqController::class, 'index']);
 
         // Favourite
         Route::post('/favourites/toggle', [FavouriteController::class, 'toggleFavourite']);
