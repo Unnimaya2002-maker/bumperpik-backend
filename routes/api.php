@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\AdsController;
+use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\VendorAuthController;
 use App\Http\Controllers\Api\CustomerAuthController;
 use App\Http\Controllers\Api\VendorController;
@@ -41,7 +42,19 @@ Route::prefix('vendor')->group(function () {
 
     Route::middleware('auth:vendor')->group(function () {
 
+        Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
+        Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
+        Route::post('/subscribe-ads-subscription', [VendorAuthController::class, 'subscribeAdsSubscription']);
+
+        // Profile
+        Route::get('/profile', [VendorController::class, 'index']);
+        Route::post('/profile/update', [VendorController::class, 'update']);
         Route::get('/ads-packages/active', [AdsPackageController::class, 'active']);
+
+        // Tickets
+        Route::get('/tickets', [TicketController::class, 'index']);
+        Route::post('/tickets/store', [TicketController::class, 'store']);
+        Route::get('/tickets/{id}', [TicketController::class, 'show']);
 
         // Event
         Route::get('/events', [EventController::class, 'index']);
@@ -56,15 +69,6 @@ Route::prefix('vendor')->group(function () {
         Route::get('/campaigns/show/{id}', [CampaignController::class, 'show']);
         Route::post('/campaigns/update/{id}', [CampaignController::class, 'update']);
         Route::post('/campaigns/destroy/{id}', [CampaignController::class, 'destroy']);
-
-        Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
-        Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
-
-        Route::post('/subscribe-ads-subscription', [VendorAuthController::class, 'subscribeAdsSubscription']);
-
-        // Profile
-        Route::get('/profile', [VendorController::class, 'index']);
-        Route::post('/profile/update', [VendorController::class, 'update']);
 
         // Offers
         Route::get('/offers', [OfferController::class, 'index']);
@@ -118,6 +122,11 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+
+        // Tickets
+        Route::get('/tickets', [TicketController::class, 'index']);
+        Route::post('/tickets/store', [TicketController::class, 'store']);
+        Route::get('/tickets/{id}', [TicketController::class, 'show']);
 
         // Favourite
         Route::post('/favourites/toggle', [FavouriteController::class, 'toggleFavourite']);
