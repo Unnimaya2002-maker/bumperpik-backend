@@ -88,17 +88,6 @@
                                                 @can('ticket view')
                                                     <a href="{{ route('tickets.show', $ticket) }}" class="btn btn-sm btn-info btn-icon"><i class="ri-eye-line"></i></a>
                                                 @endcan
-
-                                                @can('ticket delete')
-                                                    <form action="{{ route('tickets.destroy', $ticket) }}" method="POST"
-                                                        style="display:inline;">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button class="btn btn-sm btn-danger btn-icon"
-                                                            onclick="return confirm('Delete this ticket?')"><i
-                                                                class="ri-delete-bin-6-line"></i></button>
-                                                    </form>
-                                                @endcan
                                             </td>
                                         </tr>
                                     @endforeach

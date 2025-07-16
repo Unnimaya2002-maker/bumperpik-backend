@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
+use App\Models\TicketMessage;
 use Illuminate\Http\Request;
 
 class TicketController extends Controller
@@ -29,15 +30,39 @@ class TicketController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'ticket_id' => 'required|exists:tickets,id',
+            'body' => 'required|string',
+        ]);
+
+        $ticket = Ticket::findOrFail($validated['ticket_id']);
+
+        if ($ticket->status === 'closed') {
+            return back()->withErrors(['message' => 'This ticket is closed and cannot be replied to.']);
+        }
+
+        $user = auth()->user();
+
+        $ticket->messages()->create([
+            'author_type' => get_class($user),
+            'author_id' => $user->id,
+            'body' => $validated['body'],
+        ]);
+
+        $ticket->update([
+            'status' => 'answered',
+        ]);
+
+        return back()->with('success', 'Message sent successfully.');
     }
+
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Ticket $ticket)
     {
-        //
+        return view('tickets.show', compact('ticket'));
     }
 
     /**
@@ -59,8 +84,21 @@ class TicketController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        TicketMessage::findOrFail($id)->delete();
+        return back()->with('success', 'Message deleted successfully.');
+    }
+
+    public function close(Ticket $ticket)
+    {
+        if ($ticket->status === 'closed') {
+            return back()->with('info', 'Ticket is already closed.');
+        }
+
+        $ticket->status = 'closed';
+        $ticket->save();
+
+        return back()->with('success', 'Ticket has been closed.');
     }
 }

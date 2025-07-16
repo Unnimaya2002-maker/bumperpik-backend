@@ -21,14 +21,15 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('da
 
 Route::middleware('auth')->group(function () {
 
-    // FAQs
+    // Tickets
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index')->middleware('can:ticket list');
     Route::get('/tickets/create', [TicketController::class, 'create'])->name('tickets.create')->middleware('can:ticket create');
     Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store')->middleware('can:ticket create');
     Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show')->middleware('can:ticket view');
     Route::get('/tickets/{ticket}/edit', [TicketController::class, 'edit'])->name('tickets.edit')->middleware('can:ticket edit');
     Route::put('/tickets/{ticket}', [TicketController::class, 'update'])->name('tickets.update')->middleware('can:ticket edit');
-    Route::delete('/tickets/{ticket}', [TicketController::class, 'destroy'])->name('tickets.destroy')->middleware('can:ticket delete');
+    Route::delete('/ticket-message/{message}', [TicketController::class, 'destroy'])->name('ticket-message.destroy')->middleware('can:ticket delete');
+    Route::put('/tickets/{ticket}/close', [App\Http\Controllers\TicketController::class, 'close'])->name('tickets.close');
 
     // FAQs
     Route::get('/faqs', [FaqController::class, 'index'])->name('faqs.index')->middleware('can:faq list');
