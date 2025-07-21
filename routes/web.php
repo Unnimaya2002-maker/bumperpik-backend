@@ -29,7 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tickets/{ticket}/edit', [TicketController::class, 'edit'])->name('tickets.edit')->middleware('can:ticket edit');
     Route::put('/tickets/{ticket}', [TicketController::class, 'update'])->name('tickets.update')->middleware('can:ticket edit');
     Route::delete('/ticket-message/{message}', [TicketController::class, 'destroy'])->name('ticket-message.destroy')->middleware('can:ticket delete');
-    Route::put('/tickets/{ticket}/close', [App\Http\Controllers\TicketController::class, 'close'])->name('tickets.close');
+    Route::put('/tickets/{ticket}/close', [TicketController::class, 'close'])->name('tickets.close');
 
     // FAQs
     Route::get('/faqs', [FaqController::class, 'index'])->name('faqs.index')->middleware('can:faq list');
