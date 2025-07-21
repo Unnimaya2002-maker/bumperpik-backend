@@ -203,7 +203,7 @@ class OfferController extends Controller
     {
 
         $customer = auth()->user();
-
+        DB::enableQueryLog(); // Enable query logging for debugging
 
         $cartOfferIds = CartPromotion::where('customer_id', $customer->id)
             ->pluck('promotion_id')
@@ -259,8 +259,9 @@ class OfferController extends Controller
         }
 
         $offers = $offersQuery->get();
-        $offers = $offersQuery->get();
-
+        // $offers = $offersQuery->get();
+        // dd(DB::getQueryLog()); // Debugging query log
+        // dd($offers);
         // Add distance
         $offers->each(function ($offer) use ($customerLat, $customerLng) {
             $vendor = $offer->vendor;
