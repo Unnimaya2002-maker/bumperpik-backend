@@ -49,7 +49,7 @@ class CategoryController extends Controller
         ]);
 
         if ($request->has('icon')) {
-            $image = Storage::disk('s3')->putFile('categories', $request->file('icon'), 'public');
+            $image = Storage::disk('s3')->putFile('categories', $request->file('icon'));
         }
 
         $category = Category::create([
@@ -115,7 +115,7 @@ class CategoryController extends Controller
                 Storage::disk('s3')->delete($category->image);
             }
 
-            $category->image = Storage::disk('s3')->putFile('categories', $request->file('icon'), 'public');
+            $category->image = Storage::disk('s3')->putFile('categories', $request->file('icon'));
         }
 
         $category->save();

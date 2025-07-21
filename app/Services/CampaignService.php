@@ -33,7 +33,7 @@ class CampaignService
     public function create(array $data, $brandImage = null)
     {
         if ($brandImage) {
-            $data['banner_image'] = Storage::disk('s3')->putFile('campaigns/brand_image', $brandImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('campaigns/brand_image', $brandImage);
         }
 
         $data['vendor_id'] = auth('vendor')->user()->id;
@@ -53,13 +53,13 @@ class CampaignService
                 Storage::disk('s3')->delete($campaign->banner_image);
             }
 
-            $data['banner_image'] = Storage::disk('s3')->putFile('campaigns/brand_image', $brandImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('campaigns/brand_image', $brandImage);
         }
 
         $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');
         $data['end_date'] = isset($data['end_date'])
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
-            : null;        
+            : null;
 
         $campaign->update($data);
         return $campaign;

@@ -30,7 +30,7 @@ class ScratchCardService
 
         foreach ($mediaFiles as $file) {
             $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
-            $path = Storage::disk('s3')->putFile('offers/media', $file, 'public');
+            $path = Storage::disk('s3')->putFile('offers/media', $file);
 
             PromotionMedia::create([
                 'promotion_id' => $scratch_card->id,
@@ -61,7 +61,7 @@ class ScratchCardService
 
         foreach ($mediaFiles as $file) {
             $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
-            $path = Storage::disk('s3')->putFile('offers/media', $file, 'public');
+            $path = Storage::disk('s3')->putFile('offers/media', $file);
 
             PromotionMedia::create([
                 'promotion_id' => $scratch_card->id,

@@ -16,7 +16,7 @@ class OfferService
     public function create(array $data, array $mediaFiles = [], $brandLogo = null)
     {
         if ($brandLogo) {
-            $data['brand_logo'] = Storage::disk('s3')->putFile('offers/brand_logos', $brandLogo, 'public');
+            $data['brand_logo'] = Storage::disk('s3')->putFile('offers/brand_logos', $brandLogo);
         }
 
         $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');
@@ -31,7 +31,7 @@ class OfferService
 
         foreach ($mediaFiles as $file) {
             $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
-            $path = Storage::disk('s3')->putFile('offers/media', $file, 'public');
+            $path = Storage::disk('s3')->putFile('offers/media', $file);
 
             PromotionMedia::create([
                 'promotion_id' => $offer->id,
@@ -64,7 +64,7 @@ class OfferService
 
         foreach ($mediaFiles as $file) {
             $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
-            $path = Storage::disk('s3')->putFile('offers/media', $file, 'public');
+            $path = Storage::disk('s3')->putFile('offers/media', $file);
 
             PromotionMedia::create([
                 'promotion_id' => $offer->id,

@@ -34,7 +34,7 @@ class EventService
     {
         // dd($data);
         if ($brandImage) {
-            $data['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $brandImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $brandImage);
         }
 
         $data['vendor_id'] = auth('vendor')->user()->id;
@@ -54,7 +54,7 @@ class EventService
                 Storage::disk('s3')->delete($event->banner_image);
             }
 
-            $data['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $brandImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $brandImage);
         }
 
         $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');

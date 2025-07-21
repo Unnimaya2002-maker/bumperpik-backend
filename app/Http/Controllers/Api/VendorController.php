@@ -47,7 +47,7 @@ class VendorController extends Controller
                 Storage::disk('s3')->delete($vendor->image);
             }
 
-            $data['image'] = Storage::disk('s3')->putFile('vendor_profiles', $request->file('image'), 'public');
+            $data['image'] = Storage::disk('s3')->putFile('vendor_profiles', $request->file('image'));
         }
 
         $vendor = $this->vendorService->updateProfile($vendor, $data);

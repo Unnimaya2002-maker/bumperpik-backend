@@ -38,7 +38,7 @@ class CustomerController extends Controller
                 Storage::disk('s3')->delete($customer->image);
             }
 
-            $data['image'] = Storage::disk('s3')->putFile('customer_profiles', $request->file('image'), 'public');
+            $data['image'] = Storage::disk('s3')->putFile('customer_profiles', $request->file('image'));
         }
 
         $customer = $this->customerService->updateProfile($customer, $data);

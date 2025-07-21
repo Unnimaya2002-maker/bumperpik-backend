@@ -22,7 +22,7 @@ class VendorAdsService
     {
         // dd($data);
         if ($bannerImage) {
-            $data['banner_image'] = Storage::disk('s3')->putFile('vendr_ads/banner_image', $bannerImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('vendr_ads/banner_image', $bannerImage);
         }
 
         $data['vendor_id'] = auth('vendor')->user()->id;
@@ -47,7 +47,7 @@ class VendorAdsService
             if ($ad->banner_image && Storage::disk('s3')->exists($ad->banner_image)) {
                 Storage::disk('s3')->delete($ad->banner_image);
             }
-            $data['banner_image'] = Storage::disk('s3')->putFile('vendr_ads/banner_image', $bannerImage, 'public');
+            $data['banner_image'] = Storage::disk('s3')->putFile('vendr_ads/banner_image', $bannerImage);
         }
 
         if (isset($data['start_date'])) {
