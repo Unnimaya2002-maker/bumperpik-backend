@@ -17,6 +17,7 @@ use App\Models\VendrAd;
 use App\Services\CartOfferService;
 use App\Models\Campaign;
 use App\Models\Event;
+use App\Models\CartPromotion;
 
 class VendorAuthService
 {
@@ -190,47 +191,60 @@ class VendorAuthService
 
     public function vendrDashboard($vendorId)
     {
-        // Active offers: approved and end_date >= today
+        $now = Carbon::now();
+
         $activeOffersCount = Promotion::where('vendor_id', $vendorId)
             ->where('approval', 'Accepted')
-            ->whereDate('end_date', '>=', now())
-            ->count();
-
-        // Expired offers: approved and end_date < today
-        $expiredOffersCount = Promotion::where('vendor_id', $vendorId)
-            ->where('approval', 'Accepted')
-            ->whereDate('end_date', '<', now())
-            ->count();
-
-        // Offers availed: CartPromotion with status 1 and vendor's offers
-        // Count offers created by vendor that have been added to cart with status 1
-        $availedOffersCount = \App\Models\CartPromotion::where('status', 1)
-            ->whereHas('promotion', function ($q) use ($vendorId) {
-            $q->where('vendor_id', $vendorId);
-            $q->where('approval', 'Accepted');
+            ->whereDate('start_date', '<=', $now)
+            ->where(function ($query) use ($now) {
+                $query->whereNull('end_date')
+                    ->orWhereDate('end_date', '>=', $now);
             })
             ->count();
 
-        // Active campaigns: approved and end_date >= today
-        $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
+        $expiredOffersCount = Promotion::where('vendor_id', $vendorId)
             ->where('approval', 'Accepted')
-            ->whereDate('end_date', '>=', now())
+            ->whereNotNull('end_date')
+            ->whereDate('end_date', '<', $now)
             ->count();
 
-        // Expired campaigns: approved and end_date < today
+        $availedOffersCount = CartPromotion::where('status', 1)
+            ->whereHas('promotion', function ($q) use ($vendorId) {
+                $q->where('vendor_id', $vendorId);
+                $q->where('approval', 'Accepted');
+            })
+            ->count();
+
+        $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->whereDate('start_date', '<=', $now)
+            ->where(function ($query) use ($now) {
+                $query->whereNull('end_date')
+                    ->orWhereDate('end_date', '>=', $now);
+            })
+            ->count();
+
         $expiredCampaignsCount = Campaign::where('vendor_id', $vendorId)
             ->where('approval', 'Accepted')
-            ->whereDate('end_date', '<', now())
+            ->whereNotNull('end_date')
+            ->whereDate('end_date', '<', $now)
             ->count();
 
         // Active events: approved and end_date >= today
         $activeEventsCount = Event::where('vendor_id', $vendorId)
-            ->whereDate('end_date', '>=', now())
+            ->where('approval', 'Accepted')
+            ->whereDate('start_date', '<=', $now)
+            ->where(function ($query) use ($now) {
+                $query->whereNull('end_date')
+                    ->orWhereDate('end_date', '>=', $now);
+            })
             ->count();
 
         // Expired events: approved and end_date < today
         $expiredEventsCount = Event::where('vendor_id', $vendorId)
-            ->whereDate('end_date', '<', now())
+            ->where('approval', 'Accepted')
+            ->whereNotNull('end_date')
+            ->whereDate('end_date', '<', $now)
             ->count();
 
         // Active ads: end_date >= today
