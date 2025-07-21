@@ -37,9 +37,9 @@ class TicketController extends Controller
         $action = $result['action'];
 
         // Notify all users who have permission to view tickets
-        User::permission('ticket view')->get()->each(function ($admin) use ($ticket, $action) {
-            $admin->notify(new TicketSubmitted($ticket, $action));
-        });
+        // User::permission('ticket view')->get()->each(function ($admin) use ($ticket, $action) {
+        //     $admin->notify(new TicketSubmitted($ticket, $action));
+        // });
 
         $message = $ticket->wasRecentlyCreated
             ? 'Support ticket submitted successfully!'
