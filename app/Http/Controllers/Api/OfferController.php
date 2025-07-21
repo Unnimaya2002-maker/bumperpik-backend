@@ -260,8 +260,8 @@ class OfferController extends Controller
 
         $offers = $offersQuery->get();
         // $offers = $offersQuery->get();
-        dd(DB::getQueryLog()); // Debugging query log
-        dd($offers);
+        // dd(DB::getQueryLog()); // Debugging query log
+        // dd($offers);
         // Add distance
         $offers->each(function ($offer) use ($customerLat, $customerLng) {
             $vendor = $offer->vendor;
