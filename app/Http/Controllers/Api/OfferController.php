@@ -245,6 +245,8 @@ class OfferController extends Controller
 
         if (!empty($sortBy) && in_array($sortBy, [1, 2, 3, 4])) {
             $offersQuery->latest();
+        }else{
+            $offersQuery->latest();
         }
 
         // Handle search before fetching offers
