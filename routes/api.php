@@ -56,6 +56,7 @@ Route::prefix('vendor')->group(function () {
         Route::get('/tickets', [TicketController::class, 'index']);
         Route::post('/tickets/store', [TicketController::class, 'store']);
         Route::get('/tickets/{id}', [TicketController::class, 'show']);
+        Route::post('/tickets/{id}/reply', [TicketController::class, 'reply']);
 
         // FAQs
         Route::get('/faqs', [FaqController::class, 'index']);
@@ -131,6 +132,7 @@ Route::prefix('customer')->group(function () {
         Route::get('/tickets', [TicketController::class, 'index']);
         Route::post('/tickets/store', [TicketController::class, 'store']);
         Route::get('/tickets/{id}', [TicketController::class, 'show']);
+        Route::post('/tickets/{id}/reply', [TicketController::class, 'reply']);
 
         // FAQs
         Route::get('/faqs', [FaqController::class, 'index']);

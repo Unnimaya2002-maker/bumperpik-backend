@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ReplyTicketRequest;
 use App\Http\Requests\StoreTicketRequest;
 use App\Http\Resources\TicketResource;
 use App\Models\Ticket;
@@ -41,13 +42,9 @@ class TicketController extends Controller
         //     $admin->notify(new TicketSubmitted($ticket, $action));
         // });
 
-        $message = $ticket->wasRecentlyCreated
-            ? 'Support ticket submitted successfully!'
-            : 'A new message has been added to your existing ticket.';
-
         return response()->json([
             'code' => 201,
-            'message' => $message,
+            'message' => 'Support ticket submitted successfully!',
             'data' => new TicketResource($ticket),
         ]);
     }
@@ -69,6 +66,24 @@ class TicketController extends Controller
 
         return response()->json([
             'code' => 200,
+            'data' => new TicketResource($ticket),
+        ]);
+    }
+
+    public function reply(ReplyTicketRequest $request, $id)
+    {
+        $result = $this->ticketService->reply($request->validated(), $id);
+        $ticket = $result['ticket'];
+        $action = $result['action'];
+
+        // Notify all users who have permission to view tickets
+        // User::permission('ticket view')->get()->each(function ($admin) use ($ticket, $action) {
+        //     $admin->notify(new TicketSubmitted($ticket, $action));
+        // });
+
+        return response()->json([
+            'code' => 201,
+            'message' => 'Support ticket submitted successfully!',
             'data' => new TicketResource($ticket),
         ]);
     }

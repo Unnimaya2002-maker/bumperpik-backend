@@ -20,25 +20,6 @@ class TicketService
     public function create(array $data)
     {
         $user = auth('customer')->user() ?? auth('vendor')->user();
-
-        $existing = Ticket::where('sender_type', get_class($user))
-            ->where('sender_id', $user->id)
-            ->where('subject', $data['subject'])
-            ->where('status', '!=','closed')
-            ->first();
-
-        if ($existing) {
-            // Optionally add new message to existing ticket
-            $existing->messages()->create([
-                'body' => $data['message'],
-                'author_type' => get_class($user),
-                'author_id' => $user->id,
-            ]);
-
-            return ['ticket' => $existing, 'action' => 'reply'];
-        }
-
-        // Otherwise create new ticket
         $newTicket = Ticket::openWithMessage($user, $data['subject'], $data['message']);
 
         return ['ticket' => $newTicket, 'action' => 'new'];
@@ -47,5 +28,19 @@ class TicketService
     public function find($user, $id)
     {
         return Ticket::with('messages.author', 'sender')->findOrFail($id);
+    }
+
+    public function reply(array $data, $id)
+    {
+        $user = auth('customer')->user() ?? auth('vendor')->user();
+        $ticket = Ticket::findOrFail($id);
+
+        $ticket->messages()->create([
+            'body' => $data['message'],
+            'author_type' => get_class($user),
+            'author_id' => $user->id,
+        ]);
+
+        return ['ticket' => $ticket, 'action' => 'reply'];
     }
 }
