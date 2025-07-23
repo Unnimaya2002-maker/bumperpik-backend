@@ -87,7 +87,7 @@
                                                         <input type="hidden" name="offer_id" value="{{ $offer->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $offer->id }}">
                                                         
-                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $offer->id }}">
+                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $offer->id }}" {{ $offer->approval != 'Pending' ? 'disabled' : '' }}>
                                                             <option value="Pending" {{ $offer->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="Accepted" {{ $offer->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
                                                             <option value="Rejected" {{ $offer->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
