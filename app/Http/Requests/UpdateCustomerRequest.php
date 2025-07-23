@@ -25,7 +25,7 @@ class UpdateCustomerRequest extends FormRequest
     public function rules(): array
     {
         $customerId = auth('customer')->user()->id;
-
+        dd($customerId);
         return [
             'image' => 'nullable|file|mimes:jpg,jpeg,png|max:51200',
             'name' => 'required|string|max:255',
