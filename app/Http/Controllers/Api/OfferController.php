@@ -228,7 +228,10 @@ class OfferController extends Controller
             ->whereNotIn('id', $cartOfferIds)
             ->where('approval', 'Accepted')
             ->whereDate('start_date', '<=', now())
-            ->whereDate('end_date', '>=', now());
+            ->where(function($query) {
+                $query->whereDate('end_date', '>=', now())
+                    ->orWhereNull('end_date');
+            });
 
         if (!empty($categoryIds)) {
             $offersQuery->whereHas('vendor', function ($q) use ($categoryIds) {
@@ -241,6 +244,8 @@ class OfferController extends Controller
         }
 
         if (!empty($sortBy) && in_array($sortBy, [1, 2, 3, 4])) {
+            $offersQuery->latest();
+        }else{
             $offersQuery->latest();
         }
 
