@@ -14,6 +14,7 @@ class TicketMessageResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        dd($this->author);
         return [
             'id' => $this->id,
             'body' => $this->body,
