@@ -24,6 +24,7 @@ class TicketMessageResource extends JsonResource
                 'type' => class_basename($this->author_type),
                 'name' => optional($this->author)->name,
                 'email' => optional($this->author)->email,
+                'image' => optional($this->author)->image ? Storage::disk('s3')->url(optional($this->author)->image) : null,
             ],
         ];
     }
