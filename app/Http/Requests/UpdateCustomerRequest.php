@@ -32,13 +32,13 @@ class UpdateCustomerRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('vendors', 'email')->ignore($customerId),
+                Rule::unique('customers', 'email')->ignore($customerId),
             ],
             'phone_number' => [
                 'required',
                 'string',
                 'max:20',
-                Rule::unique('vendors', 'phone_number')->ignore($customerId, 'id'),
+                Rule::unique('customers', 'phone_number')->ignore($customerId, 'id'),
             ],
         ];
     }
