@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomerSendOtpRequest;
 use App\Http\Requests\CustomerVerifyOtpRequest;
@@ -36,11 +37,14 @@ class CustomerAuthController extends Controller
         $result = $this->service->verifyOtp($request->phone_number, $request->otp);
 
         if (!$result['success']) {
+
             return response()->json([
                 'code' => 422,
                 'message' => $result['message']
             ], 422);
         }
+
+        Helper::sendMasterNotification($result['customer'], 'otp_success');
 
         return (new CustomerResource($result['customer']))->additional([
             'code' => 200,

@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\NotificationTemplateController;
 use App\Http\Controllers\OfferController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\TicketController;
@@ -20,6 +21,15 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Notifications Template
+    Route::get('/notifications-templates', [NotificationTemplateController::class, 'index'])->name('notifications-templates.index')->middleware('can:notifications-templates list');
+    Route::get('/notifications-templates/create', [NotificationTemplateController::class, 'create'])->name('notifications-templates.create')->middleware('can:notifications-templates create');
+    Route::post('/notifications-templates', [NotificationTemplateController::class, 'store'])->name('notifications-templates.store')->middleware('can:notifications-templates create');
+    Route::get('/notifications-templates/{faq}', [NotificationTemplateController::class, 'show'])->name('notifications-templates.show')->middleware('can:notifications-templates view');
+    Route::get('/notifications-templates/{faq}/edit', [NotificationTemplateController::class, 'edit'])->name('notifications-templates.edit')->middleware('can:notifications-templates edit');
+    Route::put('/notifications-templates/{faq}', [NotificationTemplateController::class, 'update'])->name('notifications-templates.update')->middleware('can:notifications-templates edit');
+    Route::delete('/notifications-templates/{faq}', [NotificationTemplateController::class, 'destroy'])->name('notifications-templates.destroy')->middleware('can:notifications-templates delete');
 
     // Tickets
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index')->middleware('can:ticket list');

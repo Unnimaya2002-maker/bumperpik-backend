@@ -28,6 +28,7 @@ class PermissionSyncSeeder extends Seeder
             'ads-packages' => ['create', 'edit', 'delete', 'view', 'list'],
             'ticket' => ['create', 'edit', 'delete', 'view', 'list'],
             'faq' => ['create', 'edit', 'delete', 'view', 'list'],
+            'notifications-templates' => ['create', 'edit', 'delete', 'view', 'list'],
         ];
 
         $validPermissions = [];

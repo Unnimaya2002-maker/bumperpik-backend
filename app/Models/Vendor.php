@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Model;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Carbon\Carbon;
 
 class Vendor extends Authenticatable implements JWTSubject
 {
+    use Notifiable;
+    
     protected $fillable = [
         'profile_code',
         'image',

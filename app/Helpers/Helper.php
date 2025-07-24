@@ -2,6 +2,9 @@
 
 namespace App\Helpers;
 
+use App\Notifications\GenericUserNotification;
+use App\Models\MasterNotification;
+
 class Helper
 {
     /**
@@ -28,5 +31,13 @@ class Helper
             'N' => $miles * 0.8684,
             default => $miles,
         };
+    }
+
+    public static function sendMasterNotification($notifiable, string $type): void
+    {
+        $master = MasterNotification::where('type', $type)->first();
+        if ($master && $notifiable) {
+            $notifiable->notify(new GenericUserNotification($master->title, $master->description));
+        }
     }
 }

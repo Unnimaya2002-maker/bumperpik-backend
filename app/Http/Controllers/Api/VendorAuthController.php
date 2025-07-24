@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\GoogleAuthRequest;
 use App\Http\Requests\StoreVendorProfileRequest;
@@ -67,11 +68,14 @@ class VendorAuthController extends Controller
         $result = $this->vendorAuthService->verifyOtp($request->phone_number, $request->otp);
 
         if (!$result['success']) {
+
             return response()->json([
                 'code' => 422,
                 'message' => $result['message']
             ], 422);
         }
+
+        Helper::sendMasterNotification($result['vendor'], 'otp_success');
 
         return (new VendorLoginResource($result['vendor'], $result['is_registered']))->additional([
             'code' => 200,

@@ -1,0 +1,47 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\MasterNotification;
+use Illuminate\Database\Seeder;
+
+class MasterNotificationSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $notifications = [
+            ['type' => 'otp_success', 'title' => 'OTP Verified', 'description' => 'Your OTP has been verified successfully.'],
+            ['type' => 'otp_failed', 'title' => 'OTP Verification Failed', 'description' => 'Invalid OTP entered.'],
+            ['type' => 'registration_success', 'title' => 'Registration Complete', 'description' => 'Welcome! Your account has been created.'],
+            ['type' => 'payment_success', 'title' => 'Payment Successful', 'description' => 'Your payment was processed successfully.'],
+            ['type' => 'payment_failed', 'title' => 'Payment Failed', 'description' => 'There was an issue processing your payment.'],
+            ['type' => 'event_start', 'title' => 'Event Started', 'description' => 'An event you joined has just started.'],
+            ['type' => 'campaign_participants', 'title' => 'Campaign Participation', 'description' => 'You’ve successfully joined the campaign.'],
+            ['type' => 'offer_available', 'title' => 'New Offer Available', 'description' => 'A new offer is now available for you.'],
+            ['type' => 'offer_redeemed', 'title' => 'Offer Redeemed', 'description' => 'You have successfully redeemed the offer.'],
+            ['type' => 'offer_expired', 'title' => 'Offer Expired', 'description' => 'This offer is no longer available.'],
+            ['type' => 'offer_added', 'title' => 'New Offer Added', 'description' => 'A new offer has been added to your dashboard.'],
+            ['type' => 'offer_approved', 'title' => 'Offer Approved', 'description' => 'Your offer has been approved.'],
+            ['type' => 'offer_rejected', 'title' => 'Offer Rejected', 'description' => 'Your offer was rejected.'],
+            ['type' => 'favorite_added', 'title' => 'Added to Favorites', 'description' => 'Item was added to your favorites.'],
+            ['type' => 'favorite_removed', 'title' => 'Removed from Favorites', 'description' => 'Item was removed from your favorites.'],
+            ['type' => 'subscription_expired', 'title' => 'Subscription Expired', 'description' => 'Your subscription has ended.'],
+            ['type' => 'ads_subscription_expired', 'title' => 'Ads Subscription Expired', 'description' => 'Your ads subscription has expired.'],
+            ['type' => 'rating_review', 'title' => 'New Rating/Review', 'description' => 'You have received a new review.'],
+            ['type' => 'vendor_approved', 'title' => 'Vendor Approved', 'description' => 'Your vendor account has been approved.'],
+            ['type' => 'vendor_rejected', 'title' => 'Vendor Rejected', 'description' => 'Your vendor account has been rejected.'],
+            ['type' => 'mail_to_admin', 'title' => 'Admin Notified', 'description' => 'A new message was sent to the admin.'],
+        ];
+
+        foreach ($notifications as $notification) {
+            MasterNotification::updateOrCreate(
+                ['type' => $notification['type']],
+                $notification
+            );
+        }
+    }
+}
