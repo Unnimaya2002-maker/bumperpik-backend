@@ -97,4 +97,9 @@ class Vendor extends Authenticatable implements JWTSubject
             ->where('start_date', '<=', Carbon::now())
             ->where('end_date', '>=', Carbon::now());
     }
+
+    public function ads()
+    {
+        return $this->hasMany(VendrAd::class);
+    }
 }

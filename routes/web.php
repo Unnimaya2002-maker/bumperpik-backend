@@ -9,6 +9,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\NotificationTemplateController;
 use App\Http\Controllers\OfferController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
@@ -21,6 +22,14 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Reports
+    Route::get('/report/vendors', [ReportController::class, 'vendors'])->name('report.vendors')->middleware('can:vendor list');
+    Route::get('/report/customers', [ReportController::class, 'customers'])->name('report.customers')->middleware('can:customer list');
+    Route::get('/report/offers', [ReportController::class, 'offers'])->name('report.offers')->middleware('can:offer list');
+    Route::get('/report/campaigns', [ReportController::class, 'campaigns'])->name('report.campaigns')->middleware('can:campaign list');
+    Route::get('/report/events', [ReportController::class, 'events'])->name('report.events')->middleware('can:event list');
+    Route::get('/report/ads', [ReportController::class, 'ads'])->name('report.ads')->middleware('can:ad list');
 
     // Notifications Template
     Route::get('/notifications-templates', [NotificationTemplateController::class, 'index'])->name('notifications-templates.index')->middleware('can:notifications-templates list');

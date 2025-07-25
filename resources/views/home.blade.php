@@ -79,7 +79,7 @@
                             </div>
                         </div>
                         <div class="card-footer p-0">
-                            <p class="text-muted mb-0 px-4 p-3">Monthly Registration</p>
+                            <p class="text-muted mb-0 px-4 p-3">Month Registration</p>
                         </div>
                     </div>
                 </div>
@@ -94,7 +94,7 @@
                                 </span>
                             </div>
                             <div class="float-start">
-                                <i class="si si-people fs-30"></i>
+                                <p class="card-text text-muted mb-1">Vendors</p>
                                 <h4>{{ $dashboard['lastMonthVendors'] }}</h4>
                             </div>
                         </div>
@@ -159,7 +159,7 @@
                             </div>
                         </div>
                         <div class="card-footer p-0">
-                            <p class="text-muted mb-0 px-4 p-3">Monthly Registration</p>
+                            <p class="text-muted mb-0 px-4 p-3">Month Registration</p>
                         </div>
                     </div>
                 </div>
