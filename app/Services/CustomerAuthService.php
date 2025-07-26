@@ -44,6 +44,15 @@ class CustomerAuthService
         ];
     }
 
+    public function deviceTokenUpdate($data): Customer{
+
+        $customer = Customer::find($data['customer_id']);
+        $customer->device_token = $data['device_token'];
+        $customer->save();
+
+        return $customer;
+    }
+
     public function resendOtp(string $phone): array
     {
         if (cache()->has("otp_{$phone}")) {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OfferResource;
 use App\Models\Promotion;
@@ -18,10 +19,12 @@ class FavouriteController extends Controller
             // Unfavourite
             $customer->favouritePromotions()->detach($promotion->id);
             $status = 'removed';
+            Helper::sendMasterNotification($customer, 'favorite_removed');
         } else {
             // Favourite
             $customer->favouritePromotions()->attach($promotion->id);
             $status = 'added';
+            Helper::sendMasterNotification($customer, 'favorite_added');
         }
 
         return response()->json([

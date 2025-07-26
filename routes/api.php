@@ -43,6 +43,8 @@ Route::prefix('vendor')->group(function () {
 
     Route::middleware('auth:vendor')->group(function () {
 
+        Route::post('/device-token/update', [VendorAuthController::class, 'deviceTokenUpdate']);
+
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
         Route::post('/subscribe-ads-subscription', [VendorAuthController::class, 'subscribeAdsSubscription']);
@@ -124,6 +126,9 @@ Route::prefix('customer')->group(function () {
     Route::get('/refresh-token', [CustomerAuthController::class, 'refresh']);
 
     Route::middleware(['auth:customer', 'check.customer.status'])->group(function () {
+
+        Route::post('/device-token/update', [CustomerAuthController::class, 'deviceTokenUpdate']);
+
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);

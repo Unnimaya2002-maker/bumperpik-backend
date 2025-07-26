@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\GoogleAuthRequest;
 use App\Http\Requests\StoreVendorProfileRequest;
 use App\Http\Requests\StoreVendorRequest;
+use App\Http\Requests\VendorDeviceTokenRequest;
 use App\Http\Requests\VendorResendOtpRequest;
 use App\Http\Requests\VendorSelectSubscriptionRequest;
 use App\Http\Requests\VendorSendOtpRequest;
@@ -87,6 +88,16 @@ class VendorAuthController extends Controller
                 'token_type' => 'bearer',
                 'expires_in' => auth('vendor')->factory()->getTTL() * 60,
             ]
+        ]);
+    }
+
+    public function deviceTokenUpdate(VendorDeviceTokenRequest $request)
+    {
+        $vendor = $this->vendorAuthService->deviceTokenUpdate($request->validated());
+
+        return (new VendorDetailsResource($vendor))->additional([
+            'code' => 200,
+            'message' => 'Device token updated successfully'
         ]);
     }
 

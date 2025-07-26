@@ -33,6 +33,7 @@ class Vendor extends Authenticatable implements JWTSubject
         'rejection_reason',
         'start_time',
         'close_time',
+        'device_token',
     ];
 
     protected static function boot()

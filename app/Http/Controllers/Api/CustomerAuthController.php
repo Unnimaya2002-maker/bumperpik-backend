@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CustomerDeviceTokenRequest;
 use App\Http\Requests\CustomerSendOtpRequest;
 use App\Http\Requests\CustomerVerifyOtpRequest;
 use App\Http\Requests\CustomerResendOtpRequest;
@@ -54,6 +55,16 @@ class CustomerAuthController extends Controller
                 'token_type' => 'bearer',
                 'expires_in' => auth('customer')->factory()->getTTL() * 60,
             ]
+        ]);
+    }
+
+    public function deviceTokenUpdate(CustomerDeviceTokenRequest $request)
+    {
+        $customer = $this->service->deviceTokenUpdate($request->validated());
+
+        return (new CustomerResource($customer))->additional([
+            'code' => 200,
+            'message' => 'Device token updated successfully'
         ]);
     }
 

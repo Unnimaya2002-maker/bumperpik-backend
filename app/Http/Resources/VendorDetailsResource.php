@@ -28,6 +28,7 @@ class VendorDetailsResource extends JsonResource
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
             'gst_certificate_url' => $this->gst_certificate ? Storage::disk('s3')->url($this->gst_certificate) : null,
+            'device_token' => $this->device_token,
             'created_at' => $this->created_at->toDateTimeString(),
             'adsSubscription' => $this->activeAdsSubscription ? [
                 'id' => $this->activeAdsSubscription->id,

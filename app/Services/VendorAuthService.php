@@ -75,6 +75,15 @@ class VendorAuthService
         ];
     }
 
+    public function deviceTokenUpdate($data): Vendor{
+
+        $vendor = Vendor::find($data['vendor_id']);
+        $vendor->device_token = $data['device_token'];
+        $vendor->save();
+
+        return $vendor;
+    }
+
     public function resendOtp(string $phone): array
     {
         if (cache()->has("otp_{$phone}")) {
