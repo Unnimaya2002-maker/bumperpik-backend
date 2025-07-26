@@ -128,6 +128,7 @@ Route::prefix('customer')->group(function () {
     Route::middleware(['auth:customer', 'check.customer.status'])->group(function () {
 
         Route::post('/device-token/update', [CustomerAuthController::class, 'deviceTokenUpdate']);
+        Route::post('/send-notification', [\App\Http\Controllers\Api\NotificationController::class, 'send']);
 
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
