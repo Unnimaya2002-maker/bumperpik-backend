@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\FavouriteController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\PromotionReviewController;
 use App\Http\Controllers\Api\ScratchCardController;
@@ -44,6 +45,7 @@ Route::prefix('vendor')->group(function () {
     Route::middleware('auth:vendor')->group(function () {
 
         Route::post('/device-token/update', [VendorAuthController::class, 'deviceTokenUpdate']);
+        Route::post('/send-notification', [NotificationController::class, 'send']);
 
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
@@ -128,7 +130,7 @@ Route::prefix('customer')->group(function () {
     Route::middleware(['auth:customer', 'check.customer.status'])->group(function () {
 
         Route::post('/device-token/update', [CustomerAuthController::class, 'deviceTokenUpdate']);
-        Route::post('/send-notification', [\App\Http\Controllers\Api\NotificationController::class, 'send']);
+        Route::post('/send-notification', [NotificationController::class, 'send']);
 
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
