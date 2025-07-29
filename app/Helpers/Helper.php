@@ -37,7 +37,13 @@ class Helper
     {
         $master = MasterNotification::where('type', $type)->first();
         if ($master && $notifiable) {
-            $notifiable->notify(new GenericUserNotification($master->title, $master->description));
+            
+            if ($notifiable->device_token) {
+                $fcmResult = app(\App\Services\FCMNotificationService::class)
+                    ->sendToDevice($notifiable->device_token, $master->title, $master->description);
+            }
+
+            $notifiable->notify(new GenericUserNotification($master->title, $master->description, $fcmResult));
         }
     }
 }

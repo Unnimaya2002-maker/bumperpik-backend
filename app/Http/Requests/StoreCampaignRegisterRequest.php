@@ -32,7 +32,7 @@ class StoreCampaignRegisterRequest extends FormRequest
             ],
             'name' => 'required|string|max:255',
             'email' => 'required|email',
-            'phone' => 'required|string|regex:/^\+?[0-9]{10,15}$/',
+            'phone' => 'nullable|string|regex:/^\+?[0-9]{10,15}$/',
         ];
     }
 
