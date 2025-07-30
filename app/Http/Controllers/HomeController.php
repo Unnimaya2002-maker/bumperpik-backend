@@ -91,28 +91,34 @@ class HomeController extends Controller
         $dashboard['totalCustomers'] = Customer::count();
 
         $dashboard['currentMonthOffers'] = Promotion::where('type', 'offer')
+            ->where('approval', 'Accepted')
             ->whereMonth('start_date', $now->month)
             ->whereYear('start_date', $now->year)
             ->count();
 
-        $dashboard['currentMonthCampaigns'] = Campaign::whereMonth('start_date', $now->month)
+        $dashboard['currentMonthCampaigns'] = Campaign::where('approval', 'approved')
+            ->whereMonth('start_date', $now->month)
             ->whereYear('start_date', $now->year)
             ->count();
 
-        $dashboard['currentMonthEvents'] = Event::whereMonth('start_date', $now->month)
+        $dashboard['currentMonthEvents'] = Event::where('approval', 'approved')
+            ->whereMonth('start_date', $now->month)
             ->whereYear('start_date', $now->year)
             ->count();
 
         $dashboard['lastMonthOffers'] = Promotion::where('type', 'offer')
+            ->where('approval', 'Accepted')
             ->whereMonth('start_date', $lastMonth->month)
             ->whereYear('start_date', $lastMonth->year)
             ->count();
 
-        $dashboard['lastMonthCampaigns'] = Campaign::whereMonth('start_date', $lastMonth->month)
+        $dashboard['lastMonthCampaigns'] = Campaign::where('approval', 'approved')
+            ->whereMonth('start_date', $lastMonth->month)
             ->whereYear('start_date', $lastMonth->year)
             ->count();
 
-        $dashboard['lastMonthEvents'] = Event::whereMonth('start_date', $lastMonth->month)
+        $dashboard['lastMonthEvents'] = Event::where('approval', 'approved')
+            ->whereMonth('start_date', $lastMonth->month)
             ->whereYear('start_date', $lastMonth->year)
             ->count();
 
