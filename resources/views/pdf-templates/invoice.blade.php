@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice</title>
+    <style>
+        body {
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+        }
+        .invoice-box {
+            width: 700px;
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        td, th {
+            border: 1px solid #000;
+            padding: 5px;
+            vertical-align: top;
+        }
+        .no-border td, .no-border th {
+            border: none;
+        }
+        .center { text-align: center; }
+        .right { text-align: right; }
+        .bold { font-weight: bold; }
+        .small { font-size: 10px; }
+    </style>
+</head>
+<body>
+<div class="invoice-box">
+
+    <!-- Header -->
+    <table class="no-border">
+        <tr>
+            <td class="no-border" width="70%">
+                <b>TRIOSYS MARKETING SOLUTIONS</b><br>
+                1369/A, Nedumkallil (Ambumattom, Koorali)<br>
+                Kidanapam P.O, Kottayam - 686 572, Kerala<br>
+                Email: triosys@gmail.com | www.triosys.in<br>
+                Phone: +91 94464 30082<br>
+                GSTIN: 32AAKFT7090R1ZV | PAN: AAKFT7090R
+            </td>
+            <td class="no-border right" width="30%">
+                <img src="{{ public_path('logo.png') }}" style="width:100px;">
+            </td>
+        </tr>
+    </table>
+
+    <p class="center bold" style="margin:10px 0;">INVOICE</p>
+
+    <!-- Invoice To -->
+    <table>
+        <tr>
+            <td width="70%">To,<br><b>{{ $vendor->name ?? 'Customer Name' }}</b></td>
+            <td width="30%">
+                Invoice No: {{ $data['invoice_no'] ?? '001' }}<br>
+                Date: {{ $startDate->format('d/m/Y') }}
+            </td>
+        </tr>
+    </table>
+
+    <!-- Item Table -->
+    <table>
+        <tr class="bold center">
+            <td width="10%">S.No.</td>
+            <td width="40%">Particulars</td>
+            <td width="10%">Qty.</td>
+            <td width="20%">Rate</td>
+            <td width="20%">Amount</td>
+        </tr>
+        <tr class="center">
+            <td>1</td>
+            <td>{{ $subscription->name ?? 'Silver Plan' }}</td>
+            <td>1</td>
+            <td>{{ number_format($subscription->price ?? 0, 2) }}</td>
+            <td>{{ number_format($subscription->price ?? 0, 2) }}</td>
+        </tr>
+        <tr>
+            <td colspan="5">Total (in words)</td>
+        </tr>
+    </table>
+
+    <p class="small" style="margin:5px 0;">CGST @5% | SGST @5%</p>
+
+    <!-- Tax Table -->
+    <table>
+        <tr class="bold center">
+            <td>Taxable Value</td>
+            <td>CGST 5% Rate</td>
+            <td>CGST 5% Amount</td>
+            <td>SGST 5% Rate</td>
+            <td>SGST 5% Amount</td>
+            <td>Total Tax Amount</td>
+        </tr>
+        <tr class="center">
+            <td>{{ number_format($subscription->price ?? 0, 2) }}</td>
+            <td>5%</td>
+            <td>{{ number_format(($subscription->price ?? 0)*0.05, 2) }}</td>
+            <td>5%</td>
+            <td>{{ number_format(($subscription->price ?? 0)*0.05, 2) }}</td>
+            <td>{{ number_format(($subscription->price ?? 0)*1.10, 2) }}</td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <p class="small" style="margin-top:10px;">
+        <b>Bank details</b><br>
+        Name: TRIOSYS MARKETING SOLUTIONS<br>
+        Bank: Axis Bank Ltd, Ettumanoor<br>
+        Account No: 920020067574345<br>
+        IFSC Code: UTIB0003213
+    </p>
+
+    <p class="right bold" style="margin-top:30px;">Authorised Signatory</p>
+
+</div>
+</body>
+</html>

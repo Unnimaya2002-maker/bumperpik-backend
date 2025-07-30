@@ -38,6 +38,7 @@ class HomeController extends Controller
         $lastMonth = Carbon::now()->subMonth();
         $vendors = Vendor::whereHas('activeSubscription')
             ->with(['activeSubscription.subscription'])
+            ->where('')
             ->get();
         $totalSubs = VendorSubscription::with('subscription')->get();
         $currentMonthSubs = VendorSubscription::with('subscription')

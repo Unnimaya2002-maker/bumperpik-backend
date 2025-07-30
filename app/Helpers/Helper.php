@@ -37,7 +37,7 @@ class Helper
     {
         $master = MasterNotification::where('type', $type)->first();
         if ($master && $notifiable) {
-            
+            $fcmResult = null;
             if ($notifiable->device_token) {
                 $fcmResult = app(\App\Services\FCMNotificationService::class)
                     ->sendToDevice($notifiable->device_token, $master->title, $master->description);
