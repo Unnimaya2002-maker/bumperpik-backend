@@ -2,28 +2,25 @@
 
 namespace App\Http\Controllers\Api;
 
+use Illuminate\Notifications\DatabaseNotification;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SendFCMRequest;
 use Illuminate\Http\Request;
-use App\Services\FCMNotificationService;
 
 class NotificationController extends Controller
 {
-    protected $fcm;
-
-    public function __construct(FCMNotificationService $fcm)
+    public function index()
     {
-        $this->fcm = $fcm;
-    }
+        $user = auth('vendor')->user() ?? auth('customer')->user();
 
-    public function send(SendFCMRequest $request)
-    {
-        if ($request->type === 'topic') {
-            $result = $this->fcm->sendToTopic($request->target, $request->title, $request->body);
-        } else {
-            $result = $this->fcm->sendToDevice($request->target, $request->title, $request->body);
-        }
+        $notifications = DatabaseNotification::where('notifiable_type', get_class($user))
+            ->where('notifiable_id', $user->id)
+            ->latest()
+            ->get();
 
-        return response()->json(['success' => true, 'result' => $result]);
+        return response()->json([
+            'success' => true,
+            'notifications' => $notifications
+        ]);
     }
 }

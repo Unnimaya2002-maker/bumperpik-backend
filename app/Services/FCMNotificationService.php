@@ -13,7 +13,7 @@ class FCMNotificationService
 
     public function __construct()
     {
-        $this->credentialsPath = storage_path('app/firebase/bumperpick-key.json');
+        $this->credentialsPath = public_path('firebase/bumperpick-key.json');
         $this->projectId = json_decode(file_get_contents($this->credentialsPath), true)['project_id'];
     }
 
