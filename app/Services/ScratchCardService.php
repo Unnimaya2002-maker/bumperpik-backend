@@ -16,7 +16,7 @@ class ScratchCardService
     public function create(array $data, array $mediaFiles = [], $video = null)
     {
         if ($video) {
-            $data['how_it_works_video'] = Storage::disk('s3')->putFile('scratch_cards/brand_logos', $video, 'public');
+            $data['how_it_works_video'] = Storage::disk('s3')->putFile('scratch_cards/brand_logos', $video);
         }
 
         $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');
@@ -49,7 +49,7 @@ class ScratchCardService
                 Storage::disk('s3')->delete($scratch_card->how_it_works_video);
             }
 
-            $data['how_it_works_video'] = Storage::disk('s3')->putFile('offers/brand_logos', $video, 'public');
+            $data['how_it_works_video'] = Storage::disk('s3')->putFile('offers/brand_logos', $video);
         }
 
         $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');

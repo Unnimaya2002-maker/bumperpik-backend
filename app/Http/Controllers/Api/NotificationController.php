@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Resources\NotificationResource;
 use Illuminate\Notifications\DatabaseNotification;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SendFCMRequest;
@@ -19,8 +20,8 @@ class NotificationController extends Controller
             ->get();
 
         return response()->json([
-            'success' => true,
-            'notifications' => $notifications
+            'code' => 200,
+            'data' => NotificationResource::collection($notifications),
         ]);
     }
 }

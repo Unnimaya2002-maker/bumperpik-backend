@@ -50,7 +50,7 @@ class OfferService
                 Storage::disk('s3')->delete($offer->brand_logo);
             }
 
-            $data['brand_logo'] = Storage::disk('s3')->putFile('offers/brand_logos', $brandLogo, 'public');
+            $data['brand_logo'] = Storage::disk('s3')->putFile('offers/brand_logos', $brandLogo);
         }
 
         $data['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $data['start_date'])->format('Y-m-d');

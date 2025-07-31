@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\Helper;
 use App\Models\CartPromotion;
 use App\Models\Customer;
 use App\Models\Promotion;
@@ -77,5 +78,22 @@ class CartOfferService
             'offer' => $offer,
             'customer' => $customer,
         ];
+    }
+
+    public function reminder($data)
+    {
+        $promotionId = $data['offer_id'];
+
+        $customers = Customer::whereHas('cart_offers', function ($q) use ($promotionId) {
+            $q->where('status', 0);
+            $q->where('promotion_id', $promotionId);
+        })
+        ->get();
+
+        foreach ($customers as $customer) {
+            Helper::sendMasterNotification($customer, 'offers_redeem_reminder');
+        }
+
+        return $customers;
     }
 }

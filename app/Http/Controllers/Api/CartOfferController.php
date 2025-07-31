@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PromotionRedeemReminderRequest;
 use App\Http\Requests\StoreCartOfferRequest;
 use App\Http\Requests\VendorOfferAvailRequest;
 use App\Http\Resources\CartOfferResource;
 use App\Http\Resources\CustomerResource;
 use App\Http\Resources\OfferResource;
 use App\Models\CartPromotion;
+use App\Models\Customer;
 use App\Services\CartOfferService;
 use Illuminate\Http\Request;
 
@@ -21,7 +24,8 @@ class CartOfferController extends Controller
         $this->cartOfferService = $cartOfferService;
     }
 
-    public function index(){
+    public function index()
+    {
 
         $avail_offers = $this->cartOfferService->getAllAvailOffers();
 
@@ -32,7 +36,8 @@ class CartOfferController extends Controller
         ], 200);
     }
 
-    public function create(StoreCartOfferRequest $request){
+    public function create(StoreCartOfferRequest $request)
+    {
 
         $avail_offers = $this->cartOfferService->create($request->validated());
 
@@ -80,7 +85,8 @@ class CartOfferController extends Controller
         ], 200);
     }
 
-    public function delete($id){
+    public function delete($id)
+    {
 
         $deleted_offer = $this->cartOfferService->delete($id);
 
@@ -108,5 +114,17 @@ class CartOfferController extends Controller
                 'message' => $e->getMessage(),
             ], 404);
         }
+    }
+
+    public function reminder(PromotionRedeemReminderRequest $request)
+    {
+        $customers = $this->cartOfferService->reminder($request->validated());
+        
+        return response()->json([
+            'code' => 200,
+            'success' => true,
+            'message' => 'Reminders sent to all eligible customers',
+            'count' => $customers->count()
+        ], 200);
     }
 }

@@ -107,6 +107,7 @@ Route::prefix('vendor')->group(function () {
         // Offer Redeem
         Route::post('/cart-offers/details', [CartOfferController::class, 'availOfferDetails']);
         Route::post('/cart-offers/redeem', [CartOfferController::class, 'redeem']);
+        Route::post('/cart-offers/reminder', [CartOfferController::class, 'reminder']);
 
         //vedor Ads
         Route::get('/vendor-ads', [AdsController::class, 'index']);
