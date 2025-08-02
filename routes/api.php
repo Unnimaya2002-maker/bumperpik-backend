@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AdsPackageController;
+use App\Http\Controllers\Api\BannerController;
 use App\Http\Controllers\Api\CampaignController;
 use App\Http\Controllers\Api\CampaignRegisterController;
 use App\Http\Controllers\Api\CartOfferController;
@@ -28,6 +29,9 @@ Route::get('/categories', [CategoryController::class, 'index']);
 
 // Subscriptions
 Route::get('/subscriptions', [SubscriptionController::class, 'index']);
+
+// Banner
+Route::get('/banners', [BannerController::class, 'index']);
 
 // Ads Packages
 Route::get('/ads-packages', [AdsPackageController::class, 'index']);

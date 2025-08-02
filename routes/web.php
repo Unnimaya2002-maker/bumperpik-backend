@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdController;
 use App\Http\Controllers\AdsPackageController;
+use App\Http\Controllers\BannerController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
@@ -22,6 +23,16 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Banner
+    Route::get('/banners', [BannerController::class, 'index'])->name('banners.index')->middleware('can:banner list');
+    Route::get('/banners/create', [BannerController::class, 'create'])->name('banners.create')->middleware('can:banner create');
+    Route::post('/banners', [BannerController::class, 'store'])->name('banners.store')->middleware('can:banner create');
+    Route::get('/banners/{banner}', [BannerController::class, 'show'])->name('banners.show')->middleware('can:banner view');
+    Route::get('/banners/{banner}/edit', [BannerController::class, 'edit'])->name('banners.edit')->middleware('can:banner edit');
+    Route::put('/banners/{banner}', [BannerController::class, 'update'])->name('banners.update')->middleware('can:banner edit');
+    Route::post('/banners/status-update', [BannerController::class, 'statusUpdate'])->name('banners.status-update')->middleware('can:banner edit');
+    Route::delete('/banners/{banner}', [BannerController::class, 'destroy'])->name('banners.destroy')->middleware('can:banner delete');
 
     // Reports
     Route::get('/report/vendors', [ReportController::class, 'vendors'])->name('report.vendors')->middleware('can:vendor list');
