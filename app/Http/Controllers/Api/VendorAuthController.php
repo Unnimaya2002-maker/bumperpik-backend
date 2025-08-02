@@ -122,6 +122,7 @@ class VendorAuthController extends Controller
         $vendor = auth('vendor')->user();
 
         $this->vendorAuthService->selectSubscription($vendor, $request->validated());
+        Helper::sendMasterNotification($vendor, 'payment_success');
 
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
@@ -133,6 +134,7 @@ class VendorAuthController extends Controller
     {
         $vendor = auth('vendor')->user();
         $vendor = $this->vendorAuthService->updateProfile($vendor, $request->validated());
+        Helper::sendMasterNotification($vendor, 'registration_success');
         auth('vendor')->logout();
 
         return (new VendorDetailsResource($vendor))->additional([

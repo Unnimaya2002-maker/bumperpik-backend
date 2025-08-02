@@ -76,6 +76,7 @@ class CartOfferController extends Controller
         // Redeem all matching cart offers
         foreach ($cartOffers as $cartOffer) {
             $this->cartOfferService->redeem($cartOffer->id);
+            Helper::sendMasterNotification($cartOffer->promotion->vendor, 'offer_redeemed');
         }
 
         return response()->json([

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCampaignRegisterRequest;
 use App\Http\Resources\CampaignRegisterResource;
@@ -32,6 +33,7 @@ class CampaignRegisterController extends Controller
     public function store(StoreCampaignRegisterRequest $request)
     {
         $campaign = $this->campaignRegisterService->create($request->validated());
+        Helper::sendMasterNotification(auth('customer')->user(), 'campaign_participants');
 
         return response()->json([
             'code' => 201,

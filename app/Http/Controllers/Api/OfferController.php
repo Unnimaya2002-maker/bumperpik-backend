@@ -56,6 +56,7 @@ class OfferController extends Controller
         $data = $request->validated();
 
         $offer = $this->offerService->create($data, $request->file('media') ?? [], $request->file('brand_logo'));
+        Helper::sendMasterNotification($offer->vendor, 'offer_added');
 
         return response()->json([
             'code' => 201,

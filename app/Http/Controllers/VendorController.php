@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Helper;
 use App\Mail\VendorApprovalUpdated;
 use App\Models\Vendor;
 use Illuminate\Http\Request;
@@ -65,7 +66,14 @@ class VendorController extends Controller
 
         $vendor->save();
 
+        if ($request->approval === 'Rejected') {
+            Helper::sendMasterNotification($vendor, 'vendor_rejected');
+        } else {
+            Helper::sendMasterNotification($vendor, 'vendor_approved');
+        }
+
         if (!empty($vendor->email)) {
+            ;
             Mail::to($vendor->email)->send(new VendorApprovalUpdated($vendor));
         }
 

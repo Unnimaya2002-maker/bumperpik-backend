@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePromotionReviewRequest;
 use App\Http\Resources\PromotionReviewResource;
@@ -33,6 +34,8 @@ class PromotionReviewController extends Controller
     public function store(StorePromotionReviewRequest $request)
     {
         $review = $this->promotionReviewService->create($request->validated());
+
+        Helper::sendMasterNotification($review->promotion->vendor, 'rating_review');
 
         return response()->json([
             'code' => 201,

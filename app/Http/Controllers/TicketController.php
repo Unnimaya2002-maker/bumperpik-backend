@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Helper;
 use App\Models\Ticket;
 use App\Models\TicketMessage;
 use Illuminate\Http\Request;
@@ -52,6 +53,8 @@ class TicketController extends Controller
         $ticket->update([
             'status' => 'answered',
         ]);
+
+        Helper::sendMasterNotification($ticket->sender, 'mail_to_user');
 
         return back()->with('success', 'Message sent successfully.');
     }

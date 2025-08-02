@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Helper;
 use App\Models\Promotion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -60,7 +61,14 @@ class OfferController extends Controller
 
         $offer->save();
 
+        if ($request->approval === 'Rejected') {
+            Helper::sendMasterNotification($offer->vendor, 'offer_rejected');
+        } else {
+            Helper::sendMasterNotification($offer->vendor, 'offer_approved');
+        }
+
         if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {
+        
             Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer));
         }
 
