@@ -26,7 +26,7 @@ class UpdateCustomerRequest extends FormRequest
     {
         $customerId = auth('customer')->user()->id;
         return [
-            'image' => 'nullable|file|mimes:jpg,jpeg,png|max:51200',
+            'image' => 'nullable|file|mimes:jpg,jpeg,png|max:30720',
             'name' => 'required|string|max:255',
             'email' => [
                 'required',

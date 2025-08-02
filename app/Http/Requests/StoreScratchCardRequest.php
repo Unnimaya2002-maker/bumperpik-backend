@@ -32,11 +32,11 @@ class StoreScratchCardRequest extends FormRequest
             'winner_limit' => 'required|integer|min:1',
             'minimum_purchase_limit' => 'required|numeric|min:0',
             'claim_count' => 'required|integer|min:0',
-            'how_it_works_video' => 'required|file|mimes:mp4|max:51200',
+            'how_it_works_video' => 'required|file|mimes:mp4|max:30720',
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'terms' => 'required|string',
-            'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:51200',
+            'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:30720',
         ];
     }
 

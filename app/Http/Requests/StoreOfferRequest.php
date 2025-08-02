@@ -33,7 +33,7 @@ class StoreOfferRequest extends FormRequest
             'subheading' => 'nullable|string',
             'discount' => 'nullable|string',
             'brand_name' => 'nullable|string',
-            'brand_logo' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
+            'brand_logo' => 'nullable|file|mimes:jpg,jpeg,png|max:30720',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'terms' => 'required|string',
@@ -41,7 +41,7 @@ class StoreOfferRequest extends FormRequest
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'quantity' => 'nullable|integer',
             'is_unlimited' => 'nullable|boolean',
-            'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:51200',
+            'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:30720',
             'delete_media_ids' => 'nullable|array',
             'delete_media_ids.*' => 'nullable|integer|exists:promotion_media,id',
         ];

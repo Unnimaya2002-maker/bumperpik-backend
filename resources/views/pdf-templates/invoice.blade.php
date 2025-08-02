@@ -62,7 +62,7 @@
         <tr>
             <td width="70%">To,<br><b>{{ $vendor->name ?? 'Customer Name' }}</b></td>
             <td width="30%">
-                Invoice No: {{ $data['invoice_no'] ?? '001' }}<br>
+                Invoice No: INV-{{ str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT) }}<br>
                 Date: {{ $startDate->format('d/m/Y') }}
             </td>
         </tr>

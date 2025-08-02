@@ -68,6 +68,7 @@
                                         <th>Phone Number</th>
                                         <th>Email</th>
                                         <th>Subscription</th>
+                                        <th>Invoice</th>
                                         @can('vendor edit')
                                             <th>Status</th>
                                             <th>Approval</th>
@@ -82,6 +83,17 @@
                                             <td>{{ $vendor->phone_number }}</td>
                                             <td>{{ $vendor->email }}</td>
                                             <td>{{ $vendor->activeSubscription->subscription->name ?? 'N/A' }}</td>
+                                            <td>
+                                                @if ($vendor->activeSubscription && $vendor->activeSubscription->file)
+                                                    <a href="{{ Storage::disk('s3')->url($vendor->activeSubscription->file) }}" 
+                                                    target="_blank" 
+                                                    class="link-primary">
+                                                        INV-{{ str_pad($vendor->activeSubscription->id, 6, '0', STR_PAD_LEFT) }}
+                                                    </a>
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </td>
                                             @can('vendor edit')
                                                 <td>
                                                     <form method="POST" action="{{ route('vendors.status-update') }}">

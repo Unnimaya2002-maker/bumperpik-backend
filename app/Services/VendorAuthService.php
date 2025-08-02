@@ -136,7 +136,7 @@ class VendorAuthService
                 throw new \Exception("Invalid subscription time period.");
         }
 
-        VendorSubscription::updateOrCreate(
+        $vendorSubscription = VendorSubscription::updateOrCreate(
             [
                 'vendor_id' => $vendor->id,
             ],
@@ -148,10 +148,11 @@ class VendorAuthService
                 'end_date' => $endDate->format('Y-m-d'),
             ]
         );
-
-        Mail::to($vendor->email)->send(new SubscriptionInvoiceMail(
-            $vendor, $subscription, $startDate, $endDate, $data
-        ));
+        if ($vendor->email) {
+            Mail::to($vendor->email)->send(new SubscriptionInvoiceMail(
+                $vendor, $vendorSubscription, $subscription, $startDate, $endDate, $data
+            ));
+        }
 
         return $vendor;
     }

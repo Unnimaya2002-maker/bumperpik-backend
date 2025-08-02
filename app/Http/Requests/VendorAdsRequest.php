@@ -15,7 +15,7 @@ class VendorAdsRequest extends FormRequest
     public function rules()
     {
         return [
-            'banner' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp|max:2048',
+            'banner' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp|max:30720',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
         ];

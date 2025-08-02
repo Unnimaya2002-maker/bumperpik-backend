@@ -9,6 +9,7 @@ class VendorSubscription extends Model
     protected $fillable = [
         'vendor_id',
         'subscription_id',
+        'file',
         'payment_transaction_id',
         'status',
         'start_date',
