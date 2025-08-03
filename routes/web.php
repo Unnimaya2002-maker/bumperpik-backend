@@ -22,7 +22,7 @@ Auth::routes(['register' => false]);
 
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+// Route::middleware('auth')->group(function () {
 
     // Banner
     Route::get('/banners', [BannerController::class, 'index'])->name('banners.index')->middleware('can:banner list');
@@ -101,7 +101,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/offers', [OfferController::class, 'index'])->name('offers.index')->middleware('can:offer list');
     Route::delete('/offers/{offer}', [OfferController::class, 'destroy'])->name('offers.destroy')->middleware('can:offer delete');
     Route::post('/offers/approval-update', [OfferController::class, 'approvalUpdate'])->name('offers.approval-update')->middleware('can:offer edit');
-    
+
     //campaigns
     Route::get('/campaigns', [CampaignController::class, 'index'])->name('campaign.index')->middleware('can:campaign list');
     Route::delete('/campaigns/{campaign}', [CampaignController::class, 'destroy'])->name('campaign.destroy')->middleware('can:campaign delete');
@@ -161,4 +161,4 @@ Route::middleware('auth')->group(function () {
         return back();
     })->name('admin.notifications.markRead');
 
-});
+// });
