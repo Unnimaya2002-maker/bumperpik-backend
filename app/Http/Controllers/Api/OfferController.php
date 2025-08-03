@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreOfferRequest;
 use App\Notifications\VendorOfferModified;
 use App\Helpers\Helper;
+use App\Models\Banner;
+use App\Http\Resources\BannerResource;
 use DB;
 
 class OfferController extends Controller
@@ -344,12 +346,14 @@ class OfferController extends Controller
         }
 
         $categories = $this->categoryService->getAll();
+        $banners = Banner::where('status', 1)->get();
 
         return response()->json([
             'code' => 200,
             'message' => 'Data fetched successfully',
             'offers' => $finalList,
             'categories' => CategoryResource::collection($categories),
+             'banners' => BannerResource::collection($banners),
         ]);
     }
 
