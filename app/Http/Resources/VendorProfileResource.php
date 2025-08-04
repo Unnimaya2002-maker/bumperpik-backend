@@ -30,6 +30,8 @@ class VendorProfileResource extends JsonResource
             'gst_number' => $this->gst_number,
             'start_time' => $this->start_time,
             'close_time' => $this->close_time,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'adsSubscription' => $this->activeAdsSubscription ? [
                 'id' => $this->activeAdsSubscription->id,
                 'name'   => $this->activeAdsSubscription->adsPackage->name,

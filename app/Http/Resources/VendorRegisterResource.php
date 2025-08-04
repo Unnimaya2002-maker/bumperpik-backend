@@ -54,6 +54,8 @@ class VendorRegisterResource extends JsonResource
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
             'gst_certificate_url' => $this->gst_certificate ?? null,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'created_at' => $this->created_at->toDateTimeString(),
         ];
     }

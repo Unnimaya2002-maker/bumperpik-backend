@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Mail\SubscriptionInvoiceMail;
+use Illuminate\Support\Facades\Http;
 use App\Models\Subscription;
 use App\Models\Vendor;
 use App\Models\VendorSubscription;
@@ -29,6 +30,26 @@ class VendorAuthService
         if (isset($data['gst_certificate']) && $data['gst_certificate'] instanceof UploadedFile) {
             $path = $data['gst_certificate']->store('gst-certificates', 's3');
             $data['gst_certificate'] = Storage::disk('s3')->url($path);
+        }
+
+        if (!empty($data['outlet_address'])) {
+            $apiKey = 'AIzaSyDw3WJAKHXiTG95PFFABnulYNso8AIHyEw';
+            $address = urlencode($data['outlet_address']);
+
+            $response = Http::get("https://maps.googleapis.com/maps/api/geocode/json", [
+                'address' => $address,
+                'key' => $apiKey,
+            ]);
+
+            if ($response->successful()) {
+                $geoData = $response->json();
+
+                if (!empty($geoData['results'][0]['geometry']['location'])) {
+                    $location = $geoData['results'][0]['geometry']['location'];
+                    $data['latitude'] = $location['lat'];
+                    $data['longitude'] = $location['lng'];
+                }
+            }
         }
 
         return Vendor::updateOrCreate(
