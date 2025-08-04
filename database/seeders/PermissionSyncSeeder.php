@@ -30,6 +30,7 @@ class PermissionSyncSeeder extends Seeder
             'faq' => ['create', 'edit', 'delete', 'view', 'list'],
             'notifications-templates' => ['create', 'edit', 'delete', 'view', 'list'],
             'banner' => ['create', 'edit', 'delete', 'view', 'list'],
+            'broadcast' => ['create', 'view', 'list'],
         ];
 
         $validPermissions = [];

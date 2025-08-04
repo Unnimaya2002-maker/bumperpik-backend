@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdController;
 use App\Http\Controllers\AdsPackageController;
 use App\Http\Controllers\BannerController;
+use App\Http\Controllers\BroadcastController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
@@ -22,7 +23,12 @@ Auth::routes(['register' => false]);
 
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
-// Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(function () {
+
+    // Banner
+    Route::get('/broadcasts', [BroadcastController::class, 'index'])->name('broadcasts.index')->middleware('can:broadcast list');
+    Route::get('/broadcasts/create', [BroadcastController::class, 'create'])->name('broadcasts.create')->middleware('can:broadcast create');
+    Route::post('/broadcasts', [BroadcastController::class, 'store'])->name('broadcasts.store')->middleware('can:broadcast create');
 
     // Banner
     Route::get('/banners', [BannerController::class, 'index'])->name('banners.index')->middleware('can:banner list');
@@ -161,4 +167,4 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('da
         return back();
     })->name('admin.notifications.markRead');
 
-// });
+});

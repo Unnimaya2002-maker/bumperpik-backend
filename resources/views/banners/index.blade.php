@@ -104,7 +104,7 @@
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="bannerViewModalLabel-{{ $banner->id }}">Client Details
+                                                                        id="bannerViewModalLabel-{{ $banner->id }}">Banner Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
