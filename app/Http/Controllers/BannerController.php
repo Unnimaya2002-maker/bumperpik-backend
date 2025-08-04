@@ -8,6 +8,16 @@ use Illuminate\Support\Facades\Storage;
 
 class BannerController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('can:banner list')->only('index');
+        $this->middleware('can:banner create')->only(['create','store']);
+        $this->middleware('can:banner edit')->only(['edit','update']);
+        $this->middleware('can:banner delete')->only('destroy');
+        $this->middleware('can:banner view')->only('show');
+    }
+
     /**
      * Display a listing of banners.
      */

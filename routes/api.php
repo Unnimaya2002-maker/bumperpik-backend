@@ -140,6 +140,7 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+        Route::post('/location/update', [CustomerController::class, 'locationUpdate']);
 
         // Tickets
         Route::get('/tickets', [TicketController::class, 'index']);

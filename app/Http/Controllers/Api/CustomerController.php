@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UpdateCustomerLocationRequest;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\UpdateCustomerRequest;
 use App\Http\Resources\CustomerProfileResource;
@@ -46,6 +47,16 @@ class CustomerController extends Controller
         return (new CustomerProfileResource($customer))->additional([
             'code' => 200,
             'message' => 'Customer profile updated successfully!'
+        ]);
+    }
+
+    public function locationUpdate(UpdateCustomerLocationRequest $request)
+    {
+        $customer = $this->customerService->updateProfile(auth('customer')->user(), $request->validated());
+
+        return (new CustomerProfileResource($customer))->additional([
+            'code' => 200,
+            'message' => 'Customer location updated successfully!'
         ]);
     }
 }

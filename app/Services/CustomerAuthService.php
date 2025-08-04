@@ -86,9 +86,9 @@ class CustomerAuthService
         ];
     }
 
-    public function updateProfile($vendor, array $data)
+    public function updateProfile($customer, array $data)
     {
-        $vendor->update($data);
-        return $vendor;
+        $customer->update($data);
+        return $customer;
     }
 }

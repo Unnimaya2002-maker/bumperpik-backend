@@ -21,6 +21,8 @@ class CustomerProfileResource extends JsonResource
             'name' => $this->name,
             'phone_number' => $this->phone_number,
             'email' => $this->email,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
         ];
     }
 }

@@ -33,6 +33,8 @@ class Vendor extends Authenticatable implements JWTSubject
         'rejection_reason',
         'start_time',
         'close_time',
+        'latitude',
+        'longitude',
         'device_token',
     ];
 
