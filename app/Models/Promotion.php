@@ -39,6 +39,7 @@ class Promotion extends Model
         'rejection_reason',
         'quantity',
         'is_unlimited',
+        'expiry_notified',
         'deleted_at',
         'deleted_reason',
     ];
@@ -59,7 +60,7 @@ class Promotion extends Model
         return $this->hasMany(PromotionMedia::class);
     }
 
-    public function customer()
+    public function carts()
     {
         return $this->hasMany(CartPromotion::class, 'promotion_id');
     }

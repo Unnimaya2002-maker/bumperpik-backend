@@ -14,6 +14,7 @@ class CartPromotion extends Model
         'customer_id',
         'qr_code',
         'status',
+        'redeem_reminded_at',
     ];
 
     public function promotion()

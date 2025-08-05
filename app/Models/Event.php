@@ -19,6 +19,7 @@ class Event extends Model
         'facebook_link',
         'instagram_link',
         'youtube_link',
+        'event_start_notified',
     ];
 
     public function vendor()

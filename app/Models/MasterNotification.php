@@ -18,7 +18,7 @@ class MasterNotification extends Model
         'campaign_participants'     => 'Campaign Participants Joined',
         'offer_avail'               => 'Offer Avail',
         'offer_redeemed'            => 'Offer Redeemed',
-        'offer_expired'             => 'Offer Expired',
+        'offer_expiry'              => 'Offer Expiry',
         'offer_added'               => 'Offer Added',
         'offer_approved'            => 'Offer Approved',
         'offer_rejected'            => 'Offer Rejected',
