@@ -267,7 +267,7 @@ class OfferController extends Controller
         }
 
         $offers = $offersQuery->get();
-        
+
         // Add distance
         $offers->each(function ($offer) use ($customerLat, $customerLng) {
             $vendor = $offer->vendor;
@@ -275,7 +275,8 @@ class OfferController extends Controller
                 $customerLat,
                 $customerLng,
                 $vendor->latitude ?? 0,
-                $vendor->longitude ?? 0
+                $vendor->longitude ?? 0,
+                'K'
             );
         });
 
