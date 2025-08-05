@@ -16,7 +16,7 @@ class MasterNotification extends Model
         'payment_failed'            => 'Payment Failed',
         'event_start'               => 'Event Started',
         'campaign_participants'     => 'Campaign Participants Joined',
-        'offer_available'           => 'Offer Available',
+        'offer_avail'               => 'Offer Avail',
         'offer_redeemed'            => 'Offer Redeemed',
         'offer_expired'             => 'Offer Expired',
         'offer_added'               => 'Offer Added',
@@ -29,7 +29,7 @@ class MasterNotification extends Model
         'rating_review'             => 'Rating and Review Received',
         'vendor_approved'           => 'Vendor Approved',
         'vendor_rejected'           => 'Vendor Rejected',
-        'mail_to_admin'             => 'Message Sent to Admin',
+        'mail_to_user'              => 'Message Sent from Admin',
     ];
 
     public static function getTypes(): array

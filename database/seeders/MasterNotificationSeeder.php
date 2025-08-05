@@ -21,7 +21,7 @@ class MasterNotificationSeeder extends Seeder
             ['type' => 'payment_failed', 'title' => 'Payment Failed', 'description' => 'There was an issue processing your payment.'],
             ['type' => 'event_start', 'title' => 'Event Started', 'description' => 'An event you joined has just started.'],
             ['type' => 'campaign_participants', 'title' => 'Campaign Participation', 'description' => 'You’ve successfully joined the campaign.'],
-            ['type' => 'offer_available', 'title' => 'New Offer Available', 'description' => 'A new offer is now available for you.'],
+            ['type' => 'offer_avail', 'title' => 'New Offer Avail', 'description' => 'A new offer is now available for you.'],
             ['type' => 'offer_redeemed', 'title' => 'Offer Redeemed', 'description' => 'You have successfully redeemed the offer.'],
             ['type' => 'offer_expired', 'title' => 'Offer Expired', 'description' => 'This offer is no longer available.'],
             ['type' => 'offer_added', 'title' => 'New Offer Added', 'description' => 'A new offer has been added to your dashboard.'],

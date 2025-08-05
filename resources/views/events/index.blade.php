@@ -78,14 +78,14 @@
                                             @can('event edit')
                                                 <td class="position-relative">
                                                     @if ($event->approval != 'approved')
-                                                        <div class="position-absolute top-0 start-0 w-100 {{ $event->approval == 'Pending' ? 'bg-warning' : ($event->approval == 'Rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
+                                                        <div class="position-absolute top-0 start-0 w-100 {{ $event->approval == 'pending' ? 'bg-warning' : ($event->approval == 'rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
                                                     @endif
                                                     <form method="POST" action="{{ route('events.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="event_id" value="{{ $event->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $event->id }}">
                                                         
-                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $event->id }}">
+                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $event->id }}" {{ $event->approval != 'pending' ? 'disabled' : '' }}>
                                                             <option value="pending" {{ $event->approval == 'pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="approved" {{ $event->approval == 'approved' ? 'selected' : '' }}>Approved</option>
                                                             <option value="rejected" {{ $event->approval == 'rejected' ? 'selected' : '' }}>Rejected</option>

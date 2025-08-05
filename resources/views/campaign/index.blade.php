@@ -80,14 +80,14 @@
                                             @can('campaign edit')
                                                 <td class="position-relative">
                                                     @if ($campaign->approval != 'approved')
-                                                        <div class="position-absolute top-0 start-0 w-100 {{ $campaign->approval == 'Pending' ? 'bg-warning' : ($campaign->approval == 'Rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
+                                                        <div class="position-absolute top-0 start-0 w-100 {{ $campaign->approval == 'pending' ? 'bg-warning' : ($campaign->approval == 'rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
                                                     @endif
                                                     <form method="POST" action="{{ route('campaign.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="campaign_id" value="{{ $campaign->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $campaign->id }}">
                                                         
-                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $campaign->id }}">
+                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $campaign->id }}" {{ $campaign->approval != 'pending' ? 'disabled' : '' }}>
                                                             <option value="pending" {{ $campaign->approval == 'pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="approved" {{ $campaign->approval == 'approved' ? 'selected' : '' }}>Approved</option>
                                                             <option value="rejected" {{ $campaign->approval == 'rejected' ? 'selected' : '' }}>Rejected</option>

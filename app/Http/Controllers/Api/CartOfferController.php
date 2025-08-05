@@ -41,6 +41,8 @@ class CartOfferController extends Controller
 
         $avail_offers = $this->cartOfferService->create($request->validated());
 
+        Helper::sendMasterNotification($avail_offers->promotion->vendor, 'offer_avail');
+
         return response()->json([
             'code' => 200,
             'message' => 'Offer avail successfully!',
@@ -61,6 +63,8 @@ class CartOfferController extends Controller
             ], 422);
         }
 
+        $customer = Customer::findOrFail($customerId);
+
         // Find all cart offers for this customer and offer
         $cartOffers = CartPromotion::where('customer_id', $customerId)
             ->where('promotion_id', $offerId)
@@ -76,8 +80,9 @@ class CartOfferController extends Controller
         // Redeem all matching cart offers
         foreach ($cartOffers as $cartOffer) {
             $this->cartOfferService->redeem($cartOffer->id);
-            Helper::sendMasterNotification($cartOffer->promotion->vendor, 'offer_redeemed');
         }
+
+        Helper::sendMasterNotification($customer, 'offer_redeemed');
 
         return response()->json([
             'code' => 200,

@@ -77,6 +77,8 @@ class VendorAuthController extends Controller
 
         Helper::sendMasterNotification($result['vendor'], 'otp_success');
 
+        auth('vendor')->factory()->setTTL(5);
+
         return (new VendorLoginResource($result['vendor'], $result['is_registered']))->additional([
             'code' => 200,
             'message' => 'Login successful',
