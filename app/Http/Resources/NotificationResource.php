@@ -24,7 +24,8 @@ class NotificationResource extends JsonResource
             'topic' => $topic,
             'notification' => [
                 'title' => $this->data['title'] ?? 'No Title',
-                'body' => $this->data['message'] ?? $this->data['body'] ?? 'No Message',
+                'body' => $this->data['message'] ?? $this->data['body'] ?? $this->data['description'] ?? 'No Message',
+                'sent_at' => $this->created_at?->format('Y-m-d H:i:s'),
             ]
         ];
     }
