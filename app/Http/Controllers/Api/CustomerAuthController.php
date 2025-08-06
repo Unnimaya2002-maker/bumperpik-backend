@@ -103,8 +103,8 @@ class CustomerAuthController extends Controller
     public function refresh()
     {
         $expiredToken = JWTAuth::getToken();
-        $newToken = JWTAuth::refresh($expiredToken);
-        $customer = JWTAuth::setToken($newToken)->authenticate();
+        $newToken = auth('customer')->refresh($expiredToken);
+        $customer = auth('customer')->setToken($newToken)->user();
 
         if (!$customer) {
             return response()->json([

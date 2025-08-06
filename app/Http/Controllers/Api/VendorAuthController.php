@@ -163,8 +163,8 @@ class VendorAuthController extends Controller
     public function refresh()
     {
         $expiredToken = JWTAuth::getToken();
-        $newToken = JWTAuth::refresh($expiredToken);
-        $vendor = JWTAuth::setToken($newToken)->authenticate();
+        $newToken = auth('vendor')->refresh($expiredToken);
+        $vendor = auth('vendor')->setToken($newToken)->user();
 
         if (!$vendor) {
             return response()->json([
