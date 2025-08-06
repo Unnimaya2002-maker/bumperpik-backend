@@ -166,6 +166,13 @@ class VendorAuthController extends Controller
         $newToken = JWTAuth::refresh($expiredToken);
         $vendor = JWTAuth::setToken($newToken)->authenticate();
 
+        if (!$vendor) {
+            return response()->json([
+                'code' => 401,
+                'message' => 'Vendor not found or token invalid.',
+            ], 401);
+        }
+
         $isRegistered = !empty($vendor->establishment_name) ? 1 : 0;
         $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
 

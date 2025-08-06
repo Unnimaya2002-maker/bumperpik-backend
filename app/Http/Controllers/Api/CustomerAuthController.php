@@ -105,6 +105,13 @@ class CustomerAuthController extends Controller
         $expiredToken = JWTAuth::getToken();
         $newToken = JWTAuth::refresh($expiredToken);
         $customer = JWTAuth::setToken($newToken)->authenticate();
+
+        if (!$customer) {
+            return response()->json([
+                'code' => 401,
+                'message' => 'Customer not found or token invalid.',
+            ], 401);
+        }
         
         return (new CustomerResource($customer))->additional([
             'code' => 200,
