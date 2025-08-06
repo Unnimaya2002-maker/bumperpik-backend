@@ -47,8 +47,6 @@ class CustomerAuthController extends Controller
 
         Helper::sendMasterNotification($result['customer'], 'otp_success');
 
-        auth('customer')->factory()->setTTL(5);
-
         return (new CustomerResource($result['customer']))->additional([
             'code' => 200,
             'message' => 'Login successful',
