@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
 
 class VendorProfileResource extends JsonResource
 {
@@ -28,8 +29,8 @@ class VendorProfileResource extends JsonResource
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
-            'start_time' => $this->start_time,
-            'close_time' => $this->close_time,
+            'start_time' => $this->start_time ? Carbon::createFromFormat('H:i:s', $this->start_time)->format('h:i A') : null,
+            'close_time' => $this->close_time ? Carbon::createFromFormat('H:i:s', $this->close_time)->format('h:i A') : null,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
             'adsSubscription' => $this->activeAdsSubscription ? [

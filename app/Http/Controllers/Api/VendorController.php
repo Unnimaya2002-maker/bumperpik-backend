@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateVendorRequest;
 use App\Http\Resources\VendorProfileResource;
 use App\Services\VendorAuthService;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class VendorController extends Controller
 {
@@ -35,11 +36,11 @@ class VendorController extends Controller
 
         // Add start_time and close_time only if provided
         if ($request->filled('start_time')) {
-            $data['start_time'] = $request->input('start_time');
+            $data['start_time'] = Carbon::createFromFormat('h:i A', $request->input('start_time'))->format('H:i:s');
         }
 
         if ($request->filled('close_time')) {
-            $data['close_time'] = $request->input('close_time');
+            $data['close_time'] = Carbon::createFromFormat('h:i A', $request->input('close_time'))->format('H:i:s');
         }
 
         if ($request->hasFile('image')) {
