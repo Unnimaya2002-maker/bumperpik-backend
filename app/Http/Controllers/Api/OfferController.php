@@ -231,7 +231,7 @@ class OfferController extends Controller
             ->whereNotIn('id', $cartOfferIds)
             ->where('approval', 'Accepted')
             ->whereDate('start_date', '<=', now())
-            ->where(function($query) {
+            ->where(function ($query) {
                 $query->whereDate('end_date', '>=', now())
                     ->orWhereNull('end_date');
             });
@@ -248,7 +248,7 @@ class OfferController extends Controller
 
         if (!empty($sortBy) && in_array($sortBy, [1, 2, 3, 4])) {
             $offersQuery->latest();
-        }else{
+        } else {
             $offersQuery->latest();
         }
 
@@ -283,7 +283,7 @@ class OfferController extends Controller
         // Apply Distance Filter
         if ($distanceFilter) {
             $offers = $offers->filter(function ($offer) use ($distanceFilter) {
-                return $offer->distance <= (int)$distanceFilter;
+                return $offer->distance <= (int) $distanceFilter;
             })->values();
         }
 
@@ -304,14 +304,14 @@ class OfferController extends Controller
 
         $offersArray = $offers->values()->all();
         $adsArray = $ads->values()->all();
+
         $finalList = [];
         $adsIndex = 0;
         $offersIndex = 0;
         $offersCount = count($offersArray);
         $adsCount = count($adsArray);
 
-        while ($offersIndex < $offersCount) {
-            // Add up to 3 offers
+        while ($offersIndex < $offersCount || $adsIndex < $adsCount) {
             for ($i = 0; $i < 3 && $offersIndex < $offersCount; $i++, $offersIndex++) {
                 $offer = $offersArray[$offersIndex];
                 $offerResource = (new OfferResource($offer))->toArray(request());
@@ -319,10 +319,8 @@ class OfferController extends Controller
                 $finalList[] = $offerResource;
             }
 
-            // Add up to 5 ads as a media array
             $adsMedia = [];
-            $adsAdded = 0;
-            while ($adsAdded < 5 && $adsIndex < $adsCount) {
+            for ($i = 0; $i < 5 && $adsIndex < $adsCount; $i++, $adsIndex++) {
                 $ad = $adsArray[$adsIndex];
                 $adsMedia[] = [
                     'id' => $ad->id,
@@ -332,17 +330,20 @@ class OfferController extends Controller
                     'end_date' => $ad->end_date,
                     'is_ads' => true,
                 ];
-                $adsIndex++;
-                $adsAdded++;
             }
-            if (count($adsMedia) > 0) {
-                // Insert ads as a single object with media key (array of ads)
+
+            if (!empty($adsMedia)) {
                 $finalList[] = [
                     'media' => $adsMedia,
-                    'is_ads' => true
+                    'is_ads' => true,
                 ];
             }
+
+            if (($offersIndex >= $offersCount) && empty($adsMedia)) {
+                break;
+            }
         }
+
 
         $categories = $this->categoryService->getAll();
         $banners = Banner::where('status', 1)->get();
@@ -352,7 +353,7 @@ class OfferController extends Controller
             'message' => 'Data fetched successfully',
             'offers' => $finalList,
             'categories' => CategoryResource::collection($categories),
-             'banners' => BannerResource::collection($banners),
+            'banners' => BannerResource::collection($banners),
         ]);
     }
 
