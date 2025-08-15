@@ -40,13 +40,14 @@ class StoreVendorRequest extends FormRequest
         ];
     }
 
-    public function failedValidation(Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
+        $firstError = collect($validator->errors()->all())->first();
+
         throw new HttpResponseException(
             response()->json([
                 'code' => 422,
-                'message' => 'Validation failed',
-                'errors' => $validator->errors()
+                'message' => $firstError,
             ], 422)
         );
     }
