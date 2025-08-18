@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Helper;
 use Illuminate\Support\Facades\Storage;
 use App\Mail\CampaignApprovalUpdated;
 use Illuminate\Support\Facades\Mail;
@@ -59,6 +60,12 @@ class CampaignController extends Controller
         // $campaign->rejection_reason = $reason;
 
         $campaign->save();
+
+        if ($request->approval === 'rejected') {
+            Helper::sendMasterNotification($campaign->vendor, 'campaign_rejected');
+        } else {
+            Helper::sendMasterNotification($campaign->vendor, 'campaign_approved');
+        }
 
         if (!empty($campaign->vendor->email) && $request->approval === 'rejected') {
             Mail::to($campaign->vendor->email)->send(new CampaignApprovalUpdated($campaign));

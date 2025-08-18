@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCampaignRequest;
 use App\Http\Requests\UpdateCampaignRequest;
@@ -40,6 +41,7 @@ class CampaignController extends Controller
     public function store(StoreCampaignRequest $request)
     {
         $campaign = $this->campaignService->create($request->validated(), $request->file('banner_image'));
+        Helper::sendMasterNotification(auth('vendor')->user(), 'campaign_added');
 
         return response()->json([
             'code' => 201,

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
@@ -38,6 +39,7 @@ class EventController extends Controller
     public function store(StoreEventRequest $request)
     {
         $event = $this->eventService->create($request->validated(), $request->file('banner_image'));
+        Helper::sendMasterNotification(auth('vendor')->user(), 'event_added');
 
         return response()->json([
             'code' => 201,

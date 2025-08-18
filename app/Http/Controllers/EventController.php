@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Helper;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EventApprovalUpdated;
@@ -59,6 +60,12 @@ class EventController extends Controller
         // $campaign->rejection_reason = $reason;
 
         $event->save();
+
+        if ($request->approval === 'rejected') {
+            Helper::sendMasterNotification($event->vendor, 'event_rejected');
+        } else {
+            Helper::sendMasterNotification($event->vendor, 'event_approved');
+        }
 
         if (!empty($event->vendor->email) && $request->approval === 'rejected') {
             Mail::to($event->vendor->email)->send(new EventApprovalUpdated($event));
