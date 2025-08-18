@@ -12,6 +12,11 @@ class CampaignService
         return Campaign::latest()->get();
     }
 
+    public function approvedAll()
+    {
+        return Campaign::where('approval', 'approved')->latest()->get();
+    }
+
     public function getAllVendorSpecific()
     {
         return Campaign::where('vendor_id', auth('vendor')->id())->latest()->get();

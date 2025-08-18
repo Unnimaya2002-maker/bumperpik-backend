@@ -12,6 +12,11 @@ class EventService
         return Event::latest()->get();
     }
 
+    public function approvedAll()
+    {
+        return Event::where('approval', 'approved')->latest()->get();
+    }
+
     public function getAllVendorSpecific()
     {
         return Event::where('vendor_id', auth('vendor')->id())->latest()->get();

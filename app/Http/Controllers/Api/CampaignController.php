@@ -95,7 +95,7 @@ class CampaignController extends Controller
 
     public function customerIndex(Request $request){
 
-        $campaigns = $this->campaignService->getAll();
+        $campaigns = $this->campaignService->approvedAll();
         if ($request->filled('search')) {
             $campaigns = $this->campaignService->getSearch($campaigns, $request->search);
         }

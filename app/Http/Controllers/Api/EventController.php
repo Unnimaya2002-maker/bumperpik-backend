@@ -92,7 +92,7 @@ class EventController extends Controller
 
     public function customerIndex(Request $request){
 
-        $events = $this->eventService->getAll();
+        $events = $this->eventService->approvedAll();
         if ($request->filled('search')) {
             $events = $this->eventService->getSearch($events, $request->input('search'));
         }
