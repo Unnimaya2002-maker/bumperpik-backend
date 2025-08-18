@@ -70,7 +70,7 @@
                                 <tbody>
                                     @foreach($events as $event)
                                         <tr>
-                                            <td>{{ $event->vendor->establishment_name }}</td>
+                                            <td>{{ optional($event->vendor)->establishment_name }}</td>
                                             <td>{{ $event->title }}</td>
                                             <td>{{ $event->address }}</td>
                                             <td>{{ Carbon\Carbon::parse($event->start_date)->format("d-m-Y") }}</td>
@@ -136,7 +136,7 @@
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <th scope="col">Client</th>
-                                                                                    <td scope="col">{{ $event->vendor->establishment_name }}</td>
+                                                                                    <td scope="col">{{ optional($event->vendor)->establishment_name }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Banner</th>
