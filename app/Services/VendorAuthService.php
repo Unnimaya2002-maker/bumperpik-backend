@@ -65,14 +65,14 @@ class VendorAuthService
             $otp = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
             Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
 
-            $smsSent = $this->sendSms(
-                phone: $phone,
-                otp: $otp,
-            );
+            // $smsSent = $this->sendSms(
+            //     phone: $phone,
+            //     otp: $otp,
+            // );
 
-            if (!$smsSent) {
-                return ['success' => false, 'message' => 'Failed to send OTP'];
-            }
+            // if (!$smsSent) {
+            //     return ['success' => false, 'message' => 'Failed to send OTP'];
+            // }
 
             $isRegistered = !empty($vendor->establishment_name);
             $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
@@ -133,7 +133,7 @@ class VendorAuthService
             try {
                 $response = Http::get($apiUrl . '?' . http_build_query($params));
                 $responseBody = $response->body();
-                dd($responseBody);
+
                 \Log::info("SMS API Response: " . $responseBody);
 
                 // Successful response will look like:
