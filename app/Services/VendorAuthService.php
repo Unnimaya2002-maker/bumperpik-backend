@@ -62,8 +62,19 @@ class VendorAuthService
     {
         $vendor = Vendor::firstOrCreate(['phone_number' => $phone]);
 
-        $otp = '1234';
+        $otp = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);    
         Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
+
+        $smsSent = $this->sendSms(
+            phone: $phone,
+            message: "Your OTP is: {$otp}. Valid for 5 minutes."
+        );
+
+        dd($smsSent);
+
+        if (!$smsSent) {
+            return ['success' => false, 'message' => 'Failed to send OTP'];
+        }
 
         $isRegistered = !empty($vendor->establishment_name);
         $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
@@ -73,6 +84,32 @@ class VendorAuthService
             'is_registered' => $isRegistered ? 1 : 0,
             'is_approved' => $isApproved,
         ];
+    }
+
+    private function sendSms(string $phone, string $message): bool
+    {
+        $apiUrl = 'https://bulksmsapi.vispl.in/fe/api/v1/send';
+        
+        $params = [
+            'username' => env('SMS_API_USERNAME'),
+            'password' => env('SMS_API_PASSWORD'),
+            'unicode' => 'false',
+            'from' => 'BMPRPK',
+            'to' => $phone,
+            'text' => urlencode($message),
+            'templateId' => env('SMS_OTP_TEMPLATE_ID'),
+            'dltContentId' => env('SMS_DLT_CONTENT_ID'),
+        ];
+
+        try {
+            $response = Http::get($apiUrl . '?' . http_build_query($params));
+            
+            $responseData = json_decode($response->body(), true);
+            return ($responseData['state'] ?? '') === 'SUBMIT_ACCEPTED';
+        } catch (\Exception $e) {
+            \Log::error("SMS sending failed: " . $e->getMessage());
+            return false;
+        }
     }
 
     public function verifyOtp(string $phone, string $otp): array
