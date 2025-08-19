@@ -69,9 +69,7 @@ class VendorAuthService
             phone: $phone,
             message: "Dear Customer, your OTP for verification is $otp."
         );
-
-        dd($smsSent);
-
+        
         if (!$smsSent) {
             return ['success' => false, 'message' => 'Failed to send OTP'];
         }
@@ -105,7 +103,6 @@ class VendorAuthService
             $response = Http::get($apiUrl, $params);
 
             $responseData = $response->body();
-            dd($responseData);
             \Log::info("SMS API Response: " . $responseData);
 
             // VISPL response doesn't return JSON, it's a pipe/hash separated string
