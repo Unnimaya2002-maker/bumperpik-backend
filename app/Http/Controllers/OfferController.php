@@ -55,12 +55,11 @@ class OfferController extends Controller
         $offer = Promotion::findOrFail($request->offer_id);
 
         $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
-        
+
         $offer->approval = $request->approval;
         $offer->rejection_reason = $reason;
 
         $offer->save();
-
         if ($request->approval === 'Rejected') {
             Helper::sendMasterNotification($offer->vendor, 'offer_rejected');
         } else {
@@ -68,7 +67,7 @@ class OfferController extends Controller
         }
 
         if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {
-        
+
             Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer));
         }
 

@@ -62,12 +62,12 @@ class VendorAuthService
     {
         $vendor = Vendor::firstOrCreate(['phone_number' => $phone]);
 
-        $otp = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);    
+        $otp = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
         Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
 
         $smsSent = $this->sendSms(
             phone: $phone,
-            message: "Your OTP is $otp. Use this to verify your mobile number on Bumperpick."
+            message: "Your OTP is {$otp}. Use this to verify your mobile number on Bumperpick."
         );
 
         if (!$smsSent) {
