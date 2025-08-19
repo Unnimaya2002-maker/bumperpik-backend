@@ -27,6 +27,7 @@ class MasterNotificationSeeder extends Seeder
             ['type' => 'campaign_approved', 'title' => 'Campaign Approved', 'description' => 'Your campaign has been approved.'],
             ['type' => 'campaign_rejected', 'title' => 'Campaign Rejected', 'description' => 'Your campaign has been rejected.'],
             ['type' => 'campaign_participants', 'title' => 'Campaign Participation', 'description' => 'You’ve successfully joined the campaign.'],
+            ['type' => 'campaign_register', 'title' => 'Campaign Registration', 'description' => 'You’ve successfully joined the campaign.'],
             ['type' => 'offer_avail', 'title' => 'New Offer Avail', 'description' => 'A new offer is now available for you.'],
             ['type' => 'offer_redeemed', 'title' => 'Offer Redeemed', 'description' => 'You have successfully redeemed the offer.'],
             ['type' => 'offer_expiry', 'title' => 'Offer Expiry', 'description' => 'This offer is no longer available.'],

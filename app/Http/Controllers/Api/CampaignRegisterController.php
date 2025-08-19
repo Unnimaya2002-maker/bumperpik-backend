@@ -33,7 +33,8 @@ class CampaignRegisterController extends Controller
     public function store(StoreCampaignRegisterRequest $request)
     {
         $campaign = $this->campaignRegisterService->create($request->validated());
-        Helper::sendMasterNotification(auth('customer')->user(), 'campaign_participants');
+        Helper::sendMasterNotification($campaign->campaign->vendor, 'campaign_participants');
+        Helper::sendMasterNotification(auth('customer')->user(), 'campaign_register');
 
         return response()->json([
             'code' => 201,
