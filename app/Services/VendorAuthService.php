@@ -67,9 +67,9 @@ class VendorAuthService
 
         $smsSent = $this->sendSms(
             phone: $phone,
-            message: "Dear Customer, your OTP for verification is $otp."
+            message: "Your OTP is $otp. Use this to verify your mobile number on Bumperpick."
         );
-        
+
         if (!$smsSent) {
             return ['success' => false, 'message' => 'Failed to send OTP'];
         }
