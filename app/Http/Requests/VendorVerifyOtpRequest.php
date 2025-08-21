@@ -25,7 +25,7 @@ class VendorVerifyOtpRequest extends FormRequest
     {
         return [
             'phone_number' => 'required|regex:/^\+?[0-9]{10,15}$/',
-            'otp' => 'required|in:1234,5678,1111,2222',
+            'otp' => 'required',
         ];
     }
 
