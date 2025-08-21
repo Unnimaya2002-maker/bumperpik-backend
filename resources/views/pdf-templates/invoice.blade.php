@@ -50,7 +50,7 @@
                 GSTIN: 32AAKFT7090R1ZV | PAN: AAKFT7090R
             </td>
             <td class="no-border right" width="30%">
-                <img src="{{ public_path('logo.png') }}" style="width:100px;">
+                <img src="{{ public_path('assets/images/logo.png') }}" style="width:100px;">
             </td>
         </tr>
     </table>
