@@ -55,6 +55,13 @@ class VendorAuthController extends Controller
     {
         $result = $this->vendorAuthService->sendOtp($request->phone_number);
 
+        if ($result['success'] === false) {
+            return response()->json([
+                'code' => $result['code'],
+                'message' => $result['message'],
+            ], $result['code']);
+        }
+
         return response()->json([
             'code' => 200,
             'is_registered' => $result['is_registered'],

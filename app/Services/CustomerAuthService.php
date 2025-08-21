@@ -6,15 +6,33 @@ use App\Models\Customer;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Socialite\Facades\Socialite;
 use Tymon\JWTAuth\Facades\JWTAuth;
+use App\Services\SmsService;
 
 class CustomerAuthService
 {
-    public function sendOtp(string $phone): void
+    public function sendOtp(string $phone)
     {
         Customer::firstOrCreate(['phone_number' => $phone]);
 
-        $otp = '1234';
+        $otp = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
         Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
+
+        $message = "Your OTP is {$otp}. Use this to verify your mobile number on Bumperpick.";
+        $routeType = 1; // Transactional
+        $tid = '1707175550833216358';
+
+        $sms = app(SmsService::class);
+        $result = $sms->send($phone, $message, $routeType, $tid);
+
+        if (!$result['ok']) {
+            return [
+                'success' => false,
+                'code' => 502,
+                'message' => $result['error_message'] ?? 'Failed to send OTP. Please try again.',
+                'provider_code' => $result['error_code'] ?? null,
+                'provider_http' => $result['status'] ?? null,
+            ];
+        }
     }
 
     public function verifyOtp(string $phone, string $otp): array

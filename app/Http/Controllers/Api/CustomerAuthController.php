@@ -25,7 +25,14 @@ class CustomerAuthController extends Controller
 
     public function sendOtp(CustomerSendOtpRequest $request)
     {
-        $this->service->sendOtp($request->phone_number);
+        $result = $this->service->sendOtp($request->phone_number);
+
+        if ($result['success'] === false) {
+            return response()->json([
+                'code' => $result['code'],
+                'message' => $result['message'],
+            ], $result['code']);
+        }
 
         return response()->json([
             'code' => 200,

@@ -22,6 +22,7 @@ use App\Models\Event;
 use App\Models\CartPromotion;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Mail;
+use App\Services\SmsService;
 
 class VendorAuthService
 {
@@ -58,100 +59,46 @@ class VendorAuthService
         );
     }
 
-        public function sendOtp(string $phone): array
-        {
-            $vendor = Vendor::firstOrCreate(['phone_number' => $phone]);
+    public function sendOtp(string $phone): array
+    {
+        $vendor = Vendor::firstOrCreate(['phone_number' => $phone]);
 
-            $otp = str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
-            Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
+        $otp = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+        Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
 
-            // $smsSent = $this->sendSms(
-            //     phone: $phone,
-            //     otp: $otp,
-            // );
+        $message = "Your OTP is {$otp}. Use this to verify your mobile number on Bumperpick.";
+        $routeType = 1; // Transactional
+        $tid = '1707175550833216358';
 
-            // if (!$smsSent) {
-            //     return ['success' => false, 'message' => 'Failed to send OTP'];
-            // }
+        $sms = app(SmsService::class);
+        $result = $sms->send($phone, $message, $routeType, $tid);
 
-            $isRegistered = !empty($vendor->establishment_name);
-            $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
-
+        if (!$result['ok']) {
             return [
-                'success' => true,
-                'is_registered' => $isRegistered ? 1 : 0,
-                'is_approved' => $isApproved,
+                'success' => false,
+                'code' => 502,
+                'message' => $result['error_message'] ?? 'Failed to send OTP. Please try again.',
+                'provider_code' => $result['error_code']   ?? null,
+                'provider_http' => $result['status']       ?? null,
             ];
         }
 
-       /* private function sendSms(string $phone, string $message): bool
-        {
-            $apiUrl = 'https://bulksmsapi.vispl.in/fe/api/v1/send';
+        $isRegistered = !empty($vendor->establishment_name);
+        $isApproved   = strtolower((string) $vendor->approval) === 'accepted' ? 1 : 0;
 
-            $params = [
-                'username'    => env('SMS_API_USERNAME'),
-                'password'    => env('SMS_API_PASSWORD'),
-                'unicode'     => '0', // use 0 or 1, not 'false'
-                'from'        => 'BMPRPK', // your approved Sender ID
-                'to'          => $phone,
-                'text'        => $message, // must match DLT template
-                'templateId'  => env('SMS_OTP_TEMPLATE_ID'), // = 1707175550833216358
-                // 'contentId'   => env('SMS_DLT_CONTENT_ID'), // try "contentId" instead of "dltContentId"
-            ];
-
-            try {
-                $response = Http::get($apiUrl, $params);
-
-                $responseData = $response->body();
-                \Log::info("SMS API Response: " . $responseData);
-                dd($responseData);
-                // VISPL response doesn't return JSON, it's a pipe/hash separated string
-                return str_contains($responseData, 'SUBMIT_ACCEPTED');
-            } catch (\Exception $e) {
-                \Log::error("SMS sending failed: " . $e->getMessage());
-                return false;
-            }
-        }*/
-       private function sendSms(string $phone, string $otp): bool
-        {
-            $apiUrl = 'https://bulksmsapi.vispl.in/fe/api/v1/send';
-
-            // EXACT template with OTP filled
-            $message = "Your OTP is 8014. Use this to verify your mobile number on Bumperpick.";
-
-            $params = [
-                'username'     => env('SMS_API_USERNAME'),
-                'password'     => env('SMS_API_PASSWORD'),
-                'unicode'      => 'false', // must be "true" or "false"
-                'from'         => 'BMPRPK', // approved Sender ID
-                'to'           => "919205209548", // with country code
-                'text'         => $message, // DO NOT urlencode manually
-                'templateId'   => env('SMS_OTP_TEMPLATE_ID'),  // 1707175550833216358
-                'dltContentId' => env('SMS_DLT_CONTENT_ID'),  // 1707175550833216358
-            ];
-
-            try {
-                $response = Http::get($apiUrl . '?' . http_build_query($params));
-                $responseBody = $response->body();
-
-                \Log::info("SMS API Response: " . $responseBody);
-
-                // Successful response will look like:
-                // {"transactionId":27547042,"state":"SUBMIT_ACCEPTED","description":"Message submitted successfully","pdu":1}
-                $responseData = json_decode($responseBody, true);
-
-                return ($responseData['state'] ?? '') === 'SUBMIT_ACCEPTED';
-            } catch (\Exception $e) {
-                \Log::error("SMS sending failed: " . $e->getMessage());
-                return false;
-            }
-        }
-
+        return [
+            'success'       => true,
+            'code'          => 200,
+            'message'       => 'OTP sent successfully.',
+            'is_registered' => $isRegistered ? 1 : 0,
+            'is_approved'   => $isApproved,
+        ];
+    }
 
     public function verifyOtp(string $phone, string $otp): array
     {
-        //$cachedOtp = Cache::get("otp_{$phone}");
-        $cachedOtp = '1234';
+        $cachedOtp = Cache::get("otp_{$phone}");
+        // $cachedOtp = '1234';
         if (!$cachedOtp || $cachedOtp !== $otp) {
             return ['success' => false, 'message' => 'Invalid or expired OTP'];
         }
