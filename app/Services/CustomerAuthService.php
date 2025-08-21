@@ -33,6 +33,10 @@ class CustomerAuthService
                 'provider_http' => $result['status'] ?? null,
             ];
         }
+
+        return [
+            'success' => true,
+        ];
     }
 
     public function verifyOtp(string $phone, string $otp): array
