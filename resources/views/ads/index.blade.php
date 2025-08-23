@@ -110,11 +110,11 @@
                                                                                 <tr>
                                                                                     <th scope="col">Subscription</th>
                                                                                     <td scope="col">
-                                                                                        <span class="float-end">{{ $ad->vendor->activeAdsSubscription->adsPackage->price }}</span>
-                                                                                        {{ $ad->vendor->activeAdsSubscription->adsPackage->name }}
+                                                                                        <span class="float-end">{{ $ad->vendor->activeAdsSubscription->adsPackage->price ?? '' }}</span>
+                                                                                        {{ $ad->vendor->activeAdsSubscription->adsPackage->name ?? '' }}
                                                                                         <br>
                                                                                         <span class="text-muted">
-                                                                                            {{ $ad->vendor->activeAdsSubscription->start_date }} - {{ $ad->vendor->activeAdsSubscription->end_date }}
+                                                                                            {{ $ad->vendor->activeAdsSubscription->start_date ?? '' }} - {{ $ad->vendor->activeAdsSubscription->end_date ?? '' }}
                                                                                         </span>
                                                                                     </td>
                                                                                 </tr>
