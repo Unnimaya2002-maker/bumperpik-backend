@@ -71,7 +71,7 @@
                                             <td>
                                                 <img src="{{ Storage::disk('s3')->url($ad->banner_image) }}" alt="Banner Image" style="height: 60px; margin-right: 10px;">
                                             </td>
-                                            <td>{{ optional($ad->vendor->activeAdsSubscription)->adsPackage->name }}</td>
+                                            <td>{{ $ad->vendor->activeAdsSubscription->adsPackage->name ?? '' }}</td>
                                             <td>{{ Carbon\Carbon::parse($ad->start_date)->format("d-m-Y") }}</td>
                                             <td>{{ Carbon\Carbon::parse($ad->end_date)->format("d-m-Y") }}</td>
                                             <td>
