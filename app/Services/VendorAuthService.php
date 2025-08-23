@@ -87,11 +87,11 @@ class VendorAuthService
         $isApproved   = strtolower((string) $vendor->approval) === 'accepted' ? 1 : 0;
 
         return [
-            'success'       => true,
-            'code'          => 200,
-            'message'       => 'OTP sent successfully.',
+            'success' => true,
+            'code' => 200,
+            'message' => 'OTP sent successfully.',
             'is_registered' => $isRegistered ? 1 : 0,
-            'is_approved'   => $isApproved,
+            'is_approved' => $isApproved,
         ];
     }
 

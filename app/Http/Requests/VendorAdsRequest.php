@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 
 class VendorAdsRequest extends FormRequest
@@ -33,5 +35,29 @@ class VendorAdsRequest extends FormRequest
             'end_date.date' => 'The end date must be a valid date.',
             'end_date.after_or_equal' => 'The end date must be a date after or equal to the start date.',
         ];
+    }
+
+    
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator) {
+            $vendor = auth('vendor')->user();
+
+            if (!$vendor || !$vendor->activeAdsSubscription) {
+                $validator->errors()->add('subscription', 'You need an active ads subscription to create an ad.');
+            }
+        });
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $firstError = collect($validator->errors()->all())->first();
+
+        throw new HttpResponseException(
+            response()->json([
+                'code' => 422,
+                'message' => $firstError,
+            ], 422)
+        );
     }
 }
