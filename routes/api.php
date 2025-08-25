@@ -48,6 +48,8 @@ Route::prefix('vendor')->group(function () {
 
     Route::middleware('auth:vendor')->group(function () {
 
+        Route::get('vendor-dashboard', [VendorAuthController::class, 'vendorDashboard']);
+
         Route::post('/device-token/update', [VendorAuthController::class, 'deviceTokenUpdate']);
         Route::get('/notifications', [NotificationController::class, 'index']);
 
@@ -69,57 +71,59 @@ Route::prefix('vendor')->group(function () {
         // FAQs
         Route::get('/faqs', [FaqController::class, 'index']);
 
-        // Event
-        Route::get('/events', [EventController::class, 'index']);
-        Route::post('/events/store', [EventController::class, 'store']);
-        Route::get('/events/show/{id}', [EventController::class, 'show']);
-        Route::post('/events/update/{id}', [EventController::class, 'update']);
-        Route::post('/events/destroy/{id}', [EventController::class, 'destroy']);
-
-        // Campaigns
-        Route::get('/campaigns', [CampaignController::class, 'index']);
-        Route::post('/campaigns/store', [CampaignController::class, 'store']);
-        Route::get('/campaigns/show/{id}', [CampaignController::class, 'show']);
-        Route::post('/campaigns/update/{id}', [CampaignController::class, 'update']);
-        Route::post('/campaigns/destroy/{id}', [CampaignController::class, 'destroy']);
-
-        // Offers
-        Route::get('/offers', [OfferController::class, 'index']);
-        Route::post('/offers-store', [OfferController::class, 'store']);
-        Route::get('/offers-show/{id}', [OfferController::class, 'show']);
-        Route::post('/offers-update/{id}', [OfferController::class, 'update']);
-        Route::post('/offers-destroy/{id}', [OfferController::class, 'destroy']);
-        Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
-        Route::get('/offers-history/{id}', [OfferController::class, 'history']);
-
-        // Scratch Card
-        Route::get('/scratch-cards', [ScratchCardController::class, 'index']);
-        Route::post('/scratch-cards/store', [ScratchCardController::class, 'store']);
-        Route::get('/scratch-cards/show/{id}', [ScratchCardController::class, 'show']);
-        Route::post('/scratch-cards/update/{id}', [ScratchCardController::class, 'update']);
-        Route::post('/scratch-cards/destroy/{id}', [ScratchCardController::class, 'destroy']);
-        Route::post('scratch-cards-medias/destroy', [ScratchCardController::class, 'deleteMultipleMedia']);
-
-        // Contest
-        Route::get('/contests', [ContestController::class, 'index']);
-        Route::post('/contests/store', [ContestController::class, 'store']);
-        Route::get('/contests/show/{id}', [ContestController::class, 'show']);
-        Route::post('/contests/update/{id}', [ContestController::class, 'update']);
-        Route::post('/contests/destroy/{id}', [ContestController::class, 'destroy']);
-        Route::post('contests-medias/destroy', [ContestController::class, 'deleteMultipleMedia']);
-
-        // Offer Redeem
-        Route::post('/cart-offers/details', [CartOfferController::class, 'availOfferDetails']);
-        Route::post('/cart-offers/redeem', [CartOfferController::class, 'redeem']);
-        Route::post('/cart-offers/reminder', [CartOfferController::class, 'reminder']);
-
         //vedor Ads
         Route::get('/vendor-ads', [AdsController::class, 'index']);
         Route::post('/vendor-ads/store', [AdsController::class, 'store']);
         Route::get('/vendor-ads/show/{id}', [AdsController::class, 'show']);
         Route::post('/vendor-ads/update/{id}', [AdsController::class, 'update']);
         Route::get('/vendor-ads/destroy/{id}', [AdsController::class, 'destroy']);
-        Route::get('vendor-dashboard', [VendorAuthController::class, 'vendorDashboard']);
+
+        Route::middleware(['check.subscription'])->group(function () {
+
+            // Event
+            Route::get('/events', [EventController::class, 'index']);
+            Route::post('/events/store', [EventController::class, 'store']);
+            Route::get('/events/show/{id}', [EventController::class, 'show']);
+            Route::post('/events/update/{id}', [EventController::class, 'update']);
+            Route::post('/events/destroy/{id}', [EventController::class, 'destroy']);
+
+            // Campaigns
+            Route::get('/campaigns', [CampaignController::class, 'index']);
+            Route::post('/campaigns/store', [CampaignController::class, 'store']);
+            Route::get('/campaigns/show/{id}', [CampaignController::class, 'show']);
+            Route::post('/campaigns/update/{id}', [CampaignController::class, 'update']);
+            Route::post('/campaigns/destroy/{id}', [CampaignController::class, 'destroy']);
+
+            // Offers
+            Route::get('/offers', [OfferController::class, 'index']);
+            Route::post('/offers-store', [OfferController::class, 'store']);
+            Route::get('/offers-show/{id}', [OfferController::class, 'show']);
+            Route::post('/offers-update/{id}', [OfferController::class, 'update']);
+            Route::post('/offers-destroy/{id}', [OfferController::class, 'destroy']);
+            Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
+            Route::get('/offers-history/{id}', [OfferController::class, 'history']);
+
+            // Scratch Card
+            Route::get('/scratch-cards', [ScratchCardController::class, 'index']);
+            Route::post('/scratch-cards/store', [ScratchCardController::class, 'store']);
+            Route::get('/scratch-cards/show/{id}', [ScratchCardController::class, 'show']);
+            Route::post('/scratch-cards/update/{id}', [ScratchCardController::class, 'update']);
+            Route::post('/scratch-cards/destroy/{id}', [ScratchCardController::class, 'destroy']);
+            Route::post('scratch-cards-medias/destroy', [ScratchCardController::class, 'deleteMultipleMedia']);
+
+            // Contest
+            Route::get('/contests', [ContestController::class, 'index']);
+            Route::post('/contests/store', [ContestController::class, 'store']);
+            Route::get('/contests/show/{id}', [ContestController::class, 'show']);
+            Route::post('/contests/update/{id}', [ContestController::class, 'update']);
+            Route::post('/contests/destroy/{id}', [ContestController::class, 'destroy']);
+            Route::post('contests-medias/destroy', [ContestController::class, 'deleteMultipleMedia']);
+
+            // Offer Redeem
+            Route::post('/cart-offers/details', [CartOfferController::class, 'availOfferDetails']);
+            Route::post('/cart-offers/redeem', [CartOfferController::class, 'redeem']);
+            Route::post('/cart-offers/reminder', [CartOfferController::class, 'reminder']);
+        });
     });
 });
 

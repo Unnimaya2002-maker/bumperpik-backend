@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'check.customer.status' => \App\Http\Middleware\CheckCustomerStatus::class,
+            'check.subscription' => \App\Http\Middleware\CheckVendorSubscription::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
