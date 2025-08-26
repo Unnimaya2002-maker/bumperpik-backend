@@ -58,6 +58,7 @@
                     <div class="card-header justify-content-end">
                         <div class="col-auto p-0">
                             <button onclick="exportToCSV()" class="btn btn-sm btn-secondary">Export to CSV</button>
+                            <button onclick="exportToPDF()" class="btn btn-sm btn-primary">Export to PDF</button>
                         </div>
                         <div class="card-title w-100 text-center">Ads Report</div>
                         <div class="w-100 text-center">
@@ -115,6 +116,8 @@
 @endsection
 
 @section('custom-js')
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <script>
     function exportToCSV() {
         let table = document.getElementById("exportTable");
@@ -135,6 +138,65 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+    }
+
+    async function exportToPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+            orientation: 'landscape',
+            unit: 'pt',
+            format: 'a4'
+        });
+
+        const table = document.getElementById('exportTable');
+
+        // Build head
+        const head = [
+            Array.from(table.querySelectorAll('thead th')).map(th => th.innerText.trim())
+        ];
+
+        // Build body
+        const body = Array.from(table.querySelectorAll('tbody tr')).map(tr =>
+            Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim())
+        );
+
+        // Build foot (match column count)
+        const colsCount = head[0].length;
+        const footCells = Array
+            .from(table.querySelectorAll('tfoot tr th, tfoot tr td'))
+            .map(c => c.innerText.trim());
+
+        const totalValue = footCells.find(v => v && v !== 'Total Price:') || '';
+        const footRow = new Array(colsCount).fill('');
+        // put "Total Price:" in the second-last col, value in the last col
+        footRow[colsCount - 2] = 'Total Price:';
+        footRow[colsCount - 1] = totalValue;
+
+        // Title + date range
+        const dateRange = (function() {
+            const small = document.querySelector('#printArea .card-header small');
+            return small ? small.innerText.trim() : '';
+        })();
+
+        const pageWidth = doc.internal.pageSize.getWidth();
+        doc.setFontSize(14);
+        doc.text('Ads Report', pageWidth / 2, 40, { align: 'center' });
+        doc.setFontSize(10);
+        if (dateRange) doc.text(dateRange, pageWidth / 2, 58, { align: 'center' });
+
+        // AutoTable
+        doc.autoTable({
+            head: head,
+            body: body,
+            foot: [footRow],
+            startY: 75,
+            styles: { fontSize: 9, cellPadding: 4 },
+            headStyles: { fillColor: [13,110,253], textColor: 255 }, // Bootstrap primary
+            theme: 'grid',
+            margin: { left: 30, right: 30 }
+        });
+
+        doc.save('ads_report.pdf');
     }
 </script>
 

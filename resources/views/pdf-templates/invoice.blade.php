@@ -120,6 +120,8 @@
         IFSC Code: UTIB0003213
     </p>
 
+    <p class="small">This is a computer generated invoice and therefore physical signatures are not required.</p>
+
     <p class="right bold" style="margin-top:30px;">Authorised Signatory</p>
 
 </div>
