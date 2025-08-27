@@ -24,4 +24,28 @@ class NotificationController extends Controller
             'data' => NotificationResource::collection($notifications),
         ]);
     }
+
+    public function destroy(Request $request)
+    {
+        $user = auth('vendor')->user() ?? auth('customer')->user();
+
+        $notification = DatabaseNotification::where('id', $request->input('id'))
+            ->where('notifiable_id', $user->id)
+            ->where('notifiable_type', get_class($user))
+            ->first();
+
+        if (! $notification) {
+            return response()->json([
+                'code' => 404,
+                'message' => 'Notification not found',
+            ], 404);
+        }
+
+        $notification->delete();
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Notification deleted successfully',
+        ]);
+    }
 }

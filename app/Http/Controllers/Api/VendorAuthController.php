@@ -67,6 +67,7 @@ class VendorAuthController extends Controller
             'is_registered' => $result['is_registered'],
             'is_approved' => $result['is_approved'],
             'message' => 'OTP sent successfully!',
+            'otp' => $result['otp'],
         ]);
     }
 

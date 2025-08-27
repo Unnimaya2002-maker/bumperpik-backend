@@ -52,6 +52,7 @@ Route::prefix('vendor')->group(function () {
 
         Route::post('/device-token/update', [VendorAuthController::class, 'deviceTokenUpdate']);
         Route::get('/notifications', [NotificationController::class, 'index']);
+        Route::post('/notifications/destroy', [NotificationController::class, 'destroy']);
 
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
@@ -140,6 +141,7 @@ Route::prefix('customer')->group(function () {
 
         Route::post('/device-token/update', [CustomerAuthController::class, 'deviceTokenUpdate']);
         Route::get('/notifications', [NotificationController::class, 'index']);
+        Route::post('/notifications/destroy', [NotificationController::class, 'destroy']);
 
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);

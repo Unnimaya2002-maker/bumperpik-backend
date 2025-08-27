@@ -92,6 +92,7 @@ class VendorAuthService
             'message' => 'OTP sent successfully.',
             'is_registered' => $isRegistered ? 1 : 0,
             'is_approved' => $isApproved,
+            'otp' => $otp,
         ];
     }
 
