@@ -75,7 +75,7 @@
                                             </td>
                                             <td class="align-middle" style="white-space: normal; min-width: 200px;">
                                                 <div>
-                                                    <strong>{{ $ticket->sender->name }}</strong>
+                                                    <strong>{{ $ticket->sender->name ?? 'N/A' }}</strong>
                                                     <div class="text-muted small">
                                                         {{ $ticket->sender->phone_number ?? '-' }}<br>
                                                         {{ $ticket->sender->email ?? '-' }}
