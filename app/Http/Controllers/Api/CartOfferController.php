@@ -54,6 +54,7 @@ class CartOfferController extends Controller
     {
         $offerId = $request->input('offer_id');
         $customerId = $request->input('customer_id');
+        $vendorId = auth('vendor')->id(); // Get current vendor ID
 
         // Validate input
         if (!$offerId || !$customerId) {
@@ -69,6 +70,15 @@ class CartOfferController extends Controller
         $cartOffers = CartPromotion::where('customer_id', $customerId)
             ->where('promotion_id', $offerId)
             ->get();
+
+            // Check if the offer belongs to the current vendor
+            $promotion = \App\Models\Promotion::findOrFail($offerId);
+            if ($promotion->vendor_id != $vendorId) {
+                return response()->json([
+                    'code' => 403,
+                    'message' => 'You are not authorized to redeem this offer.',
+                ], 403);
+            }
 
         if ($cartOffers->isEmpty()) {
             return response()->json([
@@ -125,7 +135,7 @@ class CartOfferController extends Controller
     public function reminder(PromotionRedeemReminderRequest $request)
     {
         $customers = $this->cartOfferService->reminder($request->validated());
-        
+
         return response()->json([
             'code' => 200,
             'success' => true,

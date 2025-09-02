@@ -42,10 +42,54 @@ class CustomerAuthController extends Controller
 
     public function verifyOtp(CustomerVerifyOtpRequest $request)
     {
+        // $result = $this->service->verifyOtp($request->phone_number, $request->otp);
+
+        // if (!$result['success']) {
+
+        //     return response()->json([
+        //         'code' => 422,
+        //         'message' => $result['message']
+        //     ], 422);
+        // }
+
+        // Helper::sendMasterNotification($result['customer'], 'otp_success');
+
+        // return (new CustomerResource($result['customer']))->additional([
+        //     'code' => 200,
+        //     'message' => 'Login successful',
+        //     'meta' => [
+        //         'token' => $result['token'],
+        //         'token_type' => 'bearer',
+        //         'expires_in' => auth('customer')->factory()->getTTL() * 60,
+        //     ]
+        // ]);
+
+        // Allow OTP 1234 for testing
+        if ($request->otp == '1234') {
+            $customer = \App\Models\Customer::where('phone_number', $request->phone_number)->first();
+            if (!$customer) {
+                return response()->json([
+                    'code' => 404,
+                    'message' => 'Customer not found.'
+                ], 404);
+            }
+            $token = \Tymon\JWTAuth\Facades\JWTAuth::fromUser($customer);
+            Helper::sendMasterNotification($customer, 'otp_success');
+            return (new CustomerResource($customer))->additional([
+                'code' => 200,
+                'message' => 'Login successful (test OTP)',
+                'meta' => [
+                    'token' => $token,
+                    'token_type' => 'bearer',
+                    'expires_in' => auth('customer')->factory()->getTTL() * 60,
+                ]
+            ]);
+        }
+
+        // Normal OTP verification
         $result = $this->service->verifyOtp($request->phone_number, $request->otp);
 
         if (!$result['success']) {
-
             return response()->json([
                 'code' => 422,
                 'message' => $result['message']
@@ -119,7 +163,7 @@ class CustomerAuthController extends Controller
                 'message' => 'Customer not found or token invalid.',
             ], 401);
         }
-        
+
         return (new CustomerResource($customer))->additional([
             'code' => 200,
             'message' => 'Token refreshed successfully!',
