@@ -45,7 +45,7 @@ class OfferDetailsResource extends JsonResource
             'average_rating' => $this->average_rating,
             'approval' => $this->approval,
             //'quantity' => (int)$this->quantity,
-            'quantity' => max(0, (int)$this->quantity - \App\Models\CartPromotion::where('promotion_id',  $this->promotion->id)->where('status', 1)->count()),
+            'quantity' => max(0, (int)$this->quantity - \App\Models\CartPromotion::where('promotion_id',  $this->id)->where('status', 1)->count()),
             'is_unlimited' => $this->is_unlimited,
             'expire' => $isExpired,
             'status' => $isActive ? 'active' : 'inactive',
