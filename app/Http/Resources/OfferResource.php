@@ -15,6 +15,7 @@ class OfferResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        echo "die";
         dd(\App\Models\CartPromotion::where('promotion_id', $this->id)->where('status', 1)->count());
         $isExpired = $this->end_date && \Carbon\Carbon::parse($this->end_date)->isPast();
 

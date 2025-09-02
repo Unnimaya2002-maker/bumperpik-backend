@@ -15,6 +15,7 @@ class OfferDetailsResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        echo "hii";
         $isExpired = $this->end_date && \Carbon\Carbon::parse($this->end_date)->isPast();
 
         $now = \Carbon\Carbon::now();
