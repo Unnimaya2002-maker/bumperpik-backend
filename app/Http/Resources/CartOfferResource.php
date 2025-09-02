@@ -39,7 +39,8 @@ class CartOfferResource extends JsonResource
                 'start_date' => $this->promotion->start_date,
                 'end_date' => $this->promotion->end_date,
                 'approval' => $this->promotion->approval,
-                'quantity' => (int)$this->promotion->quantity,
+                //'quantity' => (int)$this->promotion->quantity,
+                'quantity' => max(0, (int)$this->quantity - \App\Models\CartPromotion::where('promotion_id', $this->id)->where('status', 1)->count()),
                 'is_unlimited' => $this->promotion->is_unlimited,
                 'media' => $this->promotion->media->map(function ($data) {
                     return [
