@@ -65,7 +65,7 @@ class CustomerAuthController extends Controller
         // ]);
 
         // Allow OTP 1234 for testing
-        if ($request->otp == '1234') {
+        if ($request->otp == 1234) {
             $customer = \App\Models\Customer::where('phone_number', $request->phone_number)->first();
             if (!$customer) {
                 return response()->json([
