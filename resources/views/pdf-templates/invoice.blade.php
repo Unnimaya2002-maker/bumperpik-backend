@@ -99,7 +99,7 @@
             <td>CGST 5% Amount</td>
             <td>SGST 5% Rate</td>
             <td>SGST 5% Amount</td>
-            <td>Total Tax Amount</td>
+            <td>Total Amount</td>
         </tr>
         <tr class="center">
             <td>{{ number_format($subscription->price ?? 0, 2) }}</td>

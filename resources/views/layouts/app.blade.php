@@ -1454,7 +1454,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-fixed-dark border-0">
                     <div class="modal-body mx-auto text-center p-5">
-                        <h5 class="text-fixed-white">Bumper Pik Video call</h5>
+                        <h5 class="text-fixed-white">Bumperpick Video call</h5>
                         <img src="{{ asset('assets/images/faces/6.jpg') }}" class="rounded-circle user-img-circle h-8 w-8 mt-4 mb-3" alt="img">
                         <h4 class="mb-1 fw-semibold text-fixed-white">Daneil Scott</h4>
                         <h6 class="loading text-fixed-white">Calling...</h6>
@@ -1522,9 +1522,9 @@
             <!-- Start::main-sidebar-header -->
             <div class="main-sidebar-header">
                 <a href="{{ url('/') }}" class="header-logo">
-                    <div class="desktop-logo"><img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumper Pik</span></div>
+                    <div class="desktop-logo"><img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumperpick</span></div>
                     <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
-                    <div class="desktop-white"><img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumper Pik</span></div>
+                    <div class="desktop-white"><img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumperpick</span></div>
                     <img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="toggle-white">
                     {{-- <img src="{{ asset('assets/images/brand-logos/desktop-logo.png') }}" alt="logo" class="desktop-logo">
                     <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
@@ -1796,7 +1796,7 @@
             <div class="container">
                 <span class="text-muted"> Copyright ©
                     <span id="year"></span>
-                    <a href="javascript:void(0);" class="text-dark fw-semibold">Bumper Pik</a>.
+                    <a href="javascript:void(0);" class="text-dark fw-semibold">Bumperpick</a>.
                 </span>
             </div>
         </footer>

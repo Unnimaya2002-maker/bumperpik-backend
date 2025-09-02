@@ -52,7 +52,7 @@ class SubscriptionInvoiceMail extends Mailable
             ->with([
                 'vendor' => $this->vendor,
             ])
-            ->attachData($pdf->output(), 'Invoice.pdf', [
+            ->attachFromStorageDisk('s3', $fileName, 'INV-' . str_pad($activeSubscription->id, 6, '0', STR_PAD_LEFT) . '.pdf', [
                 'mime' => 'application/pdf',
             ]);
     }
