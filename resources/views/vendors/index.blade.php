@@ -191,7 +191,11 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">GST Certificate</th>
-                                                                                    <td scope="col">{{ $vendor->gst_certificate }}</td>
+                                                                                    <td scope="col">
+                                                                                        @if ($vendor->gst_certificate)
+                                                                                            <a href="{{ $vendor->gst_certificate }}" class="link-info">View</a> | <a href="{{ $vendor->gst_certificate }}" class="link-primary">Download</a>
+                                                                                        @endif
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Category</th>
