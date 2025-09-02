@@ -15,7 +15,7 @@ class CartOfferResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        dd($this->promotion->id);
+
         return [
             'id' => $this->id,
             'customer_id' => $this->customer_id,
