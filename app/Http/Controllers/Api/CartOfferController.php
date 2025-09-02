@@ -54,7 +54,7 @@ class CartOfferController extends Controller
     {
         $offerId = $request->input('offer_id');
         $customerId = $request->input('customer_id');
-        $vendorId = auth('vendor')->id(); // Get current vendor ID
+        $vendorId = auth('vendor')->id();
 
         // Validate input
         if (!$offerId || !$customerId) {
@@ -93,6 +93,7 @@ class CartOfferController extends Controller
         }
 
         Helper::sendMasterNotification($customer, 'offer_redeemed');
+        Helper::sendMasterNotification(auth('vendor')->user(), 'offer_redeemed_to_vendor');
 
         return response()->json([
             'code' => 200,
