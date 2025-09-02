@@ -16,16 +16,16 @@
     <meta name="Description" content="Bootstrap Responsive Admin Web Dashboard HTML5 Template">
     <meta name="Author" content="Spruko Technologies Private Limited">
 	<meta name="keywords" content="admin dashboard template,admin panel html,bootstrap dashboard,admin dashboard,html template,template dashboard html,html css,bootstrap 5 admin template,bootstrap admin template,bootstrap 5 dashboard,admin panel html template,dashboard template bootstrap,admin dashboard html template,bootstrap admin panel,simple html template,admin dashboard bootstrap">
-    
+
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('assets/images/brand-logos/favicon.ico') }}" type="image/x-icon">
-    
+
     <!-- Choices JS -->
     <script src="{{ asset('assets/libs/choices.js/public/assets/scripts/choices.min.js') }}"></script>
 
     <!-- Main Theme Js -->
     <script src="{{ asset('assets/js/main.js') }}"></script>
-    
+
     <!-- Bootstrap Css -->
     <link id="style" href="{{ asset('assets/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" >
 
@@ -36,11 +36,11 @@
     <link href="{{ asset('assets/css/icons.css') }}" rel="stylesheet" >
 
     <!-- Node Waves Css -->
-    <link href="{{ asset('assets/libs/node-waves/waves.min.css') }}" rel="stylesheet" > 
+    <link href="{{ asset('assets/libs/node-waves/waves.min.css') }}" rel="stylesheet" >
 
     <!-- Simplebar Css -->
     <link href="{{ asset('assets/libs/simplebar/simplebar.min.css') }}" rel="stylesheet" >
-    
+
     <!-- Color Picker Css -->
     <link rel="stylesheet" href="{{ asset('assets/libs/flatpickr/flatpickr.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/libs/@simonwep/pickr/themes/nano.min.css') }}">
@@ -507,8 +507,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="d-flex justify-content-between canvas-footer flex-wrap"> 
-                    <a href="javascript:void(0);" id="reset-all" class="btn btn-danger w-100 m-1">Reset</a> 
+                <div class="d-flex justify-content-between canvas-footer flex-wrap">
+                    <a href="javascript:void(0);" id="reset-all" class="btn btn-danger w-100 m-1">Reset</a>
                 </div>
             </div>
         </div>
@@ -536,9 +536,9 @@
                     <div class="header-element">
                         <div class="horizontal-logo">
                             <a href="{{ url('/') }}" class="header-logo">
-                                <div class="desktop-logo"><img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumper Pik</span></div>
+                                <div class="desktop-logo"><img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">BumperPik</span></div>
                                 <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
-                                <div class="desktop-white"><img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumper Pik</span></div>
+                                <div class="desktop-white"><img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">BumperPik</span></div>
                                 <img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="toggle-white">
                                 {{-- <img src="{{ asset('assets/images/brand-logos/desktop-logo.png') }}" alt="logo" class="desktop-logo">
                                 <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
@@ -576,10 +576,10 @@
                         <!-- End::header-link|dropdown-toggle -->
                         <ul class="main-header-dropdown dropdown-menu dropdown-menu-end Search-element-dropdown" data-popper-placement="none">
                             <li>
-                                <div class="input-group w-100 p-2"> 
+                                <div class="input-group w-100 p-2">
                                     <input type="text" class="form-control" placeholder="Search....">
-                                    <div class="btn btn-primary"> 
-                                        <i class="fa fa-search" aria-hidden="true"></i> 
+                                    <div class="btn btn-primary">
+                                        <i class="fa fa-search" aria-hidden="true"></i>
                                     </div>
                                 </div>
                             </li>
@@ -856,7 +856,7 @@
                                 </form>
                             </li>
                         </ul>
-                    </div>  
+                    </div>
                     <!-- End::header-element -->
 
                     <!-- Start::header-element -->
@@ -1488,7 +1488,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content border-0">
                     <div class="modal-body mx-auto text-center p-5">
-                        <h6>Bumper Pik Voice call</h6>
+                        <h6>BumperPik Voice call</h6>
                         <img src="{{ asset('assets/images/faces/6.jpg') }}" class="rounded-circle user-img-circle h-8 w-8 mt-4 mb-3" alt="img">
                         <h5 class="mb-1 fw-medium">Daneil Scott</h5>
                         <h6 class="loading">Calling...</h6>
@@ -1794,7 +1794,7 @@
         <!-- Footer Start -->
         <footer class="footer mt-auto py-3 bg-white text-center">
             <div class="container">
-                <span class="text-muted"> Copyright © 
+                <span class="text-muted"> Copyright ©
                     <span id="year"></span>
                     <a href="javascript:void(0);" class="text-dark fw-semibold">Bumper Pik</a>.
                 </span>
@@ -1805,7 +1805,7 @@
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
-    
+
     <!-- Scroll To Top -->
     <div class="scrollToTop">
         <span class="arrow"><i class="las la-angle-double-up"></i></span>
@@ -1835,8 +1835,8 @@
     <!-- Color Picker JS -->
     <script src="{{ asset('assets/libs/@simonwep/pickr/pickr.es5.min.js') }}"></script>
 
-    @yield('script')    
-    
+    @yield('script')
+
     <!-- Custom-Switcher JS -->
     {{-- <script src="{{ asset('assets/js/custom-switcher.min.js') }}"></script> --}}
     <!-- Custom JS -->
