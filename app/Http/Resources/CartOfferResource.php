@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
+use DB;
 
 class CartOfferResource extends JsonResource
 {
@@ -15,7 +16,10 @@ class CartOfferResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        dd( \App\Models\CartPromotion::where('promotion_id',  $this->promotion->id)->where('status', 1)->count());
+        DB::enableQueryLog();
+        $dd = \App\Models\CartPromotion::where('promotion_id',  $this->promotion->id)->where('status', 1)->count();
+        dd(DB::getQueryLog());
+
         return [
             'id' => $this->id,
             'customer_id' => $this->customer_id,
