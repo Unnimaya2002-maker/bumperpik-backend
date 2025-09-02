@@ -17,9 +17,12 @@ class CartOfferResource extends JsonResource
     public function toArray(Request $request): array
     {
         DB::enableQueryLog();
-        dd((int)$this->quantity);
-        $dd = \App\Models\CartPromotion::where('promotion_id',  $this->promotion->id)->where('status', 1)->count();
-        dd(DB::getQueryLog());
+        if((int)$this->promotion->id != 22){
+            dd((int)$this->quantity);
+            $dd = \App\Models\CartPromotion::where('promotion_id',  $this->promotion->id)->where('status', 1)->count();
+            dd(DB::getQueryLog());
+        }
+
 
         return [
             'id' => $this->id,
