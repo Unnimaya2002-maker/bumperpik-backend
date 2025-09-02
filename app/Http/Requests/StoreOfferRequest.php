@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Promotion;
+use Illuminate\Support\Arr;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -73,6 +74,25 @@ class StoreOfferRequest extends FormRequest
 
                 if ($currentOffers >= (int) $limit) {
                     $validator->errors()->add('offer_limit', 'You have reached your offer upload limit.');
+                }
+            }
+
+            $files = Arr::wrap($this->file('media'));
+            foreach ($files as $i => $file) {
+                if ($file && !$file->isValid()) {
+                    $code = $file->getError();
+                    $map = [
+                        UPLOAD_ERR_INI_SIZE   => 'File exceeds upload_max_filesize ('.ini_get('upload_max_filesize').').',
+                        UPLOAD_ERR_FORM_SIZE  => 'File exceeds MAX_FILE_SIZE set in the form.',
+                        UPLOAD_ERR_PARTIAL    => 'File was only partially uploaded (network issue).',
+                        UPLOAD_ERR_NO_FILE    => 'No file was uploaded.',
+                        UPLOAD_ERR_NO_TMP_DIR => 'Missing temporary folder on server.',
+                        UPLOAD_ERR_CANT_WRITE => 'Failed to write file to disk (permissions).',
+                        UPLOAD_ERR_EXTENSION  => 'A PHP extension stopped the upload.',
+                    ];
+                    $msg = $map[$code] ?? ('Unknown upload error (code '.$code.').');
+
+                    $validator->errors()->add("media.$i", $msg);
                 }
             }
         });
