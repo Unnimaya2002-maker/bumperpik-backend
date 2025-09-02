@@ -15,14 +15,13 @@ class OfferDetailsResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        echo "hii";
         $isExpired = $this->end_date && \Carbon\Carbon::parse($this->end_date)->isPast();
 
         $now = \Carbon\Carbon::now();
         $startDate = \Carbon\Carbon::parse($this->start_date);
         $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date) : null;
         $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
-        dd(\App\Models\CartPromotion::where('promotion_id', $this->id)->where('status', 1)->count());
+
         $data = [
             'id' => $this->id,
             'vendor_id' => $this->vendor_id,
@@ -46,7 +45,7 @@ class OfferDetailsResource extends JsonResource
             'average_rating' => $this->average_rating,
             'approval' => $this->approval,
             //'quantity' => (int)$this->quantity,
-            'quantity' => max(0, (int)$this->quantity - \App\Models\CartPromotion::where('promotion_id', $this->id)->where('status', 1)->count()),
+            'quantity' => max(0, (int)$this->quantity - \App\Models\CartPromotion::where('promotion_id',  $this->promotion->id)->where('status', 1)->count()),
             'is_unlimited' => $this->is_unlimited,
             'expire' => $isExpired,
             'status' => $isActive ? 'active' : 'inactive',
