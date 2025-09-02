@@ -15,6 +15,7 @@ class CartOfferResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        dd(\App\Models\CartPromotion::where('promotion_id', $this->id)->where('status', 1)->count());
         return [
             'id' => $this->id,
             'customer_id' => $this->customer_id,
