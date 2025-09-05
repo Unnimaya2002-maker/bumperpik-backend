@@ -25,7 +25,7 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('da
 
 Route::middleware('auth')->group(function () {
 
-    // Banner
+    // Broadcasts
     Route::get('/broadcasts', [BroadcastController::class, 'index'])->name('broadcasts.index')->middleware('can:broadcast list');
     Route::get('/broadcasts/create', [BroadcastController::class, 'create'])->name('broadcasts.create')->middleware('can:broadcast create');
     Route::post('/broadcasts', [BroadcastController::class, 'store'])->name('broadcasts.store')->middleware('can:broadcast create');
@@ -76,15 +76,17 @@ Route::middleware('auth')->group(function () {
     Route::put('/faqs/{faq}', [FaqController::class, 'update'])->name('faqs.update')->middleware('can:faq edit');
     Route::delete('/faqs/{faq}', [FaqController::class, 'destroy'])->name('faqs.destroy')->middleware('can:faq delete');
 
-    //Events
+    //Ads
     Route::get('/ads', [AdController::class, 'index'])->name('ads.index')->middleware('can:ad list');
     Route::delete('/ads/{adsPackage}', [AdController::class, 'destroy'])->name('ads.destroy')->middleware('can:ad delete');
     Route::post('/ads/approval-update', [AdController::class, 'approvalUpdate'])->name('ads.approval-update')->middleware('can:ad edit');
+    Route::post('/ads/status-update', [AdController::class, 'statusUpdate'])->name('ads.status-update')->middleware('can:ad edit');
 
     //Events
     Route::get('/events', [EventController::class, 'index'])->name('events.index')->middleware('can:event list');
     Route::delete('/events/{adsPackage}', [EventController::class, 'destroy'])->name('events.destroy')->middleware('can:event delete');
     Route::post('/events/approval-update', [EventController::class, 'approvalUpdate'])->name('events.approval-update')->middleware('can:event edit');
+    Route::post('/events/status-update', [EventController::class, 'statusUpdate'])->name('events.status-update')->middleware('can:event edit');
 
     // Subscription
     Route::get('/subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index')->middleware('can:subscription list');

@@ -34,6 +34,7 @@ class UpdateEventRequest extends FormRequest
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'address' => 'required|string|max:255',
+            'city' => 'required|string|max:255',
             'facebook_link' => 'nullable',
             'instagram_link' => 'nullable',
             'youtube_link' => 'nullable',

@@ -59,10 +59,12 @@
                                         <th>Client</th>
                                         <th>Title</th>
                                         <th>Address</th>
+                                        <th>City</th>
                                         <th>Start Date</th>
                                         <th>End Date</th>
                                         @can('event edit')
                                             <th>Approval</th>
+                                            <th>Is Block</th>
                                         @endcan
                                         <th>Actions</th>
                                     </tr>
@@ -73,6 +75,7 @@
                                             <td>{{ optional($event->vendor)->establishment_name }}</td>
                                             <td>{{ $event->title }}</td>
                                             <td>{{ $event->address }}</td>
+                                            <td>{{ $event->city }}</td>
                                             <td>{{ Carbon\Carbon::parse($event->start_date)->format("d-m-Y") }}</td>
                                             <td>{{ Carbon\Carbon::parse($event->end_date)->format("d-m-Y") }}</td>
                                             @can('event edit')
@@ -109,6 +112,17 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                </td>
+                                                <td>
+                                                    <form method="POST" action="{{ route('events.status-update') }}">
+                                                        @csrf
+                                                        <input type="hidden" name="event_id" value="{{ $event->id }}">
+                                                        <div class="form-check form-check-md form-switch">
+                                                            <input class="form-check-input" type="checkbox" name="is_blocked"
+                                                                role="switch" {{ $event->is_blocked ? 'checked' : '' }}
+                                                                onchange="this.form.submit()">
+                                                        </div>
+                                                    </form>
                                                 </td>
                                             @endcan
                                             <td>
@@ -157,16 +171,16 @@
                                                                                     <td scope="col">{{ $event->address }}</td>
                                                                                 </tr>
                                                                                 <tr>
+                                                                                    <th scope="col">City</th>
+                                                                                    <td scope="col">{{ $event->city }}</td>
+                                                                                </tr>
+                                                                                <tr>
                                                                                     <th scope="col">Facebook Link</th>
                                                                                     <td scope="col">{{ $event->facebook_link }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">YouTube Link</th>
                                                                                     <td scope="col">{{ $event->youtube_link }}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <th scope="col">Address</th>
-                                                                                    <td scope="col">{{ $event->address }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Start Date</th>
@@ -186,7 +200,11 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Approval</th>
-                                                                                    <td scope="col"><span class="badge {{ $event->approval == 'Pending' ? 'bg-info-transparent' : ($event->approval == 'Accepted' ? 'bg-success-transparent' : 'bg-danger-transparent') }}">{{ $event->approval }}</span></td>
+                                                                                    <td scope="col"><span class="badge {{ $event->approval == 'pending' ? 'bg-info-transparent' : ($event->approval == 'approved' ? 'bg-success-transparent' : 'bg-danger-transparent') }}">{{ $event->approval }}</span></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th scope="col">Is Block</th>
+                                                                                    <td scope="col"><span class="badge {{ $event->is_blocked === 1 ? 'bg-danger-transparent' : 'bg-success-transparent' }}">{{ $event->is_blocked === 1 ? 'Yes' : 'No' }}</span></td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </table>

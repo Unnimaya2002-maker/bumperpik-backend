@@ -21,6 +21,7 @@ class VendorRegisterResource extends JsonResource
             'brand_name' => $this->brand_name,
             'phone_number' => $this->phone_number,
             'email' => $this->email,
+            'dob' => $this->dob,
             'category' => [
                         'id' => $this->category->id ?? null,
                         'name' => $this->category->name ?? null,

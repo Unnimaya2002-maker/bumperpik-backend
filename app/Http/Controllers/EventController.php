@@ -73,4 +73,19 @@ class EventController extends Controller
 
         return back()->with('success', 'Offer approval updated successfully!');
     }
+
+    public function statusUpdate(Request $request)
+    {
+        $event = Event::findOrFail($request->event_id);
+        $event->is_blocked = $request->is_blocked ? 1 : 0;
+        $event->save();
+
+        if ($request->is_blocked === 0) {
+            Helper::sendMasterNotification($event->vendor, 'event_block');
+        } else {
+            Helper::sendMasterNotification($event->vendor, 'event_unblock');
+        }
+
+        return back()->with('success', 'Event status updated successfully.');
+    }
 }

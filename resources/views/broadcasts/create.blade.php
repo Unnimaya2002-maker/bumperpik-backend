@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('links')
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -75,6 +76,44 @@
                                     </select>
                                 </div>
 
+                                <div class="col-sm-12 mt-3 d-none" id="vendorWrap">
+                                    <label class="form-label">Select Vendors</label>
+                                    <select class="form-control js-multi" id="vendorSelect" name="recipients[]" multiple>
+                                        @php $oldRecipients = collect(old('recipients', []))->map(fn($v) => (string) $v)->toArray(); @endphp
+                                        @foreach ($vendors as $vendor)
+                                            <option value="{{ $vendor->id }}" @if(in_array((string) $vendor->id, $oldRecipients)) selected @endif>
+                                                {{ $vendor->establishment_name ?? $vendor->name ?? 'Vendor #' . $vendor->id }}
+                                                @if($vendor->phone_number) • {{ $vendor->phone_number }} @endif
+                                                @if($vendor->email) • {{ $vendor->email }} @endif
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <div class="form-check mt-2">
+                                        <input class="form-check-input" type="checkbox" id="allVendors" name="all_vendors"
+                                            value="1" {{ old('all_vendors') ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="allVendors">Send to all Vendors</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 mt-3 d-none" id="customerWrap">
+                                    <label class="form-label">Select Customers</label>
+                                    <select class="form-control js-multi" id="customerSelect" name="recipients[]" multiple>
+                                        @php $oldRecipients = collect(old('recipients', []))->map(fn($v) => (string) $v)->toArray(); @endphp
+                                        @foreach ($customers as $customer)
+                                            <option value="{{ $customer->id }}" @if(in_array((string) $customer->id, $oldRecipients)) selected @endif>
+                                                {{ $customer->name ?? 'Customer #' . $customer->id }}
+                                                @if($customer->phone_number) • {{ $customer->phone_number }} @endif
+                                                @if($customer->email) • {{ $customer->email }} @endif
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <div class="form-check mt-2">
+                                        <input class="form-check-input" type="checkbox" id="allCustomers"
+                                            name="all_customers" value="1" {{ old('all_customers') ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="allCustomers">Send to all Customers</label>
+                                    </div>
+                                </div>
+
                                 <!-- Message -->
                                 <div class="col-12 mt-3">
                                     <label for="message" class="form-label">Message</label>
@@ -99,4 +138,61 @@
 @endsection
 
 @section('custom-js')
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        (function () {
+            const $type = $('#type');
+            const $vendorWrap = $('#vendorWrap');
+            const $customerWrap = $('#customerWrap');
+            const $vendorSelect = $('#vendorSelect');
+            const $customerSelect = $('#customerSelect');
+            const $allVendors = $('#allVendors');
+            const $allCustomers = $('#allCustomers');
+
+            function toggleRecipients() {
+                const val = $type.val();
+                if (val === 'App\\Models\\Vendor') {
+                    $vendorWrap.removeClass('d-none');
+                    $customerWrap.addClass('d-none');
+                } else if (val === 'App\\Models\\Customer') {
+                    $customerWrap.removeClass('d-none');
+                    $vendorWrap.addClass('d-none');
+                } else {
+                    $vendorWrap.addClass('d-none');
+                    $customerWrap.addClass('d-none');
+                }
+            }
+
+            function toggleVendorSelect() {
+                if ($allVendors.is(':checked')) {
+                    $vendorSelect.prop('disabled', true).val(null).trigger('change');
+                } else {
+                    $vendorSelect.prop('disabled', false);
+                }
+            }
+
+            function toggleCustomerSelect() {
+                if ($allCustomers.is(':checked')) {
+                    $customerSelect.prop('disabled', true).val(null).trigger('change');
+                } else {
+                    $customerSelect.prop('disabled', false);
+                }
+            }
+
+            $('.js-multi').select2({
+                placeholder: 'Select recipients...',
+                allowClear: true,
+                width: '100%'
+            });
+
+            $type.on('change', toggleRecipients);
+            $allVendors.on('change', toggleVendorSelect);
+            $allCustomers.on('change', toggleCustomerSelect);
+
+            // init
+            toggleRecipients();
+            toggleVendorSelect();
+            toggleCustomerSelect();
+        })();
+    </script>
 @endsection

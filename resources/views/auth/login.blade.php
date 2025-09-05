@@ -50,13 +50,12 @@
                         <div class="row">
                             <div class="col-md-10 col-lg-10 col-xl-9 mx-auto">
                                 <div class="card-sigin">
-                                    <div class="mb-5 d-flex">
+                                    <div class="d-flex">
                                         <a href="{{ url('/') }}" class="header-logo fs-3 fw-bold">
                                             <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}"
-                                            class="desktop-logo ht-40" alt="logo">
+                                            class="desktop-logo ht-40" alt="logo" style="height: 10rem !important;">
                                             <img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}"
                                             class="desktop-white ht-40" alt="logo">
-                                            Bumper Pik
                                         </a>
                                     </div>
                                     <div class="card-sigin">

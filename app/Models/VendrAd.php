@@ -14,6 +14,7 @@ class VendrAd extends Model
         'banner_image',
         'start_date',
         'end_date',
+        'is_blocked',
     ];
 
     /**

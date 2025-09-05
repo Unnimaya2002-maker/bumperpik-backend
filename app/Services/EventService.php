@@ -14,7 +14,7 @@ class EventService
 
     public function approvedAll()
     {
-        return Event::where('approval', 'approved')->latest()->get();
+        return Event::where('approval', 'approved')->where('is_blocked', 0)->latest()->get();
     }
 
     public function getAllVendorSpecific()

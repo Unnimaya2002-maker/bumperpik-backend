@@ -23,6 +23,7 @@ class VendorProfileResource extends JsonResource
             'name' => $this->name,
             'phone_number' => $this->phone_number,
             'email' => $this->email,
+            'dob' => $this->dob,
             'category' => optional($this->category)->name,
             'establishment_name' => $this->establishment_name,
             'brand_name' => $this->brand_name,

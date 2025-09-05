@@ -28,6 +28,7 @@ class VendorLoginResource extends JsonResource
                 'brand_name' => $this->brand_name,
                 'phone_number' => $this->phone_number,
                 'email' => $this->email,
+                'dob' => $this->dob,
                 'latitude' => $this->latitude,
                 'longitude' => $this->longitude,
                 'category' => [

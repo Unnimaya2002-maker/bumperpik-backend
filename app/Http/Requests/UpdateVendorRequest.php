@@ -24,7 +24,8 @@ class UpdateVendorRequest extends FormRequest
      */
     public function rules(): array
     {
-        $vendorId = auth('vendor')->user()->id;
+        $vendor   = auth('vendor')->user();
+        $vendorId = $vendor->id;
 
         return [
             'image' => 'nullable|file|mimes:jpg,jpeg,png|max:30720',
@@ -40,6 +41,20 @@ class UpdateVendorRequest extends FormRequest
                 'string',
                 'max:20',
                 Rule::unique('vendors', 'phone_number')->ignore($vendorId),
+            ],
+            'dob' => [
+                'required',
+                'date',
+                function ($attribute, $value, $fail) use ($vendor) {
+                    if ($vendor && $vendor->created_at) {
+                        $dob = \Carbon\Carbon::parse($value);
+                        $created = \Carbon\Carbon::parse($vendor->created_at);
+
+                        if ($dob->gte($created)) {
+                            $fail('The date of birth must be before the vendor creation date.');
+                        }
+                    }
+                },
             ],
             'establishment_name' => 'required|string|max:255',
             'brand_name'         => 'required|string|max:255',

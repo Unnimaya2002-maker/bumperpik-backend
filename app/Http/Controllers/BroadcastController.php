@@ -26,7 +26,9 @@ class BroadcastController extends Controller
      */
     public function create()
     {
-        return view('broadcasts.create');
+        $customers = Customer::where('status', 1)->get();
+        $vendors = Vendor::where('status', 1)->get();
+        return view('broadcasts.create', compact('customers', 'vendors'));
     }
 
     /**
@@ -35,21 +37,40 @@ class BroadcastController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'title'   => 'required|string|max:255',
+            'title' => 'required|string|max:255',
             'message' => 'required|string',
-            'type'    => 'required|in:App\Models\Vendor,App\Models\Customer',
+            'type' => 'required|in:App\Models\Vendor,App\Models\Customer',
+            'all_vendors' => 'nullable|boolean',
+            'all_customers' => 'nullable|boolean',
+            'recipients' => 'nullable|array',
+            'recipients.*' => 'integer',
         ]);
+
+        $sendAll = false;
+        if ($request->type === 'App\Models\Vendor') {
+            $sendAll = $request->boolean('all_vendors');
+        } elseif ($request->type === 'App\Models\Customer') {
+            $sendAll = $request->boolean('all_customers');
+        }
+
+        if (!$sendAll && empty($request->recipients)) {
+            return back()
+                ->withErrors(['recipients' => 'Please select at least one recipient or choose “Send to all”.'])
+                ->withInput();
+        }
 
         $broadcast = Broadcast::create($request->only('title', 'message', 'type'));
 
         $model = $request->type;
-        $recipients = $model::whereNotNull('device_token')->get();
+
+        $recipients = $sendAll
+            ? $model::query()->get()
+            : $model::query()->whereKey($request->recipients)->get();
 
         $fcmService = app(\App\Services\FCMNotificationService::class);
 
         foreach ($recipients as $notifiable) {
             $fcmResult = null;
-
             if (!empty($notifiable->device_token)) {
                 $fcmResult = $fcmService->sendToDevice(
                     $notifiable->device_token,
@@ -67,6 +88,6 @@ class BroadcastController extends Controller
             );
         }
 
-        return redirect()->back()->with('success', 'Broadcast sent and notifications delivered successfully.');
+        return redirect()->route('broadcasts.index')->with('success', 'Broadcast sent and notifications delivered successfully.');
     }
 }

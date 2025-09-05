@@ -61,6 +61,9 @@
                                         <th>Subscription</th>
                                         <th>Start Date</th>
                                         <th>End Date</th>
+                                        @can('ad edit')
+                                            <th>Is Block</th>
+                                        @endcan
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -74,6 +77,19 @@
                                             <td>{{ $ad->vendor->activeAdsSubscription->adsPackage->name ?? '' }}</td>
                                             <td>{{ Carbon\Carbon::parse($ad->start_date)->format("d-m-Y") }}</td>
                                             <td>{{ Carbon\Carbon::parse($ad->end_date)->format("d-m-Y") }}</td>
+                                            @can('ad edit')
+                                                <td>
+                                                    <form method="POST" action="{{ route('ads.status-update') }}">
+                                                        @csrf
+                                                        <input type="hidden" name="ad_id" value="{{ $ad->id }}">
+                                                        <div class="form-check form-check-md form-switch">
+                                                            <input class="form-check-input" type="checkbox" name="is_blocked"
+                                                                role="switch" {{ $ad->is_blocked ? 'checked' : '' }}
+                                                                onchange="this.form.submit()">
+                                                        </div>
+                                                    </form>
+                                                </td>
+                                            @endcan
                                             <td>
                                                 @can('ad view')
                                                     <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
@@ -125,6 +141,10 @@
                                                                                 <tr>
                                                                                     <th scope="col">End Date</th>
                                                                                     <td scope="col">{{ Carbon\Carbon::parse($ad->end_date)->format("d-m-Y") }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th scope="col">Is Block</th>
+                                                                                    <td scope="col"><span class="badge {{ $ad->is_blocked === 1 ? 'bg-danger-transparent' : 'bg-success-transparent' }}">{{ $ad->is_blocked === 1 ? 'Yes' : 'No' }}</span></td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </table>

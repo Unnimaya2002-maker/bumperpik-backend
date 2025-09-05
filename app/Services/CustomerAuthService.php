@@ -77,17 +77,27 @@ class CustomerAuthService
 
     public function resendOtp(string $phone): array
     {
-        if (cache()->has("otp_{$phone}")) {
+        Cache::forget("otp_{$phone}");
+
+        $otp = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+        Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
+
+        $message = "Your OTP is {$otp}. Use this to verify your mobile number on Bumperpick.";
+        $routeType = 1;
+        $tid = '1707175550833216358';
+
+        $sms = app(SmsService::class);
+        $result = $sms->send($phone, $message, $routeType, $tid);
+
+        if (!($result['ok'] ?? false)) {
             return [
                 'success' => false,
-                'message' => 'OTP is still valid. Please wait for it to expire.',
+                'code' => 502,
+                'message' => $result['error_message'] ?? 'Failed to resend OTP. Please try again.',
+                'provider_code' => $result['error_code'] ?? null,
+                'provider_http' => $result['status'] ?? null,
             ];
         }
-
-        Customer::firstOrCreate(['phone_number' => $phone]);
-
-        $otp = '1234'; // static again for now
-        cache()->put("otp_{$phone}", $otp, now()->addMinutes(5));
 
         return [
             'success' => true,

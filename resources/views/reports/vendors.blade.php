@@ -30,7 +30,7 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <form method="GET" class="row gx-3 gy-2 align-items-end mt-0">
+                        <form method="GET" class="row gx-3 gy-2 align-items-end mt-0 mb-3">
                             <div class="col-sm-3">
                                 <label for="start_date">Start Date</label>
                                 <input type="date" class="form-control" id="start_date" name="start_date" 
@@ -55,6 +55,17 @@
                                 <button type="submit" class="btn btn-primary">Filter</button>
                             </div>
                         </form>
+
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label for="filterName" class="form-label">Search by Name</label>
+                                <input type="text" id="filterName" class="form-control" placeholder="Type establishment name...">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filterMobile" class="form-label">Search by Mobile</label>
+                                <input type="text" id="filterMobile" class="form-control" placeholder="Type phone number...">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -126,6 +137,32 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <script>
+    // Simple client-side filter (no DataTables)
+    $(function () {
+        function filterTable() {
+            const nameFilter   = $('#filterName').val().toLowerCase();
+            const mobileFilter = $('#filterMobile').val().toLowerCase();
+
+            $('#exportTable tbody tr').each(function () {
+                const name   = $(this).find('td').eq(0).text().toLowerCase();
+                const mobile = $(this).find('td').eq(1).text().toLowerCase();
+
+                const matchName   = name.includes(nameFilter);
+                const matchMobile = mobile.includes(mobileFilter);
+
+                // Show row only if both filters match (if empty, consider as match)
+                if ((nameFilter === '' || matchName) && (mobileFilter === '' || matchMobile)) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        }
+
+        // Bind to input changes
+        $('#filterName, #filterMobile').on('keyup change', filterTable);
+    });
+
     function exportToCSV() {
         let table = document.getElementById("exportTable");
         let rows = table.querySelectorAll("tr");

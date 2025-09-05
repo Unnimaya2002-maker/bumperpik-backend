@@ -32,6 +32,7 @@ class StoreVendorRequest extends FormRequest
                 'max:255',
                 Rule::unique('vendors', 'email')->ignore($this->vendor_id),
             ],
+            'dob' => 'required|date|before:today',
             'category_id' => 'required|exists:categories,id',
             'establishment_address' => 'required|string',
             'outlet_address' => 'required|string',

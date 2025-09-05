@@ -1522,10 +1522,10 @@
             <!-- Start::main-sidebar-header -->
             <div class="main-sidebar-header">
                 <a href="{{ url('/') }}" class="header-logo">
-                    <div class="desktop-logo"><img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumperpick</span></div>
+                    <div class="desktop-logo"><img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" style="height: 4rem !important;" class="mb-2"><span class="ms-1 fs-3 fw-bold"></span></div>
                     <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
-                    <div class="desktop-white"><img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="mb-2"><span class="ms-1 fs-3 fw-bold">Bumperpick</span></div>
-                    <img src="{{ asset('assets/images/brand-logos/toggle-white.png') }}" alt="logo" class="toggle-white">
+                    <div class="desktop-white"><img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" style="height: 4rem !important;" class="mb-2"><span class="ms-1 fs-3 fw-bold"></span></div>
+                    <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-white">
                     {{-- <img src="{{ asset('assets/images/brand-logos/desktop-logo.png') }}" alt="logo" class="desktop-logo">
                     <img src="{{ asset('assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
                     <img src="{{ asset('assets/images/brand-logos/desktop-white.png') }}" alt="logo" class="desktop-white">

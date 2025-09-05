@@ -20,6 +20,8 @@ class Event extends Model
         'instagram_link',
         'youtube_link',
         'event_start_notified',
+        'approval',
+        'is_blocked',
     ];
 
     public function vendor()

@@ -299,6 +299,7 @@ class OfferController extends Controller
         // Fetch all active ads
         $ads = VendrAd::whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now())
+            ->where('is_blocked', 0)
             ->latest()
             ->get();
 

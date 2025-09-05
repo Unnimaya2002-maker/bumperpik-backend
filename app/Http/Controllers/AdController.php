@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Helper;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\VendrAd;
@@ -36,5 +37,20 @@ class AdController extends Controller
 
         $ad->delete();
         return redirect()->back()->with('message', 'Campaign deleted successfully!');
+    }
+
+    public function statusUpdate(Request $request)
+    {
+        $ad = VendrAd::findOrFail($request->ad_id);
+        $ad->is_blocked = $request->is_blocked ? 1 : 0;
+        $ad->save();
+
+        if ($request->is_blocked === 0) {
+            Helper::sendMasterNotification($ad->vendor, 'ad_block');
+        } else {
+            Helper::sendMasterNotification($ad->vendor, 'ad_unblock');
+        }
+
+        return back()->with('success', 'Ad status updated successfully.');
     }
 }

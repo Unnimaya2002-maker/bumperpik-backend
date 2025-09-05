@@ -28,6 +28,7 @@ class EventResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'address' => $this->address,
+            'city' => $this->city,
             'facebook_link' => $this->facebook_link,
             'instagram_link' => $this->instagram_link,
             'youtube_link' => $this->youtube_link,
@@ -37,6 +38,7 @@ class EventResource extends JsonResource
             'end_time' => $this->end_time,
             'approval' => $this->approval,
             'expire' => $isExpired,
+            'is_blocked' => $this->is_blocked,
             'status' => $isActive ? 'active' : 'inactive',
         ];
     }

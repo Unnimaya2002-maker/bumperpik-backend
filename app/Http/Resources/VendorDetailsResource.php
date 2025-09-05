@@ -23,6 +23,7 @@ class VendorDetailsResource extends JsonResource
             'brand_name' => $this->brand_name,
             'phone_number' => $this->phone_number,
             'email' => $this->email,
+            'dob' => $this->dob,
             'category' => optional($this->category)->name,
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
