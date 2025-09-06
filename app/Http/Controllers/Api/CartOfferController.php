@@ -64,6 +64,15 @@ class CartOfferController extends Controller
             ], 422);
         }
 
+        // Check if the offer belongs to the current vendor
+        $promotion = \App\Models\Promotion::findOrFail($offerId);
+        if ($promotion->vendor_id != $vendorId) {
+            return response()->json([
+                'code' => 403,
+                'message' => 'You are not authorized to redeem this offer.',
+            ], 403);
+        }
+
         $customer = Customer::findOrFail($customerId);
 
         // Find all cart offers for this customer and offer
@@ -71,20 +80,18 @@ class CartOfferController extends Controller
             ->where('promotion_id', $offerId)
             ->get();
 
-            // Check if the offer belongs to the current vendor
-            $promotion = \App\Models\Promotion::findOrFail($offerId);
-            if ($promotion->vendor_id != $vendorId) {
-                return response()->json([
-                    'code' => 403,
-                    'message' => 'You are not authorized to redeem this offer.',
-                ], 403);
-            }
-
         if ($cartOffers->isEmpty()) {
             return response()->json([
                 'code' => 404,
                 'message' => 'No cart offers found for this offer and customer.',
             ], 404);
+        }
+
+        if ($cartOffers->contains(fn($offer) => $offer->status == 1)) {
+            return response()->json([
+                'code'    => 409,
+                'message' => 'Cart offer already redeemed.',
+            ], 409);
         }
 
         // Redeem all matching cart offers
