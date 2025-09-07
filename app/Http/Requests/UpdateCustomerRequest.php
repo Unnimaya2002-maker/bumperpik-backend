@@ -40,6 +40,7 @@ class UpdateCustomerRequest extends FormRequest
                 'max:20',
                 Rule::unique('customers', 'phone_number')->ignore($customerId, 'id'),
             ],
+            'dob' => 'nullable|date',
         ];
     }
 
