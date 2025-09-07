@@ -10,8 +10,8 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 class Customer extends Authenticatable implements JWTSubject
 {
     use Notifiable;
-    
-    protected $fillable = ['image','name' , 'phone_number', 'email', 'latitude', 'longitude', 'device_token', 'status'];
+
+    protected $fillable = ['image','name' , 'phone_number', 'email', 'latitude', 'longitude', 'device_token', 'status','dob'];
 
     public function getJWTIdentifier()
     {
@@ -28,7 +28,7 @@ class Customer extends Authenticatable implements JWTSubject
         return $this->hasMany(CartPromotion::class, 'customer_id')->where('type', 'offer');
     }
 
-    
+
     public function cart_offers()
     {
         return $this->hasMany(CartPromotion::class, 'customer_id')
