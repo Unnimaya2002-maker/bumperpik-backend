@@ -8,6 +8,7 @@ use App\Http\Requests\DeleteOfferRequest;
 use App\Http\Resources\CartOfferResource;
 use App\Http\Resources\CategoryResource;
 use App\Http\Resources\OfferDetailsResource;
+use App\Http\Resources\VendorProfileResource;
 use App\Models\CartPromotion;
 use App\Models\Promotion;
 use App\Models\User;
@@ -75,6 +76,27 @@ class OfferController extends Controller
             'code' => 200,
             'message' => 'Offer fetched successfully',
             'data' => new OfferDetailsResource($offer),
+        ]);
+    }
+
+    public function details($id)
+    {
+        $offer = Promotion::with('media', 'vendor')->findOrFail($id);
+
+        if ($offer->vendor_id !== auth('vendor')->id()) {
+            return response()->json([
+                'code' => 403,
+                'message' => 'You are not authorized to view this offer.'
+            ], 403);
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Offer fetched successfully',
+            'data' => [
+                'offer' => new OfferDetailsResource($offer),
+                'vendor' => new VendorProfileResource($offer->vendor)
+            ],
         ]);
     }
 

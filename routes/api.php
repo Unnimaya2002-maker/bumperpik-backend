@@ -99,6 +99,7 @@ Route::prefix('vendor')->group(function () {
             Route::get('/offers', [OfferController::class, 'index']);
             Route::post('/offers-store', [OfferController::class, 'store']);
             Route::get('/offers-show/{id}', [OfferController::class, 'show']);
+            Route::get('/offers-details/{id}', [OfferController::class, 'details']);
             Route::post('/offers-update/{id}', [OfferController::class, 'update']);
             Route::post('/offers-destroy/{id}', [OfferController::class, 'destroy']);
             Route::post('offer-medias/destroy', [OfferController::class, 'deleteMultipleMedia']);
