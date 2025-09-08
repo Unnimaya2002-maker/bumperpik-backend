@@ -23,7 +23,7 @@ class CustomerProfileResource extends JsonResource
             'email' => $this->email,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
-            'dob' => $this->dob, // Optional, will be null if not set
+            'dob' => $this->dob,
         ];
     }
 }
