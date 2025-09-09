@@ -43,11 +43,17 @@
         <tr>
             <td class="no-border" width="70%">
                 <b>TRIOSYS MARKETING SOLUTIONS</b><br>
-                1369/A, Nedumkallil (Ambumattom, Koorali)<br>
+                13/593/A, Neelambari (Anthanattu, Karott)<br>
+                Kidangur P.O, Kottayam-686 572, Kerala<br>
+                Email: triosys@gmail.com<br>
+                Phone: +91 94462 30392 | www.triosys.in<br><br>
+                GSTIN: 32AAXFT6790R1ZV<br>
+                PAN: AAXFT6790R
+                {{-- 1369/A, Nedumkallil (Ambumattom, Koorali)<br>
                 Kidanapam P.O, Kottayam - 686 572, Kerala<br>
                 Email: triosys@gmail.com | www.triosys.in<br>
                 Phone: +91 94464 30082<br>
-                GSTIN: 32AAKFT7090R1ZV | PAN: AAKFT7090R
+                GSTIN: 32AAKFT7090R1ZV | PAN: AAKFT7090R --}}
             </td>
             <td class="no-border right" width="30%">
                 <img src="{{ public_path('assets/images/logo.png') }}" style="width:100px;">
