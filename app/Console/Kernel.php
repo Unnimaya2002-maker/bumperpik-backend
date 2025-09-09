@@ -14,6 +14,7 @@ class Kernel extends ConsoleKernel
     {
         // Run every minute for testing
         $schedule->command('reminders:send')->everyMinute();
+        $schedule->command('auto:approve')->everyMinute();
 
         // In production you can use:
         // $schedule->command('reminders:send')->hourly();

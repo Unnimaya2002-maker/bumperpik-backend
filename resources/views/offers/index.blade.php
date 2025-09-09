@@ -117,6 +117,49 @@
                                                 @can('offer view')
                                                     <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
                                                         type="button" data-bs-toggle="modal"
+                                                        data-bs-target="#offerCartModal-{{ $offer->id }}"><i
+                                                            class="ri-shopping-cart-2-line"></i></a>
+                                                    <div class="modal fade" id="offerCartModal-{{ $offer->id }}" tabindex="-1"
+                                                        aria-labelledby="offerCartModalLabel-{{ $offer->id }}"
+                                                        data-bs-keyboard="false" aria-hidden="true">
+                                                        <!-- Scrollable modal -->
+                                                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h6 class="modal-title"
+                                                                        id="offerCartModalLabel-{{ $offer->id }}">Cart Offer Details
+                                                                    </h6>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                        aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <div class="table-responsive">
+                                                                        <table class="table text-nowrap table-bordered">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>Name</th>
+                                                                                    <th>Contact</th>
+                                                                                    <th>Date of Birth</th>
+                                                                                    <th>Status</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($offer->carts as $cart)
+                                                                                    <tr>
+                                                                                        <td>{{ $cart->customer->name ?? 'N/A' }}</td>
+                                                                                        <td>{{ $cart->customer->phone_number ?? $cart->customer->email ?? 'N/A' }}</td>
+                                                                                        <td>{{ $cart->customer->dob ?? 'N/A' }}</td>
+                                                                                        <td>{!! $cart->status === 1 ? '<i class="ri-checkbox-circle-fill fs-5 text-success"></i>' : '<i class="ri-close-circle-fill fs-5 text-danger"></i>' !!}</td>
+                                                                                @endforeach
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
+                                                        type="button" data-bs-toggle="modal"
                                                         data-bs-target="#offerViewModal-{{ $offer->id }}"><i
                                                             class="ri-eye-line"></i></a>
                                                     <div class="modal fade" id="offerViewModal-{{ $offer->id }}" tabindex="-1"

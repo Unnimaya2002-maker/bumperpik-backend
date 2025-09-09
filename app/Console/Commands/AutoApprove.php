@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Carbon\Carbon;
+use App\Models\Event;
+use App\Models\Promotion;
+use Illuminate\Console\Command;
+
+class AutoApprove extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'auto:approve';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Auto approve vendor offers (after 15 mins) and events (after 15 mins)';
+
+    /**
+     * Execute the console command.
+     */
+    public function handle()
+    {
+        $cutoff = Carbon::now()->subMinutes(15);
+
+        /**
+         * Auto-approve Offers
+         */
+
+        $offers = Promotion::where('approval', 'Pending')
+            ->where('type', 'offer')
+            ->where('created_at', '<=', $cutoff)
+            ->get();
+
+        foreach ($offers as $offer) {
+            $offer->update(['approval' => 'Accepted']);
+        }
+
+        $this->info($offers->count().' offers auto-approved.');
+
+        /**
+         * Auto-approve Events
+         */
+
+        $events = Event::where('approval', 'pending')
+            ->where('created_at', '<=', $cutoff)
+            ->get();
+
+        foreach ($events as $event) {
+            $event->update(['approval' => 'approved']);
+        }
+
+        $this->info($events->count().' events auto-approved.');
+    }
+}
