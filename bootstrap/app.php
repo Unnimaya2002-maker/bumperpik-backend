@@ -7,7 +7,6 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Console\Scheduling\Schedule;
-use Throwable;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
