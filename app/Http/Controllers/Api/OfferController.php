@@ -226,7 +226,6 @@ class OfferController extends Controller
 
     public function customeroffers(CustomerOfferRequest $request)
     {
-
         $customer = auth()->user();
         DB::enableQueryLog(); // Enable query logging for debugging
 
@@ -238,7 +237,7 @@ class OfferController extends Controller
         $categoryId = $validated['category_id'] ?? null;
         $customerLat = $customer->latitude;
         $customerLng = $customer->longitude;
-        $categoryIds = $validated['category_id'] ?? []; // Accepts array or single value
+        $categoryIds = $validated['category_id'] ?? [];
         if (!is_array($categoryIds)) {
             $categoryIds = [$categoryIds];
         }

@@ -11,7 +11,13 @@ class CartOfferService
 {
     public function getAllAvailOffers()
     {
-        return CartPromotion::where('status', 0)->where('customer_id', auth('customer')->id())->latest()->get();
+        return CartPromotion::where('status', 0)
+            ->where('customer_id', auth('customer')->id())
+            ->whereHas('promotion', function ($query) {
+                $query->where('type', 'offer');
+            })
+            ->latest()
+            ->get();
     }
 
     public function getAllRedeemOffers($offerId = null, $customerId = null)

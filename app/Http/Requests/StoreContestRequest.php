@@ -24,16 +24,15 @@ class StoreContestRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'vendor_id' => 'required|exists:vendors,id',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'no_of_participants' => 'required|integer|min:1',
             'winner_price_1st' => 'required|integer|min:1',
-            'winner_price_2nd' => 'required|numeric|min:1',
+            'winner_price_2nd' => 'required|integer|min:1',
             'winner_price_3rd' => 'required|integer|min:1',
             'select_winner' => 'nullable|max:255',
             'start_date' => 'required|date',
-            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'end_date' => 'nullable|date|date_format:d-m-Y|after_or_equal:start_date',
             'terms' => 'required|string',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:30720',
         ];

@@ -3,31 +3,34 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\DeleteContestRequest;
 use App\Http\Requests\StoreContestRequest;
+use App\Http\Requests\UpdateContestRequest;
 use App\Http\Resources\ContestResource;
 use App\Models\Promotion;
 use App\Models\User;
 use App\Notifications\VendorContestModified;
+use App\Notifications\VendorOfferModified;
 use App\Services\ContestService;
 use Illuminate\Http\Request;
 
 class ContestController extends Controller
 {
-    protected $scratchCardService;
+    protected $contestService;
 
-    public function __construct(ContestService $scratchCardService)
+    public function __construct(ContestService $contestService)
     {
-        $this->scratchCardService = $scratchCardService;
+        $this->contestService = $contestService;
     }
 
     public function index()
     {
-        $scratch_cards = $this->scratchCardService->getAll();
+        $contests = $this->contestService->getAll();
 
         return response()->json([
             'code' => 200,
             'message' => 'Contests fetched successfully!',
-            'data' => ContestResource::collection($scratch_cards),
+            'data' => ContestResource::collection($contests),
         ]);
     }
 
@@ -35,31 +38,77 @@ class ContestController extends Controller
     {
         $data = $request->validated();
 
-        $scratch_card = $this->scratchCardService->create($data, $request->file('media') ?? []);
+        $contest = $this->contestService->create($data, $request->file('media') ?? []);
 
         return response()->json([
             'code' => 201,
             'message' => 'Contest created successfully!',
-            'data' => new ContestResource($scratch_card),
+            'data' => new ContestResource($contest),
         ], 201);
     }
 
-    public function update(StoreContestRequest $request, $id)
+    public function show($id)
     {
-        $scratch_card = Promotion::with('media')->findOrFail($id);
+        $offer = Promotion::with('media')->findOrFail($id);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Contest fetched successfully',
+            'data' => new ContestResource($offer),
+        ]);
+    }
+
+    public function update(UpdateContestRequest $request, $id)
+    {
+        $contest = Promotion::with('media')->findOrFail($id);
 
         $data = $request->validated();
 
-        $scratch_card = $this->scratchCardService->update($scratch_card, $data, $request->file('media') ?? []);
+        $contest = $this->contestService->update($contest, $data, $request->file('media') ?? []);
 
-        User::role('admin')->get()->each(function ($admin) use ($scratch_card) {
-            $admin->notify(new VendorContestModified($scratch_card, 'edited'));
+        User::role('admin')->get()->each(function ($admin) use ($contest) {
+            $admin->notify(new VendorContestModified($contest, 'edited'));
         });
 
         return response()->json([
             'code' => 200,
             'message' => 'Contest updated successfully!',
-            'data' => new ContestResource($scratch_card),
+            'data' => new ContestResource($contest),
+        ]);
+    }
+
+    public function destroy(DeleteContestRequest $request, $id)
+    {
+        $contest = Promotion::with('media')->findOrFail($id);
+
+        $this->contestService->softDelete($contest, $request->validated()['deleted_reason']);
+
+        // Notify admins
+        User::role('admin')->get()->each(function ($admin) use ($contest) {
+            $admin->notify(new VendorOfferModified($contest, 'deleted'));
+        });
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Contest soft-deleted successfully with reason.',
+        ]);
+    }
+
+    public function customercontests()
+    {
+        $contests = Promotion::with(['media', 'vendor'])
+            ->where('type', 'contest')
+            ->where('approval', 'Accepted')
+            ->whereDate('start_date', '<=', now())
+            ->where(function ($query) {
+                $query->whereDate('end_date', '>=', now())
+                    ->orWhereNull('end_date');
+            })->get();
+        
+        return response()->json([
+            'code' => 200,
+            'message' => 'Contests fetched successfully!',
+            'data' => ContestResource::collection($contests),
         ]);
     }
 }

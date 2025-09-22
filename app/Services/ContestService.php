@@ -20,13 +20,14 @@ class ContestService
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $data['end_date'])->format('Y-m-d')
             : null;
 
+        $data['vendor_id'] = auth('vendor')->id();
         $data['type'] = 'contest';
 
         $contest = Promotion::create($data);
 
         foreach ($mediaFiles as $file) {
             $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
-            $path = Storage::disk('s3')->putFile('offers/media', $file);
+            $path = Storage::disk('s3')->putFile('contests/media', $file);
 
             PromotionMedia::create([
                 'promotion_id' => $contest->id,
@@ -70,5 +71,11 @@ class ContestService
         // }
 
         return $contest->fresh()->load('media');
+    }
+
+    public function softDelete(Promotion $contest, string $reason): void
+    {
+        $contest->update(['deleted_reason' => $reason]);
+        $contest->delete();
     }
 }

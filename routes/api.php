@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AdsPackageController;
 use App\Http\Controllers\Api\BannerController;
 use App\Http\Controllers\Api\CampaignController;
 use App\Http\Controllers\Api\CampaignRegisterController;
+use App\Http\Controllers\Api\CartContestController;
 use App\Http\Controllers\Api\CartOfferController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
@@ -193,5 +194,12 @@ Route::prefix('customer')->group(function () {
         Route::post('/cart-offers/create', [CartOfferController::class, 'create']);
         Route::get('/cart-offers/delete/{id}', [CartOfferController::class, 'delete']);
 
+        Route::get('/contests', [ContestController::class, 'customercontests']);
+        Route::get('/contests/{id}', [ContestController::class, 'show']);
+
+        // Register Contest
+        Route::get('/register-contests', [CartContestController::class, 'index']);
+        Route::post('/register-contests/create', [CartContestController::class, 'create']);
+        Route::get('/register-contests/delete/{id}', [CartContestController::class, 'delete']);
     });
 });
