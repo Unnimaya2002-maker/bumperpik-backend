@@ -30,10 +30,6 @@ class UpdateContestRequest extends FormRequest
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'no_of_participants' => 'required|integer|min:1',
-            'winner_price_1st' => 'required|integer|min:1',
-            'winner_price_2nd' => 'required|numeric|min:1',
-            'winner_price_3rd' => 'required|integer|min:1',
-            'select_winner' => 'nullable|max:255',
             'start_date' => 'required|date',
             'end_date' => [
                 'nullable',

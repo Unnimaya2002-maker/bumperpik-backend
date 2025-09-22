@@ -32,7 +32,6 @@ class CartContestController extends Controller
 
     public function create(StoreCartContestRequest $request)
     {
-
         $avail_contests = $this->cartContestService->create($request->validated());
 
         Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_registered');
