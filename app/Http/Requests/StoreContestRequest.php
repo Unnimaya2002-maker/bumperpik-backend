@@ -29,7 +29,7 @@ class StoreContestRequest extends FormRequest
             'no_of_participants' => 'required|integer|min:1',
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|date_format:d-m-Y|after_or_equal:start_date',
-            'terms' => 'required|string',
+            'terms' => 'nullable|string',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:30720',
         ];
     }

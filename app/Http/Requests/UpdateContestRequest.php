@@ -42,7 +42,7 @@ class UpdateContestRequest extends FormRequest
                     }
                 }
             ],
-            'terms' => 'required|string',
+            'terms' => 'nullable|string',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:30720',
         ];
     }
