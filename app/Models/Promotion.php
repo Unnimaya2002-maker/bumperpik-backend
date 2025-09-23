@@ -38,6 +38,7 @@ class Promotion extends Model
         'approval',
         'rejection_reason',
         'quantity',
+        'is_required_file',
         'is_unlimited',
         'expiry_notified',
         'deleted_at',
@@ -68,6 +69,16 @@ class Promotion extends Model
     public function reviews()
     {
         return $this->hasMany(PromotionReview::class);
+    }
+
+    public function submissions()
+    {
+        return $this->hasMany(PromotionSubmission::class);
+    }
+
+    public function registrations()
+    {
+        return $this->hasMany(PromotionRegistration::class);
     }
 
     public function getAverageRatingAttribute()

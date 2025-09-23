@@ -33,7 +33,9 @@ class ContestResource extends JsonResource
             'end_date' => $this->end_date,
             'approval' => $this->approval,
             'expire' => $isExpired,
+            'is_required_file' => $this->is_required_file,
             'status' => $isActive ? 'active' : 'inactive',
+            'is_participate' => $isActive ? 1 : 0,
             'media' => $this->media->map(function ($item) {
                 return [
                     'id' => $item->id,

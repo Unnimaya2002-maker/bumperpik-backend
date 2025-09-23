@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 use App\Models\CartPromotion;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class StoreCartOfferRequest extends FormRequest
 {
@@ -43,5 +45,17 @@ class StoreCartOfferRequest extends FormRequest
                 $validator->errors()->add('offer_id', 'You have already availed this offer.');
             }
         });
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $firstError = collect($validator->errors()->all())->first();
+
+        throw new HttpResponseException(
+            response()->json([
+                'code' => 422,
+                'message' => $firstError,
+            ], 422)
+        );
     }
 }

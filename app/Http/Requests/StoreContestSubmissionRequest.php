@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Models\Promotion;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
+
+class StoreContestSubmissionRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return auth('customer')->check();
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        $promotion = Promotion::find($this->contest_id);
+
+        $fileRule = $promotion && $promotion->is_required_file
+            ? 'required|file|mimes:jpeg,png,jpg,mp4|max:30720'
+            : 'nullable|file|mimes:jpeg,png,jpg,mp4|max:30720';
+
+        return [
+            'contest_id'   => 'required|exists:promotions,id',
+            'text_content' => 'required|string',
+            'file_path'    => $fileRule,
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $firstError = collect($validator->errors()->all())->first();
+
+        throw new HttpResponseException(
+            response()->json([
+                'code' => 422,
+                'message' => $firstError,
+            ], 422)
+        );
+    }
+}

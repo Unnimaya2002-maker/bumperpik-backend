@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\DeleteContestRequest;
 use App\Http\Requests\StoreContestRequest;
 use App\Http\Requests\UpdateContestRequest;
+use App\Http\Resources\ContestRegistrationResource;
 use App\Http\Resources\ContestResource;
+use App\Http\Resources\ContestSubmissionResource;
 use App\Models\Promotion;
 use App\Models\User;
 use App\Notifications\VendorContestModified;
@@ -49,12 +51,16 @@ class ContestController extends Controller
 
     public function show($id)
     {
-        $offer = Promotion::with('media')->findOrFail($id);
+        $contest = Promotion::with('media')->findOrFail($id);
 
         return response()->json([
             'code' => 200,
             'message' => 'Contest fetched successfully',
-            'data' => new ContestResource($offer),
+            'data' => [
+                'contest' => new ContestResource($contest),
+                'contest_registrations' => $contest->registrations->isNotEmpty() ? ContestRegistrationResource::collection($contest->registrations) : [],
+                'contest_submissions' => $contest->submissions->isNotEmpty() ? ContestSubmissionResource::collection($contest->submissions) : [],
+            ],
         ]);
     }
 

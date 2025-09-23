@@ -4,10 +4,11 @@ use App\Http\Controllers\Api\AdsPackageController;
 use App\Http\Controllers\Api\BannerController;
 use App\Http\Controllers\Api\CampaignController;
 use App\Http\Controllers\Api\CampaignRegisterController;
-use App\Http\Controllers\Api\CartContestController;
 use App\Http\Controllers\Api\CartOfferController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContestController;
+use App\Http\Controllers\Api\ContestRegistrationController;
+use App\Http\Controllers\Api\ContestSubmissionController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\FaqController;
@@ -197,9 +198,14 @@ Route::prefix('customer')->group(function () {
         Route::get('/contests', [ContestController::class, 'customercontests']);
         Route::get('/contests/{id}', [ContestController::class, 'show']);
 
-        // Register Contest
-        Route::get('/register-contests', [CartContestController::class, 'index']);
-        Route::post('/register-contests/create', [CartContestController::class, 'create']);
-        Route::get('/register-contests/delete/{id}', [CartContestController::class, 'delete']);
+        // Contest Registeration
+        Route::get('/contest-registerations', [ContestRegistrationController::class, 'index']);
+        Route::post('/contest-registerations/create', [ContestRegistrationController::class, 'create']);
+        Route::get('/contest-registerations/delete/{id}', [ContestRegistrationController::class, 'delete']);
+
+        // Contest Submissions
+        Route::get('/contest-submissions', [ContestSubmissionController::class, 'index']);
+        Route::post('/contest-submissions/create', [ContestSubmissionController::class, 'create']);
+        Route::get('/contest-submissions/delete/{id}', [ContestSubmissionController::class, 'delete']);
     });
 });

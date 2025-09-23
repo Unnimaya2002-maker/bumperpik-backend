@@ -3,9 +3,12 @@
 namespace App\Http\Requests;
 
 use App\Models\CartPromotion;
+use App\Models\PromotionRegistration;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
-class StoreCartContestRequest extends FormRequest
+class StoreContestRegistrationRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,24 +27,37 @@ class StoreCartContestRequest extends FormRequest
     {
         return [
             'contest_id' => 'required|exists:promotions,id',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email',
+            'phone' => 'nullable|string|regex:/^\+?[0-9]{10,15}$/',
         ];
     }
 
     protected function withValidator($validator)
     {
         $validator->after(function ($validator) {
-            $customerId = $this->input('customer_id');
+            $customerId = auth('customer')->id();
             $contestId = $this->input('contest_id');
 
-            $exists = CartPromotion::where('customer_id', $customerId)
+            $exists = PromotionRegistration::where('customer_id', $customerId)
                 ->where('promotion_id', $contestId)
-                ->whereNull('deleted_at')
-                ->where('status', false)
                 ->exists();
 
             if ($exists) {
-                $validator->errors()->add('offer_id', 'You have already availed this offer.');
+                $validator->errors()->add('offer_id', 'You have already register this contest.');
             }
         });
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $firstError = collect($validator->errors()->all())->first();
+
+        throw new HttpResponseException(
+            response()->json([
+                'code' => 422,
+                'message' => $firstError,
+            ], 422)
+        );
     }
 }
