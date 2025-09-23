@@ -46,6 +46,21 @@ class AutoApprove extends Command
         $this->info($offers->count().' offers auto-approved.');
 
         /**
+         * Auto-approve Contests
+         */
+
+        $contests = Promotion::where('approval', 'Pending')
+            ->where('type', 'contest')
+            ->where('created_at', '<=', $cutoff)
+            ->get();
+
+        foreach ($contests as $contest) {
+            $contest->update(['approval' => 'Accepted']);
+        }
+
+        $this->info($contests->count().' contests auto-approved.');
+
+        /**
          * Auto-approve Events
          */
 
