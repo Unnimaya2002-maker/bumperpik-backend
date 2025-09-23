@@ -48,27 +48,27 @@ class ContestService
 
         $contest->update($data);
 
-        foreach ($mediaFiles as $file) {
-            $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
-            $path = Storage::disk('s3')->putFile('offers/media', $file);
+        if (!empty($mediaFiles)) {
+            $oldFiles = PromotionMedia::where('promotion_id', $contest->id)->get();
 
-            PromotionMedia::create([
-                'promotion_id' => $contest->id,
-                'type' => $type,
-                'file_path' => $path,
-            ]);
+            foreach ($oldFiles as $old) {
+                if (Storage::disk('s3')->exists($old->file_path)) {
+                    Storage::disk('s3')->delete($old->file_path);
+                }
+                $old->delete();
+            }
+
+            foreach ($mediaFiles as $file) {
+                $type = $file->getClientOriginalExtension() === 'mp4' ? 'video' : 'image';
+                $path = Storage::disk('s3')->putFile('offers/media', $file);
+
+                PromotionMedia::create([
+                    'promotion_id' => $contest->id,
+                    'type' => $type,
+                    'file_path' => $path,
+                ]);
+            }
         }
-
-        // if (!empty($deleteMediaIds)) {
-        //     $mediaItems = PromotionMedia::whereIn('id', $deleteMediaIds)->get();
-
-        //     foreach ($mediaItems as $media) {
-        //         if (Storage::disk('s3')->exists($media->file_path)) {
-        //             Storage::disk('s3')->delete($media->file_path);
-        //         }
-        //         $media->delete();
-        //     }
-        // }
 
         return $contest->fresh()->load('media');
     }
