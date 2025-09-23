@@ -32,9 +32,9 @@ class ContestSubmissionController extends Controller
 
     public function create(StoreContestSubmissionRequest $request)
     {
-        $avail_contests = $this->contestSubmissionService->create($request->validated());
+        $avail_contests = $this->contestSubmissionService->create($request->validated(), $request->file('file_path'));
 
-        Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_participate');
+        Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_submission');
 
         return response()->json([
             'code' => 200,

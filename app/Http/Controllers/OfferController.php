@@ -24,7 +24,7 @@ class OfferController extends Controller
      */
     public function index()
     {
-        $offers = Promotion::all();
+        $offers = Promotion::where('type', 'offer')->get();
         return view('offers.index', compact('offers'));
     }
 

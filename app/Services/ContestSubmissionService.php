@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\PromotionSubmission;
+use Illuminate\Support\Facades\Storage;
 
 class ContestSubmissionService
 {
@@ -16,10 +17,13 @@ class ContestSubmissionService
             ->get();
     }
 
-    public function create($data)
+    public function create(array $data, $file_path = null)
     {
         $data['customer_id'] = auth('customer')->id();
         $data['promotion_id'] = $data['contest_id'];
+        if ($file_path) {
+            $data['file_path'] = Storage::disk('s3')->putFile('contest/brand_logos', $file_path);
+        }
         return PromotionSubmission::create($data);
     }
 

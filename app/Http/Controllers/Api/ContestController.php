@@ -12,7 +12,6 @@ use App\Http\Resources\ContestSubmissionResource;
 use App\Models\Promotion;
 use App\Models\User;
 use App\Notifications\VendorContestModified;
-use App\Notifications\VendorOfferModified;
 use App\Services\ContestService;
 use Illuminate\Http\Request;
 
@@ -91,7 +90,7 @@ class ContestController extends Controller
 
         // Notify admins
         User::role('admin')->get()->each(function ($admin) use ($contest) {
-            $admin->notify(new VendorOfferModified($contest, 'deleted'));
+            $admin->notify(new VendorContestModified($contest, 'deleted'));
         });
 
         return response()->json([

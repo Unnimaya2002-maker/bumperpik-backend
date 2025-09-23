@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Helpers\Helper;
+use App\Mail\ContestApprovalUpdated;
+use App\Models\Promotion;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+
+class ContestController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('can:contest list')->only('index');
+        $this->middleware('can:contest edit')->only(['approvalUpdate']);
+        $this->middleware('can:contest delete')->only('destroy');
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $contests = Promotion::where('type', 'contest')->get();
+        return view('contests.index', compact('contests'));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Promotion $contest)
+    {
+        foreach ($contest->media as $media) {
+            if (Storage::disk('s3')->exists($media->file_path)) {
+                Storage::disk('s3')->delete($media->file_path);
+            }
+        }
+
+        $contest->delete();
+        return redirect()->back()->with('message', 'Contest deleted successfully!');
+    }
+
+    /**
+     * Update status of the specified resource from resource.
+     */
+    public function approvalUpdate(Request $request)
+    {
+        $contest = Promotion::findOrFail($request->contest_id);
+
+        $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+
+        $contest->approval = $request->approval;
+        $contest->rejection_reason = $reason;
+
+        $contest->save();
+        if ($request->approval === 'Rejected') {
+            Helper::sendMasterNotification($contest->vendor, 'contest_rejected');
+        } else {
+            Helper::sendMasterNotification($contest->vendor, 'contest_approved');
+        }
+
+        if (!empty($contest->vendor->email) && $request->approval === 'Rejected') {
+
+            Mail::to($contest->vendor->email)->send(new ContestApprovalUpdated($contest));
+        }
+
+        return back()->with('success', 'contest approval updated successfully.');
+    }
+}

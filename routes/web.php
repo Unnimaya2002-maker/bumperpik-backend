@@ -6,6 +6,7 @@ use App\Http\Controllers\BannerController;
 use App\Http\Controllers\BroadcastController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ContestController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FaqController;
@@ -24,6 +25,11 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Contests
+    Route::get('/contests', [ContestController::class, 'index'])->name('contests.index')->middleware('can:contest list');
+    Route::delete('/contests/{offer}', [ContestController::class, 'destroy'])->name('contests.destroy')->middleware('can:contest delete');
+    Route::post('/contests/approval-update', [ContestController::class, 'approvalUpdate'])->name('contests.approval-update')->middleware('can:contest edit');
 
     // Broadcasts
     Route::get('/broadcasts', [BroadcastController::class, 'index'])->name('broadcasts.index')->middleware('can:broadcast list');

@@ -21,6 +21,7 @@ class PermissionSyncSeeder extends Seeder
             'customer' => ['edit', 'delete', 'view', 'list'],
             'category' => ['create', 'edit', 'delete', 'view', 'list'],
             'offer' => ['edit', 'view', 'list'],
+            'contest' => ['edit', 'view', 'list'],
             'campaign' => ['edit', 'delete', 'view', 'list'],
             'event' => ['edit', 'delete', 'view', 'list'],
             'ad' => ['edit', 'delete', 'view', 'list'],

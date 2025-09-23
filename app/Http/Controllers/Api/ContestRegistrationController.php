@@ -34,7 +34,7 @@ class ContestRegistrationController extends Controller
     {
         $avail_contests = $this->contestRegistrationService->create($request->validated());
 
-        Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_registered');
+        Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_registeration');
 
         return response()->json([
             'code' => 200,

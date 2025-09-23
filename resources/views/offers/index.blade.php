@@ -150,6 +150,7 @@
                                                                                         <td>{{ $cart->customer->phone_number ?? $cart->customer->email ?? 'N/A' }}</td>
                                                                                         <td>{{ $cart->customer->dob ?? 'N/A' }}</td>
                                                                                         <td>{!! $cart->status === 1 ? '<i class="ri-checkbox-circle-fill fs-5 text-success"></i>' : '<i class="ri-close-circle-fill fs-5 text-danger"></i>' !!}</td>
+                                                                                    </tr>
                                                                                 @endforeach
                                                                             </tbody>
                                                                         </table>
