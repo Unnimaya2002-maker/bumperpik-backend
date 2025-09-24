@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\FavouriteController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\PromotionReviewController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\ScratchCardController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SubscriptionController;
@@ -208,5 +209,9 @@ Route::prefix('customer')->group(function () {
         Route::get('/contest-submissions', [ContestSubmissionController::class, 'index']);
         Route::post('/contest-submissions/create', [ContestSubmissionController::class, 'create']);
         Route::get('/contest-submissions/delete/{id}', [ContestSubmissionController::class, 'delete']);
+
+        // Report
+        Route::get('/reports', [ReportController::class, 'index']);
+        Route::post('/reports/store', [ReportController::class, 'store']);
     });
 });

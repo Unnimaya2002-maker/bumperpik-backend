@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\Helper;
 use App\Models\Event;
 use Illuminate\Support\Facades\Storage;
 
@@ -15,6 +16,35 @@ class EventService
     public function approvedAll()
     {
         return Event::where('approval', 'approved')->where('is_blocked', 0)->latest()->get();
+    }
+
+    public function approvedAllNearBy()
+    {
+        $customerLat = auth('customer')->user()->latitude;
+        $customerLng = auth('customer')->user()->longitude;
+
+        $events = Event::where('approval', 'approved')->where('is_blocked', 0)->latest()->get();
+
+        $events->each(function ($event) use ($customerLat, $customerLng) {
+            $vendor = $event->vendor;
+            $event->distance = Helper::geo_distance(
+                $customerLat,
+                $customerLng,
+                $vendor->latitude ?? 0,
+                $vendor->longitude ?? 0,
+                'K'
+            );
+        });
+
+        $distanceFilter = 250;
+
+        if ($distanceFilter) {
+            $events = $events->filter(function ($event) use ($distanceFilter) {
+                return $event->distance <= (int) $distanceFilter;
+            })->values();
+        }
+
+        return $events;
     }
 
     public function getAllVendorSpecific()

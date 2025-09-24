@@ -6,6 +6,7 @@ use App\Http\Controllers\BannerController;
 use App\Http\Controllers\BroadcastController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\ContestController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EventController;
@@ -25,6 +26,9 @@ Auth::routes(['register' => false]);
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Complaints
+    Route::get('/complaints', [ComplaintController::class, 'index'])->name('complaints.index')->middleware('can:complaint list');
 
     // Contests
     Route::get('/contests', [ContestController::class, 'index'])->name('contests.index')->middleware('can:contest list');

@@ -279,8 +279,16 @@ class VendorAuthService
             ->whereNotNull('end_date')
             ->whereDate('end_date', '<', $now)
             ->count();
+        
+        $availedOffersCount = CartPromotion::where('status', 0)
+            ->whereHas('promotion', function ($q) use ($vendorId) {
+                $q->where('vendor_id', $vendorId);
+                $q->where('approval', 'Accepted');
+                $q->where('type', 'offer');
+            })
+            ->count();
 
-        $availedOffersCount = CartPromotion::where('status', 1)
+        $redeemedOffersCount = CartPromotion::where('status', 1)
             ->whereHas('promotion', function ($q) use ($vendorId) {
                 $q->where('vendor_id', $vendorId);
                 $q->where('approval', 'Accepted');
@@ -335,6 +343,7 @@ class VendorAuthService
             'active_offers_count' => $activeOffersCount,
             'expired_offers_count' => $expiredOffersCount,
             'availed_offers_count' => $availedOffersCount,
+            'redeemed_offers_count' => $redeemedOffersCount,
             'active_campaigns_count' => $activeCampaignsCount,
             'expired_campaigns_count' => $expiredCampaignsCount,
             'active_events_count' => $activeEventsCount,
