@@ -7,8 +7,10 @@ use App\Http\Requests\DeleteContestRequest;
 use App\Http\Requests\StoreContestRequest;
 use App\Http\Requests\UpdateContestRequest;
 use App\Http\Resources\ContestRegistrationResource;
+use App\Http\Resources\ContestRegistrationWithSubmissionsResource;
 use App\Http\Resources\ContestResource;
 use App\Http\Resources\ContestSubmissionResource;
+use App\Http\Resources\CustomerContestResource;
 use App\Models\Promotion;
 use App\Models\User;
 use App\Notifications\VendorContestModified;
@@ -57,8 +59,7 @@ class ContestController extends Controller
             'message' => 'Contest fetched successfully',
             'data' => [
                 'contest' => new ContestResource($contest),
-                'contest_registrations' => $contest->registrations->isNotEmpty() ? ContestRegistrationResource::collection($contest->registrations) : [],
-                'contest_submissions' => $contest->submissions->isNotEmpty() ? ContestSubmissionResource::collection($contest->submissions) : [],
+                'contest_registrations' => $contest->registrations->isNotEmpty() ? ContestRegistrationWithSubmissionsResource::collection($contest->registrations) : [],
             ],
         ]);
     }
@@ -101,6 +102,7 @@ class ContestController extends Controller
 
     public function customercontests()
     {
+        
         $contests = Promotion::with(['media', 'vendor'])
             ->where('type', 'contest')
             ->where('approval', 'Accepted')
@@ -109,11 +111,11 @@ class ContestController extends Controller
                 $query->whereDate('end_date', '>=', now())
                     ->orWhereNull('end_date');
             })->get();
-        
+            
         return response()->json([
             'code' => 200,
             'message' => 'Contests fetched successfully!',
-            'data' => ContestResource::collection($contests),
+            'data' => CustomerContestResource::collection($contests),
         ]);
     }
 }

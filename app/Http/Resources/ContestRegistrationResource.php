@@ -24,7 +24,7 @@ class ContestRegistrationResource extends JsonResource
             'contest_id' => $this->promotion_id,
             'name' => $this->name,
             'email' => $this->email,
-            'phone' => $this->phone,
+            'phone' => $this->phone_number,
             'status' => $this->status,
             'created_at' => $this->created_at->toDateTimeString(),
             'contest' => $this->promotion ? [

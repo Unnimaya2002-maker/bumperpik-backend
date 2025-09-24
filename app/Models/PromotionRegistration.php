@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PromotionRegistration extends Model
 {
-    protected $fillable = ['promotion_id', 'customer_id', 'name', 'email', 'phone_number',];
+    protected $fillable = ['promotion_id', 'customer_id', 'name', 'email', 'phone_number', 'position', 'winner'];
 
     public function promotion()
     {
@@ -16,5 +16,11 @@ class PromotionRegistration extends Model
     public function customer()
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function submissions()
+    {
+        return $this->hasMany(PromotionSubmission::class, 'customer_id', 'customer_id')
+            ->where('promotion_id', $this->promotion_id);
     }
 }

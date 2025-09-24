@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Promotion;
+use App\Models\PromotionRegistration;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -47,5 +48,21 @@ class StoreContestSubmissionRequest extends FormRequest
                 'message' => $firstError,
             ], 422)
         );
+    }
+
+    protected function passedValidation()
+    {
+        $isRegistered = PromotionRegistration::where('promotion_id', $this->contest_id)
+            ->where('customer_id', auth('customer')->id())
+            ->exists();
+
+        if (!$isRegistered) {
+            throw new HttpResponseException(
+                response()->json([
+                    'code' => 403,
+                    'message' => 'You must register for this contest before submitting.',
+                ], 403)
+            );
+        }
     }
 }

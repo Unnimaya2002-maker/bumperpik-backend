@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Helpers\Helper;
+use App\Models\Customer;
 use App\Models\PromotionRegistration;
 
 class ContestRegistrationService
@@ -21,6 +23,22 @@ class ContestRegistrationService
         $data['customer_id'] = auth('customer')->id();
         $data['promotion_id'] = $data['contest_id'];
         return PromotionRegistration::create($data);
+    }
+
+    public function winners(array $data){
+
+        foreach ($data['registration_ids'] as $key => $registration_id) {
+            $contest_registeration = PromotionRegistration::findOrFail($registration_id);
+            $contest_registeration->position = $data['positions'][$key];
+            $contest_registeration->winner = $data['winners'][$key];
+            $contest_registeration->save();
+
+            if ($data['winners'][$key] == '1') {
+                Helper::sendMasterNotification(Customer::find($contest_registeration->customer_id), 'contest_winners');
+            }
+
+            Helper::sendMasterNotification(Customer::find($contest_registeration->customer_id), 'contest_positions');
+        }
     }
 
     public function delete($id)

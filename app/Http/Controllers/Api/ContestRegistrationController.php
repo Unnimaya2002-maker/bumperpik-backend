@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreContestRegistrationRequest;
+use App\Http\Requests\StoreContestWinnerRequest;
 use App\Http\Resources\ContestRegistrationResource;
+use App\Http\Resources\ContestWinnerResource;
+use App\Models\Customer;
 use App\Services\ContestRegistrationService;
 use Illuminate\Http\Request;
 
@@ -32,14 +35,24 @@ class ContestRegistrationController extends Controller
 
     public function create(StoreContestRegistrationRequest $request)
     {
-        $avail_contests = $this->contestRegistrationService->create($request->validated());
+        $contest_registration = $this->contestRegistrationService->create($request->validated());
 
-        Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_registeration');
+        Helper::sendMasterNotification($contest_registration->promotion->vendor, 'contest_registeration');
 
         return response()->json([
             'code' => 200,
             'message' => 'Contest registered successfully!',
-            'data' => new ContestRegistrationResource($avail_contests)
+            'data' => new ContestRegistrationResource($contest_registration)
+        ], 200);
+    }
+
+    public function winners(StoreContestWinnerRequest $request)
+    {
+        $this->contestRegistrationService->winners($request->validated());
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Contest winners created successfully!',
         ], 200);
     }
 

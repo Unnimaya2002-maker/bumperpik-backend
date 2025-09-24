@@ -117,6 +117,7 @@ Route::prefix('vendor')->group(function () {
 
             // Contest
             Route::get('/contests', [ContestController::class, 'index']);
+            Route::post('contests/winners/create', [ContestRegistrationController::class, 'winners']);
             Route::post('/contests/store', [ContestController::class, 'store']);
             Route::get('/contests/show/{id}', [ContestController::class, 'show']);
             Route::post('/contests/update/{id}', [ContestController::class, 'update']);
