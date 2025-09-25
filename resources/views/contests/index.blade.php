@@ -222,35 +222,35 @@
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <th scope="col">Client</th>
-                                                                                    <td scope="col">{{ $contest->vendor->establishment_name }}</td>
+                                                                                    <td scope="col">{{ $contest->vendor->establishment_name ?? 'N/A' }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Category</th>
-                                                                                    <td scope="col">{{ $contest->vendor->category->name }}</td>
+                                                                                    <td scope="col">{{ $contest->vendor->category->name ?? 'N/A'  }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Title</th>
-                                                                                    <td scope="col">{{ $contest->title }}</td>
+                                                                                    <td scope="col">{{ $contest->title ?? 'N/A'  }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Description</th>
-                                                                                    <td scope="col">{{ $contest->description }}</td>
+                                                                                    <td scope="col">{{ $contest->description ?? 'N/A'  }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">No. Of Participants</th>
-                                                                                    <td scope="col">{{ $contest->no_of_participants }}</td>
+                                                                                    <td scope="col">{{ $contest->no_of_participants ?? 'N/A'  }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Terms</th>
-                                                                                    <td scope="col">{{ $contest->terms }}</td>
+                                                                                    <td scope="col">{{ $contest->terms ?? 'N/A'  }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Start Date</th>
-                                                                                    <td scope="col">{{ $contest->start_date }}</td>
+                                                                                    <td scope="col">{{ $contest->start_date ?? 'N/A'  }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">End Date</th>
-                                                                                    <td scope="col">{{ $contest->end_date }}</td>
+                                                                                    <td scope="col">{{ $contest->end_date ?? 'N/A'  }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Is Required File</th>
