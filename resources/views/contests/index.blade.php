@@ -147,7 +147,10 @@
                                                                                         <td>{{ $submission->customer->name ?? $submission->customer->email ?? $submission->customer->phone ?? 'N/A' }}</td>
                                                                                         <td>{{ $submission->text_content ?? 'N/A' }}</td>
                                                                                         @if ($contest->is_required_file == 1)
-                                                                                            <td><img src="{{ Storage::disk('s3')->url($submission->file_path) }}" alt="Contest Image" style="height: 60px; margin-right: 10px;"></td>
+                                                                                            <td>
+                                                                                                @if ($submission->file_path)
+                                                                                                    <img src="{{ Storage::disk('s3')->url($submission->file_path) }}" alt="Contest Image" style="height: 60px; margin-right: 10px;"></td>
+                                                                                                @endif
                                                                                         @endif
                                                                                     </tr>
                                                                                 @endforeach
