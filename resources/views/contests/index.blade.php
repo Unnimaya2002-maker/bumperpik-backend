@@ -70,9 +70,9 @@
                                 <tbody>
                                     @foreach($contests as $contest)
                                         <tr>
-                                            <td>{{ $contest->vendor->establishment_name }}</td>
-                                            <td>{{ $contest->title }}</td>
-                                            <td>{{ $contest->vendor->category->name }}</td>
+                                            <td>{{ $contest->vendor->establishment_name ?? 'N/A' }}</td>
+                                            <td>{{ $contest->title ?? 'N/A' }}</td>
+                                            <td>{{ $contest->vendor->category->name ?? 'N/A' }}</td>
                                             <td>{{ $contest->start_date ?? 'N/A' }}</td>
                                             <td>{{ $contest->end_date ?? 'N/A' }}</td>
                                             @can('contest edit')
@@ -144,8 +144,8 @@
                                                                             <tbody>
                                                                                 @foreach ($contest->submissions as $submission)
                                                                                     <tr>
-                                                                                        <td>{{ $submission->customer->name ?? $submission->customer->email ?? $submission->customer->phone }}</td>
-                                                                                        <td>{{ $submission->text_content }}</td>
+                                                                                        <td>{{ $submission->customer->name ?? $submission->customer->email ?? $submission->customer->phone ?? 'N/A' }}</td>
+                                                                                        <td>{{ $submission->text_content ?? 'N/A' }}</td>
                                                                                         @if ($contest->is_required_file == 1)
                                                                                             <td><img src="{{ Storage::disk('s3')->url($submission->file_path) }}" alt="Contest Image" style="height: 60px; margin-right: 10px;"></td>
                                                                                         @endif
@@ -187,8 +187,8 @@
                                                                             <tbody>
                                                                                 @foreach ($contest->registrations as $registration)
                                                                                     <tr>
-                                                                                        <td>{{ $registration->name }}</td>
-                                                                                        <td>{{ $registration->email }}</td>
+                                                                                        <td>{{ $registration->name ?? 'N/A' }}</td>
+                                                                                        <td>{{ $registration->email ?? 'N/A' }}</td>
                                                                                         <td>{{ $registration->phone ?? 'N/A' }}</td>
                                                                                     </tr>
                                                                                 @endforeach
