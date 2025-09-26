@@ -24,7 +24,7 @@ class SmsService
         $baseUrl = rtrim(env('SMS_BASE_URL'), '/');
         $apiKey  = env('SMS_API_KEY');
         $sender  = env('SMS_SENDER');
-
+        dd(env('SMS_BASE_URL'), $baseUrl);
         $endpoint = "{$baseUrl}/SMS_API/sendsms.php";
         $query = [
             'apikey'     => $apiKey,
