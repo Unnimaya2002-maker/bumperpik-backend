@@ -25,7 +25,7 @@ class SmsService
         $baseUrl = 'https://www.sapteleservices.com';
         $apiKey  = env('SMS_API_KEY');
         $sender  = env('SMS_SENDER');
-        dd(env('SMS_BASE_URL'), $baseUrl);
+
         $endpoint = "{$baseUrl}/SMS_API/sendsms.php";
         $query = [
             'apikey'     => $apiKey,
@@ -37,12 +37,12 @@ class SmsService
         if (!empty($tid)) {
             $query['tid'] = $tid;
         }
-        dd($endpoint, $query);
+
         // try {
             $resp = Http::retry(2, 300)
                 ->timeout(15)
                 ->get($endpoint, $query);
-
+         dd($endpoint, $query, $resp);
                 Log::info('SMS API Test', [
                 'endpoint' => $endpoint,
                 'query'    => $query,
