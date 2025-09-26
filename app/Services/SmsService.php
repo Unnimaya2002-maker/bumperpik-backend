@@ -36,12 +36,12 @@ class SmsService
         if (!empty($tid)) {
             $query['tid'] = $tid;
         }
-         dd($endpoint, $query);
+
         // try {
             $resp = Http::retry(2, 300)
                 ->timeout(15)
                 ->get($endpoint, $query);
-
+         dd($endpoint, $query, $resp);
             $ok   = $resp->successful();
             $body = $resp->body();
 
