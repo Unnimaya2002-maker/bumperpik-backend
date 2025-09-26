@@ -28,7 +28,7 @@ class SmsService
         $endpoint = "{$baseUrl}/SMS_API/sendsms.php";
         $query = [
             'apikey'     => $apiKey,
-            'mobile'     => $phone,
+            'mobile'     => "919205209548",
             'sendername' => $sender,
             'message'    => $message,
             'routetype'  => $routeType, // 0/1/2
@@ -41,7 +41,17 @@ class SmsService
             $resp = Http::retry(2, 300)
                 ->timeout(15)
                 ->get($endpoint, $query);
-         dd($endpoint, $query, $resp);
+
+                Log::info('SMS API Test', [
+                'endpoint' => $endpoint,
+                'query'    => $query,
+                'response' => [
+                    'status' => $resp->status(),
+                    'body'   => $resp->body(),
+                ],
+            ]);
+
+            dd($endpoint, $query, $resp);
             $ok   = $resp->successful();
             $body = $resp->body();
 
