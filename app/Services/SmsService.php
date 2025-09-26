@@ -37,7 +37,7 @@ class SmsService
             $query['tid'] = $tid;
         }
 
-        try {
+        // try {
             $resp = Http::retry(2, 300)
                 ->timeout(15)
                 ->get($endpoint, $query);
@@ -70,6 +70,7 @@ class SmsService
                 'status' => $resp->status(),
                 'body'   => $body,
             ];
+             dd($endpoint, $query,  $result);
             if ($errorCode) {
                 $result['error_code']    = $errorCode;
                 $result['error_message'] = $errorMsg;
@@ -87,19 +88,19 @@ class SmsService
 
             return $result;
 
-        } catch (Throwable $e) {
-            Log::error('SMS send exception', [
-                'endpoint' => $endpoint,
-                'query'    => array_merge($query, ['apikey' => '***redacted***']),
-                'exception'=> $e->getMessage(),
-            ]);
-            return [
-                'ok'           => false,
-                'status'       => null,
-                'body'         => null,
-                'error_code'   => 'NETWORK_ERROR',
-                'error_message'=> 'Unable to reach SMS gateway.',
-            ];
-        }
+        // } catch (Throwable $e) {
+        //     Log::error('SMS send exception', [
+        //         'endpoint' => $endpoint,
+        //         'query'    => array_merge($query, ['apikey' => '***redacted***']),
+        //         'exception'=> $e->getMessage(),
+        //     ]);
+        //     return [
+        //         'ok'           => false,
+        //         'status'       => null,
+        //         'body'         => null,
+        //         'error_code'   => 'NETWORK_ERROR',
+        //         'error_message'=> 'Unable to reach SMS gateway.',
+        //     ];
+        // }
     }
 }
