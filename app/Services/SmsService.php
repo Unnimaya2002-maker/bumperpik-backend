@@ -21,7 +21,8 @@ class SmsService
      */
     public function send(string $phone, string $message, int $routeType = 1, ?string $tid = null): array
     {
-        $baseUrl = rtrim(env('SMS_BASE_URL'), '/');
+        //$baseUrl = rtrim(env('SMS_BASE_URL'), '/');
+        $baseUrl = 'https://www.sapteleservices.com';
         $apiKey  = env('SMS_API_KEY');
         $sender  = env('SMS_SENDER');
         dd(env('SMS_BASE_URL'), $baseUrl);
