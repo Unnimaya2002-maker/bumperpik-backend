@@ -22,14 +22,13 @@ class SmsService
     public function send(string $phone, string $message, int $routeType = 1, ?string $tid = null): array
     {
         $baseUrl = rtrim(env('SMS_BASE_URL'), '/');
-        // $baseUrl = 'https://www.sapteleservices.com';
         $apiKey  = env('SMS_API_KEY');
         $sender  = env('SMS_SENDER');
 
         $endpoint = "{$baseUrl}/SMS_API/sendsms.php";
         $query = [
             'apikey'     => $apiKey,
-            'mobile'     => "919205209548",
+            'mobile'     => $phone,
             'sendername' => $sender,
             'message'    => $message,
             'routetype'  => $routeType, // 0/1/2
@@ -42,16 +41,6 @@ class SmsService
             $resp = Http::retry(2, 300)
                 ->timeout(15)
                 ->get($endpoint, $query);
-
-                Log::info('SMS API Test', [
-                'endpoint' => $endpoint,
-                'query'    => $query,
-                'response' => [
-                    'status' => $resp->status(),
-                    'body'   => $resp->body(),
-                ],
-            ]);
-
 
             $ok   = $resp->successful();
             $body = $resp->body();
