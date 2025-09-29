@@ -52,14 +52,39 @@ class ContestController extends Controller
 
     public function show($id)
     {
-        $contest = Promotion::with('media')->findOrFail($id);
+        $contest = Promotion::with(['media', 'registrations'])->findOrFail($id);
+
+        $user = auth()->user();
+        $position = [];
+
+        $customer = auth('customer')->user();
+        if ($customer) {
+            $registration = $contest->registrations
+                ->where('customer_id', $customer->id)
+                ->first();
+
+            if ($registration) {
+                $position = [
+                    'name' => $registration->name,
+                    'email' => $registration->email,
+                    'phone_number' => $registration->phone_number,
+                    'position' => $registration->position,
+                    'winner' => $registration->winner,
+                ];
+            }
+        }
 
         return response()->json([
             'code' => 200,
             'message' => 'Contest fetched successfully',
             'data' => [
                 'contest' => new ContestResource($contest),
-                'contest_registrations' => $contest->registrations->isNotEmpty() ? ContestRegistrationWithSubmissionsResource::collection($contest->registrations) : [],
+                'contest_registrations' => $contest->registrations->isNotEmpty()
+                    ? ContestRegistrationWithSubmissionsResource::collection(
+                        $contest->registrations->sortBy('position')->values()
+                    )
+                    : [],
+                'my_status' => $position,
             ],
         ]);
     }
