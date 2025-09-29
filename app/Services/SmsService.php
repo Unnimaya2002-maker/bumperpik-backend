@@ -70,6 +70,7 @@ class SmsService
                 'status' => $resp->status(),
                 'body'   => $body,
             ];
+
             if ($errorCode) {
                 $result['error_code']    = $errorCode;
                 $result['error_message'] = $errorMsg;
