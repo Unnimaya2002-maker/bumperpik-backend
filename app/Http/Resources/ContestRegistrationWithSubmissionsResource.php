@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class ContestRegistrationWithSubmissionsResource extends JsonResource
 {
@@ -33,7 +34,7 @@ class ContestRegistrationWithSubmissionsResource extends JsonResource
                     'customer_id' => $submission->customer_id,
                     'contest_id' => $submission->contest_id,
                     'text_content' => $submission->text_content,
-                    'file_path' => $submission->file_path,
+                    'file_path' => $submission->file_path ? Storage::disk('s3')->url($submission->file_path) : null,
                     'status' => $submission->status,
                     'created_at' => $submission->created_at->toDateTimeString(),
                 ];
