@@ -94,6 +94,20 @@ class EventController extends Controller
 
     public function customerIndex(Request $request){
 
+        $events = $this->eventService->approvedAll();
+        if ($request->filled('search')) {
+            $events = $this->eventService->getSearch($events, $request->input('search'));
+        }
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Event fetched successfully!',
+            'data' => EventResource::collection($events),
+        ]);
+    }
+
+    public function customerCity(Request $request){
+
         $events = $this->eventService->approvedAllNearBy();
         if ($request->filled('search')) {
             $events = $this->eventService->getSearch($events, $request->input('search'));
