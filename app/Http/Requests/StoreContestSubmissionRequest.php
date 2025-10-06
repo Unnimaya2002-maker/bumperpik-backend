@@ -28,8 +28,8 @@ class StoreContestSubmissionRequest extends FormRequest
         $promotion = Promotion::find($this->contest_id);
 
         $fileRule = $promotion && $promotion->is_required_file
-            ? 'required|file|mimes:jpeg,png,jpg,mp4|max:30720'
-            : 'nullable|file|mimes:jpeg,png,jpg,mp4|max:30720';
+            ? 'required|file|mimes:jpeg,png,jpg,mp4,pdf|max:30720'
+            : 'nullable|file|mimes:jpeg,png,jpg,mp4,pdf|max:30720';
         $urlRule = $promotion && $promotion->is_required_file
             ? 'required|url'
             : 'nullable|url';
