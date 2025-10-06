@@ -41,6 +41,7 @@ class ContestRegistrationResource extends JsonResource
                 'end_date' => $this->promotion->end_date,
                 'approval' => $this->promotion->approval,
                 'participants' => (int) $this->promotion->no_of_participants,
+                'is_unlimited' => $this->promotion->is_unlimited,
                 'is_required_file' => $this->is_required_file,
                 'media' => $this->promotion->media->map(function ($data) {
                     return [

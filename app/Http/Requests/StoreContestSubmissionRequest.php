@@ -30,11 +30,15 @@ class StoreContestSubmissionRequest extends FormRequest
         $fileRule = $promotion && $promotion->is_required_file
             ? 'required|file|mimes:jpeg,png,jpg,mp4|max:30720'
             : 'nullable|file|mimes:jpeg,png,jpg,mp4|max:30720';
+        $urlRule = $promotion && $promotion->is_required_file
+            ? 'required|url'
+            : 'nullable|url';
 
         return [
             'contest_id'   => 'required|exists:promotions,id',
             'text_content' => 'required|string',
             'file_path'    => $fileRule,
+            'file_url'    => $urlRule,
         ];
     }
 

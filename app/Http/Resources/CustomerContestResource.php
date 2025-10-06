@@ -32,6 +32,7 @@ class CustomerContestResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'no_of_participants' => $this->no_of_participants,
+            'is_unlimited' => $this->is_unlimited,
             'terms' => $this->terms,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,

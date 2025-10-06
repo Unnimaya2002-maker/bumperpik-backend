@@ -21,9 +21,19 @@ class ContestSubmissionService
     {
         $data['customer_id'] = auth('customer')->id();
         $data['promotion_id'] = $data['contest_id'];
+
+        $data['is_file'] = 0;
+        $data['is_url'] = 0;
+
         if ($file_path) {
             $data['file_path'] = Storage::disk('s3')->putFile('contest/brand_logos', $file_path);
+            $data['is_file'] = 1;
         }
+
+        if (!empty($data['file_url'])) {
+            $data['is_url'] = 1;
+        }
+
         return PromotionSubmission::create($data);
     }
 

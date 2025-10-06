@@ -35,6 +35,9 @@ class ContestRegistrationWithSubmissionsResource extends JsonResource
                     'contest_id' => $submission->contest_id,
                     'text_content' => $submission->text_content,
                     'file_path' => $submission->file_path ? Storage::disk('s3')->url($submission->file_path) : null,
+                    'file_url' => $this->file_url,
+                    'is_file' => $this->is_file,
+                    'is_url' => $this->is_url,
                     'status' => $submission->status,
                     'created_at' => $submission->created_at->toDateTimeString(),
                 ];

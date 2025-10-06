@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Mail\SubscriptionInvoiceMail;
+use App\Models\PromotionRegistration;
+use App\Models\PromotionSubmission;
 use Illuminate\Support\Facades\Http;
 use App\Models\Subscription;
 use App\Models\Vendor;
@@ -296,6 +298,40 @@ class VendorAuthService
             })
             ->count();
 
+        $approvedContestsCount = Promotion::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->where('type', 'contest')
+            ->count();
+
+        $activeContestsCount = Promotion::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->where('type', 'contest')
+            ->whereDate('start_date', '<=', $now)
+            ->where(function ($query) use ($now) {
+                $query->whereNull('end_date')
+                    ->orWhereDate('end_date', '>=', $now);
+            })
+            ->count();
+
+        $expiredContestsCount = Promotion::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->where('type', 'contest')
+            ->whereNotNull('end_date')
+            ->whereDate('end_date', '<', $now)
+            ->count();
+
+        $contestRegistrationsCount = PromotionRegistration::whereHas('promotion', function ($q) use ($vendorId) {
+            $q->where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->where('type', 'contest');
+        })->count();
+
+        $contestSubmissionsCount = PromotionSubmission::whereHas('promotion', function ($q) use ($vendorId) {
+            $q->where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
+            ->where('type', 'contest');
+        })->count();
+
         $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
             ->where('approval', 'approved')
             ->whereDate('start_date', '<=', $now)
@@ -344,6 +380,11 @@ class VendorAuthService
             'expired_offers_count' => $expiredOffersCount,
             'availed_offers_count' => $availedOffersCount,
             'redeemed_offers_count' => $redeemedOffersCount,
+            'active_contests_count' => $activeContestsCount,
+            'approved_contests_count' => $approvedContestsCount,
+            'expired_contests_count' => $expiredContestsCount,
+            'contest_registrations_count' => $contestRegistrationsCount,
+            'contest_submissions_count' => $contestSubmissionsCount,
             'active_campaigns_count' => $activeCampaignsCount,
             'expired_campaigns_count' => $expiredCampaignsCount,
             'active_events_count' => $activeEventsCount,

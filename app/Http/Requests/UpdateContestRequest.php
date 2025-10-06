@@ -30,6 +30,7 @@ class UpdateContestRequest extends FormRequest
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'no_of_participants' => 'required|integer|min:1',
+            'is_unlimited' => 'required|boolean',
             'start_date' => 'required|date',
             'end_date' => [
                 'nullable',

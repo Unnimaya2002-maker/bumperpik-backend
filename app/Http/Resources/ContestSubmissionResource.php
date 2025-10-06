@@ -24,6 +24,9 @@ class ContestSubmissionResource extends JsonResource
             'contest_id' => $this->promotion_id,
             'text_content' => $this->text_content,
             'file_path' => $this->file_path,
+            'file_url' => $this->file_url,
+            'is_file' => $this->is_file,
+            'is_url' => $this->is_url,
             'status' => $this->status,
             'created_at' => $this->created_at->toDateTimeString(),
             'contest' => $this->promotion ? [
@@ -40,6 +43,7 @@ class ContestSubmissionResource extends JsonResource
                 'end_date' => $this->promotion->end_date,
                 'approval' => $this->promotion->approval,
                 'participants' => (int) $this->promotion->no_of_participants,
+                'is_unlimited' => $this->promotion->is_unlimited,
                 'is_required_file' => $this->is_required_file,
                 'media' => $this->promotion->media->map(function ($data) {
                     return [
