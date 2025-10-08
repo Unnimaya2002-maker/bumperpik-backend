@@ -18,6 +18,15 @@ class EventService
         return Event::where('approval', 'approved')->where('is_blocked', 0)->latest()->get();
     }
 
+    public function approvedAllSameCity()
+    {
+        return Event::where('approval', 'approved')
+            ->where('city', auth('customer')->user()->city)
+            ->where('is_blocked', 0)
+            ->latest()
+            ->get();
+    }
+
     public function approvedAllNearBy()
     {
         $customerLat = auth('customer')->user()->latitude;
@@ -67,7 +76,6 @@ class EventService
 
     public function create(array $data, $brandImage = null)
     {
-        // dd($data);
         if ($brandImage) {
             $data['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $brandImage);
         }

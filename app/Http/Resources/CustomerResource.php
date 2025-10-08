@@ -19,6 +19,7 @@ class CustomerResource extends JsonResource
             'name' => $this->name,
             'phone_number' => $this->phone_number ?? null,
             'email' => $this->email ?? null,
+            'city' => $this->city ?? null,
             'device_token' => $this->device_token ?? null,
         ];
     }

@@ -29,6 +29,97 @@ class EventController extends Controller
     }
 
     /**
+     * Create event page.
+     */
+    public function create()
+    {
+        return view('events.create');
+    }
+
+    /**
+     * store event.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'banner_image' => 'required|image|mimes:jpeg,png,jpg|max:30720',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'address' => 'required|string|max:255',
+            'city' => 'nullable|string|max:255',
+            'facebook_link' => 'nullable',
+            'instagram_link' => 'nullable',
+            'youtube_link' => 'nullable',
+            'start_date' => 'required|date|after_or_equal:today',
+            'start_time' => 'required',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'end_time' => 'nullable',
+        ]);
+
+        if ($request->hasFile('banner_image')) {
+            $validated['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $request->file('banner_image'));
+        }
+
+        $validated['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $validated['start_date'])->format('Y-m-d');
+        $validated['end_date'] = isset($validated['end_date'])
+            ? \Carbon\Carbon::createFromFormat('d-m-Y', $validated['end_date'])->format('Y-m-d')
+            : null;
+
+        Event::create($validated);
+
+        return redirect()->back()->with('success', 'Event created successfully!');
+    }
+
+    /**
+     * edit event page.
+     */
+    public function edit(Event $event)
+    {
+        return view('events.edit', compact('event'));
+    }
+
+
+    /**
+     * update event.
+     */
+    public function update(Request $request, Event $event)
+    {
+        $createdAt = $event ? $event->created_at->toDateString() : now()->toDateString();
+
+        $validated = $request->validate([
+            'banner_image' => 'nullable|image|mimes:jpeg,png,jpg|max:30720',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'address' => 'required|string|max:255',
+            'city' => 'nullable|string|max:255',
+            'facebook_link' => 'nullable',
+            'instagram_link' => 'nullable',
+            'youtube_link' => 'nullable',
+            'start_date' => 'required|date|after_or_equal:' . $createdAt,
+            'start_time' => 'required',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'end_time' => 'nullable',
+        ]);
+
+        if ($request->hasFile('banner_image')) {
+            if ($event->banner_image && Storage::disk('s3')->exists($event->banner_image)) {
+                Storage::disk('s3')->delete($event->banner_image);
+            }
+
+            $validated['banner_image'] = Storage::disk('s3')->putFile('events/brand_image', $request->file('banner_image'));
+        }
+
+        $validated['start_date'] = \Carbon\Carbon::createFromFormat('d-m-Y', $validated['start_date'])->format('Y-m-d');
+        $validated['end_date'] = isset($validated['end_date'])
+            ? \Carbon\Carbon::createFromFormat('d-m-Y', $validated['end_date'])->format('Y-m-d')
+            : null;
+        // dd($validated);
+        $event->update($validated);
+
+        return redirect()->back()->with('success', 'Event updated successfully!');
+    }
+
+    /**
      * Remove the specified resource from storage.
      */
     public function destroy(Event $event)
@@ -37,10 +128,9 @@ class EventController extends Controller
             Storage::disk('s3')->delete($event->banner_image);
         }
 
-            if (Storage::disk('s3')->exists($event->banner_image)) {
-                Storage::disk('s3')->delete($event->banner_image);
-            }
-        
+        if (Storage::disk('s3')->exists($event->banner_image)) {
+            Storage::disk('s3')->delete($event->banner_image);
+        }
 
         $event->delete();
         return redirect()->back()->with('message', 'Event deleted successfully!');
@@ -55,7 +145,7 @@ class EventController extends Controller
         $event = Event::findOrFail($request->event_id);
 
         // $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
-        
+
         $event->approval = $request->approval;
         // $campaign->rejection_reason = $reason;
 

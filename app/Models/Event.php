@@ -12,6 +12,7 @@ class Event extends Model
         'title',
         'description',
         'address',
+        'city',
         'start_date',
         'start_time',
         'end_date',

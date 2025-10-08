@@ -20,6 +20,9 @@
                     </ol>
                 </nav>
             </div>
+            <div class="">
+                <a href="{{ route('events.create') }}" class="btn btn-primary">Create</a>
+            </div>
         </div>
         <!-- Page Header Close -->
 
@@ -72,7 +75,15 @@
                                 <tbody>
                                     @foreach($events as $event)
                                         <tr>
-                                            <td>{{ optional($event->vendor)->establishment_name }}</td>
+                                            <td>
+                                                @if(is_null($event->vendor_id))
+                                                    Admin
+                                                @elseif($event->vendor)
+                                                    {{ $event->vendor->establishment_name ?? $event->vendor->phone_number ?? $event->vendor->email ?? 'N/A' }}
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </td>
                                             <td>{{ $event->title }}</td>
                                             <td>{{ $event->address }}</td>
                                             <td>{{ $event->city }}</td>
@@ -213,6 +224,11 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                @endcan
+
+                                                @can('event edit')
+                                                    <a href="{{ route('events.edit', $event) }}"
+                                                        class="btn btn-sm btn-warning btn-icon"><i class="ri-edit-box-line"></i></a>
                                                 @endcan
 
                                                 @can('event delete')

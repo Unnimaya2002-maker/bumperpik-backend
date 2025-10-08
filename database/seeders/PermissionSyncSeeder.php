@@ -23,7 +23,7 @@ class PermissionSyncSeeder extends Seeder
             'offer' => ['edit', 'view', 'list'],
             'contest' => ['edit', 'view', 'list'],
             'campaign' => ['edit', 'delete', 'view', 'list'],
-            'event' => ['edit', 'delete', 'view', 'list'],
+            'event' => ['create', 'edit', 'delete', 'view', 'list'],
             'ad' => ['edit', 'delete', 'view', 'list'],
             'subscription' => ['create', 'edit', 'delete', 'view', 'list'],
             'ads-packages' => ['create', 'edit', 'delete', 'view', 'list'],

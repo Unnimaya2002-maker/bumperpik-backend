@@ -108,7 +108,7 @@ class EventController extends Controller
 
     public function customerCity(Request $request){
 
-        $events = $this->eventService->approvedAllNearBy();
+        $events = $this->eventService->approvedAllSameCity();
         if ($request->filled('search')) {
             $events = $this->eventService->getSearch($events, $request->input('search'));
         }

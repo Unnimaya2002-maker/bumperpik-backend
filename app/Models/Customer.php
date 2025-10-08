@@ -11,7 +11,7 @@ class Customer extends Authenticatable implements JWTSubject
 {
     use Notifiable;
 
-    protected $fillable = ['image','name' , 'phone_number', 'email', 'latitude', 'longitude', 'device_token', 'status','dob'];
+    protected $fillable = ['image','name' , 'phone_number', 'email', 'latitude', 'longitude', 'city', 'device_token', 'status','dob'];
 
     public function getJWTIdentifier()
     {
