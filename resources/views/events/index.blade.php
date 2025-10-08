@@ -225,11 +225,12 @@
                                                         </div>
                                                     </div>
                                                 @endcan
-
-                                                @can('event edit')
-                                                    <a href="{{ route('events.edit', $event) }}"
-                                                        class="btn btn-sm btn-warning btn-icon"><i class="ri-edit-box-line"></i></a>
-                                                @endcan
+                                                @if(is_null($event->vendor_id))
+                                                    @can('event edit')
+                                                        <a href="{{ route('events.edit', $event) }}"
+                                                            class="btn btn-sm btn-warning btn-icon"><i class="ri-edit-box-line"></i></a>
+                                                    @endcan
+                                                @endif
 
                                                 @can('event delete')
                                                     <form action="{{ route('events.destroy', $event) }}" method="POST"
