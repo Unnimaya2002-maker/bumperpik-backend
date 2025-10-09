@@ -26,7 +26,7 @@ class StoreContestRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'no_of_participants' => 'required|integer|min:1',
+            'no_of_participants' => 'nullable|integer|min:1',
             'is_unlimited' => 'required|boolean',
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|date_format:d-m-Y|after_or_equal:start_date',
