@@ -20,28 +20,39 @@ class StoreContestSubmissionRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         $promotion = Promotion::find($this->contest_id);
 
-        $fileRule = $promotion && $promotion->is_required_file
-            ? 'required|file|mimes:jpeg,png,jpg,mp4,pdf|max:30720'
-            : 'nullable|file|mimes:jpeg,png,jpg,mp4,pdf|max:30720';
-        $urlRule = $promotion && $promotion->is_required_file
-            ? 'required|url'
-            : 'nullable|url';
+        $isRequired = $promotion && $promotion->is_required_file;
 
         return [
             'contest_id'   => 'required|exists:promotions,id',
-            'text_content' => 'required|string',
-            'file_path'    => $fileRule,
-            'file_url'    => $urlRule,
+            'text_content' => 'required|string|max:5000',
+
+            // Only one required when is_required_file = 1
+            'file_path' => [
+                $isRequired ? 'nullable' : 'nullable',
+                'file',
+                'mimes:jpeg,png,jpg,mp4,pdf',
+                'max:30720',
+                // enforce: file_path required if file_url not given
+                $isRequired ? 'required_without:file_url' : 'nullable',
+            ],
+
+            'file_url' => [
+                $isRequired ? 'nullable' : 'nullable',
+                'url',
+                // enforce: file_url required if file_path not given
+                $isRequired ? 'required_without:file_path' : 'nullable',
+            ],
         ];
     }
 
+    /**
+     * Handle failed validation.
+     */
     protected function failedValidation(Validator $validator)
     {
         $firstError = collect($validator->errors()->all())->first();
@@ -54,6 +65,9 @@ class StoreContestSubmissionRequest extends FormRequest
         );
     }
 
+    /**
+     * Additional logic after validation passes.
+     */
     protected function passedValidation()
     {
         $isRegistered = PromotionRegistration::where('promotion_id', $this->contest_id)
