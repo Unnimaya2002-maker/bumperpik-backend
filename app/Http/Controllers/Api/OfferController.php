@@ -227,16 +227,14 @@ class OfferController extends Controller
     public function customeroffers(CustomerOfferRequest $request)
     {
         $customer = auth()->user();
-        DB::enableQueryLog(); // Enable query logging for debugging
+        DB::enableQueryLog();
 
         $cartOfferIds = CartPromotion::where('customer_id', $customer->id)
             ->pluck('promotion_id')
+            ->filter()
             ->toArray();
 
         $validated = $request->validated();
-        $categoryId = $validated['category_id'] ?? null;
-        $customerLat = $customer->latitude;
-        $customerLng = $customer->longitude;
         $categoryIds = $validated['category_id'] ?? [];
         if (!is_array($categoryIds)) {
             $categoryIds = [$categoryIds];
@@ -246,6 +244,9 @@ class OfferController extends Controller
         $sortBy = $validated['sort_by'] ?? null;
         $distanceFilter = $validated['distance_filter'] ?? null;
         $search = $validated['search'] ?? null;
+
+        $customerLat = $customer->latitude;
+        $customerLng = $customer->longitude;
 
         $offersQuery = Promotion::with(['media', 'vendor'])
             ->where('type', 'offer')
@@ -273,7 +274,6 @@ class OfferController extends Controller
             $offersQuery->latest();
         }
 
-        // Handle search before fetching offers
         if (!empty($search)) {
             $offersQuery->where(function ($query) use ($search) {
                 $query->where('title', 'LIKE', "%{$search}%")
@@ -289,7 +289,6 @@ class OfferController extends Controller
 
         $offers = $offersQuery->get();
 
-        // Add distance
         $offers->each(function ($offer) use ($customerLat, $customerLng) {
             $vendor = $offer->vendor;
             $offer->distance = Helper::geo_distance(
@@ -301,14 +300,12 @@ class OfferController extends Controller
             );
         });
 
-        // Apply Distance Filter
         if ($distanceFilter) {
             $offers = $offers->filter(function ($offer) use ($distanceFilter) {
                 return $offer->distance <= (int) $distanceFilter;
             })->values();
         }
 
-        // Sort by distance if requested
         if ($sortBy == 2) {
             $offers = $offers->sortBy('distance')->values();
         } elseif ($sortBy == 3) {
@@ -317,7 +314,6 @@ class OfferController extends Controller
             $offers = $offers->sortByDesc('average_rating')->values();
         }
 
-        // Fetch all active ads
         $ads = VendrAd::whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now())
             ->where('is_blocked', 0)
@@ -365,7 +361,6 @@ class OfferController extends Controller
                 break;
             }
         }
-
 
         $categories = $this->categoryService->getAll();
         $banners = Banner::where('status', 1)->get();
