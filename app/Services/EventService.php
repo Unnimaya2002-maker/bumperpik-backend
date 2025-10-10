@@ -20,9 +20,11 @@ class EventService
 
     public function approvedAllSameCity()
     {
+        $customerCity = strtolower(auth('customer')->user()->city);
+
         return Event::where('approval', 'approved')
-            ->where('city', auth('customer')->user()->city)
             ->where('is_blocked', 0)
+            ->whereRaw('LOWER(city) LIKE ?', ['%' . $customerCity . '%'])
             ->latest()
             ->get();
     }
