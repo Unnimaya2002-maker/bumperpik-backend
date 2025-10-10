@@ -51,7 +51,7 @@ class UpdateVendorRequest extends FormRequest
                         $created = \Carbon\Carbon::parse($vendor->created_at);
 
                         if ($dob->gte($created)) {
-                            $fail('The date of birth must be before the vendor creation date.');
+                            $fail('The date of incorporation must be before the vendor creation date.');
                         }
                     }
                 },
