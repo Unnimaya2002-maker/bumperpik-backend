@@ -20,13 +20,20 @@ class EventService
 
     public function approvedAllSameCity()
     {
-        $customerCity = strtolower(auth('customer')->user()->city);
+        $customerCity = strtolower(trim(auth('customer')->user()->city));
 
-        return Event::where('approval', 'approved')
+        $events = Event::where('approval', 'approved')
             ->where('is_blocked', 0)
-            ->whereRaw('LOWER(city) LIKE ?', ['%' . $customerCity . '%'])
+            ->whereNotNull('city')
+            ->where('city', '!=', '')
+            ->where(function ($query) use ($customerCity) {
+                $query->whereRaw('LOWER(city) LIKE ?', ['%' . $customerCity . '%'])
+                    ->orWhereRaw('? LIKE CONCAT("%", LOWER(city), "%")', [$customerCity]);
+            })
             ->latest()
             ->get();
+
+        return $events;
     }
 
     public function approvedAllNearBy()
