@@ -94,6 +94,7 @@ Route::middleware('auth')->group(function () {
 
     //Events
     Route::get('/events', [EventController::class, 'index'])->name('events.index')->middleware('can:event list');
+    Route::get('/events/city', [EventController::class, 'cityEvents'])->name('events.city')->middleware('can:event list');
     Route::get('/events/create', [EventController::class, 'create'])->name('events.create')->middleware('can:event create');
     Route::post('/events', [EventController::class, 'store'])->name('events.store')->middleware('can:event create');
     Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('events.edit')->middleware('can:event edit');

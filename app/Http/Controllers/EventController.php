@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\Helper;
+use App\Models\City;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EventApprovalUpdated;
@@ -28,12 +29,22 @@ class EventController extends Controller
         return view('events.index', compact('events'));
     }
 
+    public function cityEvents()
+    {
+        $events = Event::whereNotNull('city')
+            ->where('city', '!=', '')
+            ->get();
+
+        return view('events.city-events', compact('events'));
+    }
+
     /**
      * Create event page.
      */
     public function create()
     {
-        return view('events.create');
+        $cities = City::orderBy('name', 'asc')->get();
+        return view('events.create',compact('cities'));
     }
 
     /**
@@ -75,7 +86,8 @@ class EventController extends Controller
      */
     public function edit(Event $event)
     {
-        return view('events.edit', compact('event'));
+        $cities = City::orderBy('name', 'asc')->get();
+        return view('events.edit', compact('event', 'cities'));
     }
 
 

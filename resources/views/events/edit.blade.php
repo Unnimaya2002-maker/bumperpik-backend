@@ -85,8 +85,12 @@
                                 </div>
                                 <div class="col-md-4 mb-3">
                                     <label class="form-label">City</label>
-                                    <input type="text" name="city" class="form-control"
-                                           value="{{ old('city', $event->city) }}">
+                                    <select name="city" id="city" class="form-select">
+                                        <option value="">Select City</option>
+                                        @foreach ($cities as $city)
+                                            <option value="{{ $city->name }}" {{ old('city', $event->city) == $city->name ? 'selected' : '' }}>{{ $city->name }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
 
