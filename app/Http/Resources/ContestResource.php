@@ -21,6 +21,7 @@ class ContestResource extends JsonResource
         $startDate = \Carbon\Carbon::parse($this->start_date);
         $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date) : null;
         $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
+        $hasWinnerOrPosition = $this->registrations->whereNotNull('winner')->orWhereNotNull('position')->isNotEmpty();
 
         return [
             'id' => $this->id,
@@ -37,6 +38,7 @@ class ContestResource extends JsonResource
             'is_required_file' => $this->is_required_file,
             'status' => $isActive ? 'active' : 'inactive',
             'is_participate' => $isActive ? 1 : 0,
+            'is_winner_announced' => $hasWinnerOrPosition ? 1 : 0,
             'media' => $this->media->map(function ($item) {
                 return [
                     'id' => $item->id,

@@ -89,6 +89,18 @@ class HomeController extends Controller
         $dashboard['totalVendors'] = Vendor::count();
         $dashboard['totalCustomers'] = Customer::count();
 
+        $dashboard['todayVendorsNotSubscribed'] = Vendor::whereDate('created_at', $today)
+            ->whereDoesntHave('vendorSubscriptions')
+            ->count();
+
+        $dashboard['monthVendorsNotSubscribed'] = Vendor::whereMonth('created_at', $now->month)
+            ->whereYear('created_at', $now->year)
+            ->whereDoesntHave('vendorSubscriptions')
+            ->count();
+
+        $dashboard['totalVendorsNotSubscribed'] = Vendor::whereDoesntHave('vendorSubscriptions')
+            ->count();
+
         $dashboard['currentMonthOffers'] = Promotion::where('type', 'offer')
             ->where('approval', 'Accepted')
             ->whereMonth('start_date', $now->month)

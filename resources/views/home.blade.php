@@ -364,6 +364,70 @@
                     </div>
                 </div>
             </div>
+
+            <div class="col-sm-12 col-lg-6 col-xl-3">
+                <div class="card card-img-holder">
+                    <div class="card-body list-icons p-0">
+                        <div class="clearfix px-4 pt-3">
+                            <div class="float-end mt-2">
+                                <span class="text-danger">
+                                    <i class="si si-user-unfollow fs-30"></i>
+                                </span>
+                            </div>
+                            <div class="float-start">
+                                <p class="card-text text-muted mb-1">Vendors Not Subscribed</p>
+                                <h4>{{ $dashboard['todayVendorsNotSubscribed'] }}</h4>
+                            </div>
+                        </div>
+                        <div class="card-footer p-0">
+                            <p class="text-muted mb-0 px-4 p-3">Today</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12 col-lg-6 col-xl-3">
+                <div class="card card-img-holder">
+                    <div class="card-body list-icons p-0">
+                        <div class="clearfix px-4 pt-3">
+                            <div class="float-end mt-2">
+                                <span class="text-danger">
+                                    <i class="si si-user-unfollow fs-30"></i>
+                                </span>
+                            </div>
+                            <div class="float-start">
+                                <p class="card-text text-muted mb-1">Vendors Not Subscribed</p>
+                                <h4>{{ $dashboard['monthVendorsNotSubscribed'] }}</h4>
+                            </div>
+                        </div>
+                        <div class="card-footer p-0">
+                            <p class="text-muted mb-0 px-4 p-3">This Month</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12 col-lg-6 col-xl-3">
+                <div class="card card-img-holder">
+                    <div class="card-body list-icons p-0">
+                        <div class="clearfix px-4 pt-3">
+                            <div class="float-end mt-2">
+                                <span class="text-danger">
+                                    <i class="si si-user-unfollow fs-30"></i>
+                                </span>
+                            </div>
+                            <div class="float-start">
+                                <p class="card-text text-muted mb-1">Vendors Not Subscribed</p>
+                                <h4>{{ $dashboard['totalVendorsNotSubscribed'] }}</h4>
+                            </div>
+                        </div>
+                        <div class="card-footer p-0">
+                            <p class="text-muted mb-0 px-4 p-3">Total</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="col-sm-12 col-lg-6 col-xl-3">
                 <div class="card card-img-holder">
                     <div class="card-body list-icons p-0">

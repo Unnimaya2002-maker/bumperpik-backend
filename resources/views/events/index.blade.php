@@ -67,7 +67,7 @@
                                         <th>End Date</th>
                                         @can('event edit')
                                             <th>Approval</th>
-                                            <th>Is Block</th>
+                                            <th>Block</th>
                                         @endcan
                                         <th>Actions</th>
                                     </tr>
@@ -214,7 +214,7 @@
                                                                                     <td scope="col"><span class="badge {{ $event->approval == 'pending' ? 'bg-info-transparent' : ($event->approval == 'approved' ? 'bg-success-transparent' : 'bg-danger-transparent') }}">{{ $event->approval }}</span></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <th scope="col">Is Block</th>
+                                                                                    <th scope="col">Block</th>
                                                                                     <td scope="col"><span class="badge {{ $event->is_blocked === 1 ? 'bg-danger-transparent' : 'bg-success-transparent' }}">{{ $event->is_blocked === 1 ? 'Yes' : 'No' }}</span></td>
                                                                                 </tr>
                                                                             </tbody>
