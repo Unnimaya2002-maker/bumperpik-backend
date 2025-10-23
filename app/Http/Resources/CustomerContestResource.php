@@ -25,7 +25,8 @@ class CustomerContestResource extends JsonResource
         $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
         $registered = PromotionRegistration::where('customer_id', auth('customer')->id())->where('promotion_id', $this->id)->exists();
         $participated = PromotionSubmission::where('customer_id', auth('customer')->id())->where('promotion_id', $this->id)->exists();
-        $hasWinnerOrPosition = $this->registrations->whereNotNull('winner')->orWhereNotNull('position')->isNotEmpty();
+        $hasWinnerOrPosition = $this->registrations
+            ->contains(fn($r) => (int)$r->winner === 1 && !empty($r->position));
 
         return [
             'id' => $this->id,
