@@ -15,7 +15,11 @@ class EventService
 
     public function approvedAll()
     {
-        return Event::where('approval', 'approved')->where('is_blocked', 0)->latest()->get();
+        return Event::where('approval', 'approved')
+            ->whereNotNull('vendor_id') // exluding admin
+            ->where('is_blocked', 0)
+            ->latest()
+            ->get();
     }
 
     public function approvedAllSameCity()
@@ -24,6 +28,7 @@ class EventService
 
         $events = Event::where('approval', 'approved')
             ->where('is_blocked', 0)
+            ->whereNull('vendor_id') // for admin only
             ->whereNotNull('city')
             ->where('city', '!=', '')
             ->where(function ($query) use ($customerCity) {
