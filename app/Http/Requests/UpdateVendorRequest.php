@@ -29,7 +29,7 @@ class UpdateVendorRequest extends FormRequest
 
         return [
             'image' => 'nullable|file|mimes:jpg,jpeg,png|max:30720',
-            'name' => 'required|string|max:255',
+            'name' => 'nullable|string|max:255',
             'email' => [
                 'required',
                 'email',

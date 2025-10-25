@@ -25,13 +25,15 @@ class EventController extends Controller
      */
     public function index()
     {
-        $events = Event::all();
+        $events = Event::whereNotNull('vendor_id') // exluding admin
+            ->get();
         return view('events.index', compact('events'));
     }
 
     public function cityEvents()
     {
         $events = Event::whereNotNull('city')
+            ->whereNull('vendor_id') // for admin only
             ->where('city', '!=', '')
             ->get();
 
@@ -75,6 +77,8 @@ class EventController extends Controller
         $validated['end_date'] = isset($validated['end_date'])
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $validated['end_date'])->format('Y-m-d')
             : null;
+
+        $validated['approval'] = 'approved';
 
         Event::create($validated);
 
