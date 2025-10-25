@@ -176,6 +176,7 @@ Route::prefix('customer')->group(function () {
         // Events
         Route::get('/events', [EventController::class, 'customerIndex']);
         Route::get('/events/city', [EventController::class, 'customerCity']);
+        Route::get('/events-details/{id}', [EventController::class, 'show']);
 
         // Campaign Register
         Route::get('/campaign-registers', [CampaignRegisterController::class, 'index']);
