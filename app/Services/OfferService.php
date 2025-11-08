@@ -26,6 +26,8 @@ class OfferService
 
         $data['type'] = 'offer';
         $data['template'] = $data['offer_template'];
+        $data['approval'] = 'Accepted';
+        $data['is_unlimited'] = isset($data['is_unlimited']) ? (int) $data['is_unlimited'] : 0;
 
         $offer = Promotion::create($data);
 

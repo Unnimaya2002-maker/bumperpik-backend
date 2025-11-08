@@ -38,10 +38,16 @@ class CartOfferController extends Controller
 
     public function create(StoreCartOfferRequest $request)
     {
-
+        $customer = auth('customer')->user();
         $avail_offers = $this->cartOfferService->create($request->validated());
 
         Helper::sendMasterNotification($avail_offers->promotion->vendor, 'offer_avail');
+
+        if ($customer->favouritePromotions()->where('promotion_id', $request->input('offer_id'))->exists()) {
+            // Unfavourite
+            $customer->favouritePromotions()->detach($request->input('offer_id'));
+            Helper::sendMasterNotification($customer, 'favorite_removed');
+        }
 
         return response()->json([
             'code' => 200,
