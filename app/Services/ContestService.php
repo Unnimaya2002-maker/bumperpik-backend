@@ -22,6 +22,7 @@ class ContestService
 
         $data['vendor_id'] = auth('vendor')->id();
         $data['type'] = 'contest';
+        $data['is_unlimited'] = isset($data['is_unlimited']) ? (int) $data['is_unlimited'] : 0;
 
         $contest = Promotion::create($data);
 
