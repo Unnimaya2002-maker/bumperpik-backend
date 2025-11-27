@@ -16,16 +16,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'monthly',
                 'price' => 1000,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '1'],
-                    'Offer booking facility for customers with payment' => ['boolean', '1'],
-                    'Reminder to customers' => ['boolean', '1'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '1'],
-                    'Instant offers with flash message' => ['value', 'Unlimited'],
-                    'Offers upload per quarter' => ['value', 'Unlimited'],
-                    'Scratch and win contest' => ['value', 'Unlimited'],
-                    'Lucky draw' => ['value', 'Unlimited'],
-                    'Number of contests per quarter' => ['value', '3'],
-                    'Number of uploads / Live telecasts' => ['value', '3'],
+                    'Logo on home screen' => ['boolean', '1', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '1', 10],
+                    'Reminder to customers' => ['boolean', '1', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
+                    'Instant offers with flash message' => ['value', 'Unlimited', 2],
+                    'Offers upload per quarter' => ['value', 'Unlimited', 1],
+                    'Scratch and win contest' => ['value', 'Unlimited', 4],
+                    'Lucky draw' => ['value', 'Unlimited', 5],
+                    'Number of contests per quarter' => ['value', '3', 3],
+                    'Number of uploads / Live telecasts' => ['value', '3', 6],
                 ]
             ],
             [
@@ -33,16 +33,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'quaterly',
                 'price' => 2800,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '1'],
-                    'Offer booking facility for customers with payment' => ['boolean', '1'],
-                    'Reminder to customers' => ['boolean', '1'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '1'],
-                    'Instant offers with flash message' => ['value', 'Unlimited'],
-                    'Offers upload per quarter' => ['value', 'Unlimited'],
-                    'Scratch and win contest' => ['value', 'Unlimited'],
-                    'Lucky draw' => ['value', 'Unlimited'],
-                    'Number of contests per quarter' => ['value', '10'],
-                    'Number of uploads / Live telecasts' => ['value', '10'],
+                    'Logo on home screen' => ['boolean', '1', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '1', 10],
+                    'Reminder to customers' => ['boolean', '1', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
+                    'Instant offers with flash message' => ['value', 'Unlimited', 2],
+                    'Offers upload per quarter' => ['value', 'Unlimited', 1],
+                    'Scratch and win contest' => ['value', 'Unlimited', 4],
+                    'Lucky draw' => ['value', 'Unlimited', 5],
+                    'Number of contests per quarter' => ['value', '10', 3],
+                    'Number of uploads / Live telecasts' => ['value', '10', 6],
                 ]
             ],
             [
@@ -50,16 +50,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'annually',
                 'price' => 1150,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '1'],
-                    'Offer booking facility for customers with payment' => ['boolean', '1'],
-                    'Reminder to customers' => ['boolean', '1'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '1'],
-                    'Instant offers with flash message' => ['value', 'Unlimited'],
-                    'Offers upload per quarter' => ['value', 'Unlimited'],
-                    'Scratch and win contest' => ['value', 'Unlimited'],
-                    'Lucky draw' => ['value', 'Unlimited'],
-                    'Number of contests per quarter' => ['value', '40'],
-                    'Number of uploads / Live telecasts' => ['value', '40'],
+                    'Logo on home screen' => ['boolean', '1', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '1', 10],
+                    'Reminder to customers' => ['boolean', '1', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
+                    'Instant offers with flash message' => ['value', 'Unlimited', 2],
+                    'Offers upload per quarter' => ['value', 'Unlimited', 1],
+                    'Scratch and win contest' => ['value', 'Unlimited', 4],
+                    'Lucky draw' => ['value', 'Unlimited', 5],
+                    'Number of contests per quarter' => ['value', '40', 3],
+                    'Number of uploads / Live telecasts' => ['value', '40', 6],
                 ]
             ],
             [
@@ -67,16 +67,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'monthly',
                 'price' => 575,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '0'],
-                    'Offer booking facility for customers with payment' => ['boolean', '1'],
-                    'Reminder to customers' => ['boolean', '1'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '1'],
-                    'Instant offers with flash message' => ['value', '12'],
-                    'Offers upload per quarter' => ['value', '9'],
-                    'Scratch and win contest' => ['value', '6'],
-                    'Lucky draw' => ['value', '1'],
-                    'Number of contests per quarter' => ['value', '1'],
-                    'Number of uploads / Live telecasts' => ['value', '1'],
+                    'Logo on home screen' => ['boolean', '0', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '1', 10],
+                    'Reminder to customers' => ['boolean', '1', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
+                    'Instant offers with flash message' => ['value', '12', 2],
+                    'Offers upload per quarter' => ['value', '9', 1],
+                    'Scratch and win contest' => ['value', '6', 4],
+                    'Lucky draw' => ['value', '1', 5],
+                    'Number of contests per quarter' => ['value', '1', 3],
+                    'Number of uploads / Live telecasts' => ['value', '1', 6],
                 ]
             ],
             [
@@ -84,16 +84,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'quaterly',
                 'price' => 1650,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '0'],
-                    'Offer booking facility for customers with payment' => ['boolean', '1'],
-                    'Reminder to customers' => ['boolean', '1'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '1'],
-                    'Instant offers with flash message' => ['value', '40'],
-                    'Offers upload per quarter' => ['value', '30'],
-                    'Scratch and win contest' => ['value', '20'],
-                    'Lucky draw' => ['value', '3'],
-                    'Number of contests per quarter' => ['value', '3'],
-                    'Number of uploads / Live telecasts' => ['value', '3'],
+                    'Logo on home screen' => ['boolean', '0', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '1', 10],
+                    'Reminder to customers' => ['boolean', '1', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
+                    'Instant offers with flash message' => ['value', '40', 2],
+                    'Offers upload per quarter' => ['value', '30', 1],
+                    'Scratch and win contest' => ['value', '20', 4],
+                    'Lucky draw' => ['value', '3', 5],
+                    'Number of contests per quarter' => ['value', '3', 3],
+                    'Number of uploads / Live telecasts' => ['value', '3', 6],
                 ]
             ],
             [
@@ -101,16 +101,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'annually',
                 'price' => 6000,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '0'],
-                    'Offer booking facility for customers with payment' => ['boolean', '1'],
-                    'Reminder to customers' => ['boolean', '1'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '1'],
-                    'Instant offers with flash message' => ['value', '130'],
-                    'Offers upload per quarter' => ['value', '110'],
-                    'Scratch and win contest' => ['value', '75'],
-                    'Lucky draw' => ['value', '12'],
-                    'Number of contests per quarter' => ['value', '12'],
-                    'Number of uploads / Live telecasts' => ['value', '12'],
+                    'Logo on home screen' => ['boolean', '0', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '1', 10],
+                    'Reminder to customers' => ['boolean', '1', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
+                    'Instant offers with flash message' => ['value', '130', 2],
+                    'Offers upload per quarter' => ['value', '110', 1],
+                    'Scratch and win contest' => ['value', '75', 4],
+                    'Lucky draw' => ['value', '12', 5],
+                    'Number of contests per quarter' => ['value', '12', 3],
+                    'Number of uploads / Live telecasts' => ['value', '12', 6],
                 ]
             ],
             [
@@ -118,16 +118,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'monthly',
                 'price' => 350,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '0'],
-                    'Offer booking facility for customers with payment' => ['boolean', '0'],
-                    'Reminder to customers' => ['boolean', '0'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '0'],
-                    'Instant offers with flash message' => ['value', '0'],
-                    'Offers upload per quarter' => ['value', '3'],
-                    'Scratch and win contest' => ['value', '1'],
-                    'Lucky draw' => ['value', '0'],
-                    'Number of contests per quarter' => ['value', '0'],
-                    'Number of uploads / Live telecasts' => ['value', '0'],
+                    'Logo on home screen' => ['boolean', '0', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '0', 10],
+                    'Reminder to customers' => ['boolean', '0', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '0', 9],
+                    'Instant offers with flash message' => ['value', '0', 2],
+                    'Offers upload per quarter' => ['value', '3', 1],
+                    'Scratch and win contest' => ['value', '1', 4],
+                    'Lucky draw' => ['value', '0', 5],
+                    'Number of contests per quarter' => ['value', '0', 3],
+                    'Number of uploads / Live telecasts' => ['value', '0', 6],
                 ]
             ],
             [
@@ -135,16 +135,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'quaterly',
                 'price' => 1000,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '0'],
-                    'Offer booking facility for customers with payment' => ['boolean', '0'],
-                    'Reminder to customers' => ['boolean', '0'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '0'],
-                    'Instant offers with flash message' => ['value', '0'],
-                    'Offers upload per quarter' => ['value', '10'],
-                    'Scratch and win contest' => ['value', '3'],
-                    'Lucky draw' => ['value', '0'],
-                    'Number of contests per quarter' => ['value', '0'],
-                    'Number of uploads / Live telecasts' => ['value', '0'],
+                    'Logo on home screen' => ['boolean', '0', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '0', 10],
+                    'Reminder to customers' => ['boolean', '0', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '0', 9],
+                    'Instant offers with flash message' => ['value', '0', 2],
+                    'Offers upload per quarter' => ['value', '10', 1],
+                    'Scratch and win contest' => ['value', '3', 4],
+                    'Lucky draw' => ['value', '0', 5],
+                    'Number of contests per quarter' => ['value', '0', 3],
+                    'Number of uploads / Live telecasts' => ['value', '0', 6],
                 ]
             ],
             [
@@ -152,16 +152,16 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'annually',
                 'price' => 3500,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '0'],
-                    'Offer booking facility for customers with payment' => ['boolean', '0'],
-                    'Reminder to customers' => ['boolean', '0'],
-                    'Monthly viewers / redemption data with analysis' => ['boolean', '0'],
-                    'Instant offers with flash message' => ['value', '0'],
-                    'Offers upload per quarter' => ['value', '35'],
-                    'Scratch and win contest' => ['value', '12'],
-                    'Lucky draw' => ['value', '0'],
-                    'Number of contests per quarter' => ['value', '0'],
-                    'Number of uploads / Live telecasts' => ['value', '0'],
+                    'Logo on home screen' => ['boolean', '0', 7],
+                    'Offer booking facility for customers with payment' => ['boolean', '0', 10],
+                    'Reminder to customers' => ['boolean', '0', 8],
+                    'Monthly viewers / redemption data with analysis' => ['boolean', '0', 9],
+                    'Instant offers with flash message' => ['value', '0', 2],
+                    'Offers upload per quarter' => ['value', '35', 1],
+                    'Scratch and win contest' => ['value', '12', 4],
+                    'Lucky draw' => ['value', '0', 5],
+                    'Number of contests per quarter' => ['value', '0', 3],
+                    'Number of uploads / Live telecasts' => ['value', '0', 6],
                 ]
             ],
         ];
@@ -179,13 +179,13 @@ class SubscriptionSeeder extends Seeder
 
             $subscription->features()->detach();
 
-            foreach ($plan['features'] as $featureName => [$type, $value]) {
+            foreach ($plan['features'] as $featureName => [$type, $value, $sort_order]) {
                 $feature = Feature::firstOrCreate(
                     ['name' => $featureName],
                     ['type' => $type]
                 );
 
-                $subscription->features()->attach($feature->id, ['value' => $value]);
+                $subscription->features()->attach($feature->id, ['value' => $value, 'sort_order' => $sort_order]);
             }
         }
     }

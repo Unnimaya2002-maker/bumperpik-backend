@@ -10,6 +10,8 @@ class Feature extends Model
 
     public function subscriptions()
     {
-        return $this->belongsToMany(Subscription::class, 'subscription_feature_access')->withPivot('value')->withTimestamps();
+        return $this->belongsToMany(Subscription::class, 'subscription_feature_access')
+            ->withPivot('value', 'sort_order')
+            ->withTimestamps();
     }
 }
