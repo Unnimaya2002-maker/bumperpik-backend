@@ -51,7 +51,7 @@ class SubscriptionController extends Controller
                     return $query->where('time_period', $request->time_period);
                 }),
             ],
-            'time_period' => 'required|in:monthly,quaterly,annual',
+            'time_period' => 'required|in:monthly,quaterly,annually',
             'price' => 'required|numeric',
             'features' => 'nullable|array',
         ], [
@@ -106,7 +106,7 @@ class SubscriptionController extends Controller
                     ->where(fn($query) => $query->where('time_period', $request->time_period))
                     ->ignore($subscription->id),
             ],
-            'time_period' => 'required|in:monthly,quaterly,annual',
+            'time_period' => 'required|in:monthly,quaterly,annually',
             'price' => 'required|numeric',
             'features' => 'nullable|array',
         ], [

@@ -18,7 +18,8 @@ class EventResource extends JsonResource
         $now = \Carbon\Carbon::now();
         $startDate = \Carbon\Carbon::parse($this->start_date);
         $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date) : null;
-        $isExpired = $endDate && $endDate->isPast();
+        $endDateTime = $this->end_date ? \Carbon\Carbon::parse($this->end_date . ' ' . ($this->end_time ?? '23:59:59')) : null;
+        $isExpired = $endDateTime && $endDateTime->isPast();
         $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
 
         return [
