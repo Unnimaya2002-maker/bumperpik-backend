@@ -61,13 +61,14 @@ class StoreOfferRequest extends FormRequest
             $activeSubscription = $vendor->activeSubscription;
             $features = $vendor->activeSubscription->subscription->features ?? [];
 
-            $limit = collect($features)->firstWhere('name', 'Offer upload per quarter')->pivot['value'] ?? null;
+            $limit = collect($features)->firstWhere('id', 6)->pivot['value'] ?? null;
 
             $periodStart = $activeSubscription->start_date;
             $periodEnd = $activeSubscription->end_date;
 
             if ($limit !== null && $limit !== 'Unlimited') {
                 $currentOffers = Promotion::withTrashed()
+                    ->where('type', 'offer')
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])
                     ->count();

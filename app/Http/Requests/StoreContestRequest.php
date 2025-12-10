@@ -36,6 +36,38 @@ class StoreContestRequest extends FormRequest
         ];
     }
 
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $vendor = auth('vendor')->user();
+
+            if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
+                $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
+                return;
+            }
+
+            $activeSubscription = $vendor->activeSubscription;
+            $features = $vendor->activeSubscription->subscription->features ?? [];
+
+            $limit = collect($features)->firstWhere('id', 9)->pivot['value'] ?? null;
+
+            $periodStart = $activeSubscription->start_date;
+            $periodEnd = $activeSubscription->end_date;
+
+            if ($limit !== null && $limit !== 'Unlimited') {
+                $currentOffers = Promotion::withTrashed()
+                    ->where('type', 'contest')
+                    ->where('vendor_id', $vendor->id)
+                    ->whereBetween('created_at', [$periodStart, $periodEnd])
+                    ->count();
+
+                if ($currentOffers >= (int) $limit) {
+                    $validator->errors()->add('offer_limit', 'You have reached your offer upload limit.');
+                }
+            }
+        });
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $firstError = collect($validator->errors()->all())->first();
