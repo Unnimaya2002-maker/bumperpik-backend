@@ -24,7 +24,14 @@ class VendorDetailsResource extends JsonResource
             'phone_number' => $this->phone_number,
             'email' => $this->email,
             'dob' => $this->dob,
-            'category' => optional($this->category)->name,
+            'categories' => $this->categories ? $this->categories->map(function ($category) {
+                return [
+                    'id' => $category->id,
+                    'name' => $category->name,
+                    'slug' => $category->slug,
+                    'image' => $category->image,
+                ];
+            }) : [],
             'establishment_address' => $this->establishment_address,
             'outlet_address' => $this->outlet_address,
             'gst_number' => $this->gst_number,
