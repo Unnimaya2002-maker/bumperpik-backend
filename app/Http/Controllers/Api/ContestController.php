@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\DeleteContestRequest;
 use App\Http\Requests\StoreContestRequest;
 use App\Http\Requests\UpdateContestRequest;
+use App\Http\Requests\WithdrawContestRequest;
 use App\Http\Resources\ContestRegistrationResource;
 use App\Http\Resources\ContestRegistrationWithSubmissionsResource;
 use App\Http\Resources\ContestResource;
 use App\Http\Resources\ContestSubmissionResource;
+use App\Http\Resources\ContestWithdrawalResource;
 use App\Http\Resources\CustomerContestResource;
 use App\Models\Promotion;
+use App\Models\PromotionRegistration;
 use App\Models\User;
 use App\Notifications\VendorContestModified;
 use App\Services\ContestService;
@@ -127,7 +130,7 @@ class ContestController extends Controller
 
     public function customercontests()
     {
-        
+
         $contests = Promotion::with(['media', 'vendor'])
             ->where('type', 'contest')
             ->where('approval', 'Accepted')
@@ -136,11 +139,32 @@ class ContestController extends Controller
                 $query->whereDate('end_date', '>=', now())
                     ->orWhereNull('end_date');
             })->get();
-            
+
         return response()->json([
             'code' => 200,
             'message' => 'Contests fetched successfully!',
             'data' => CustomerContestResource::collection($contests),
+        ]);
+    }
+
+    public function withdrawContest(WithdrawContestRequest $request)
+    {
+        $customer = auth('customer')->user();
+        $contestId = $request->validated()['contest_id'];
+
+        // Find the registration for this customer
+        $registration = PromotionRegistration::where('promotion_id', $contestId)
+            ->where('customer_id', $customer->id)
+            ->firstOrFail();
+
+        // Soft delete the registration (withdraw from contest)
+        $registration->delete();
+
+        $contest = Promotion::find($contestId);
+
+        return (new ContestWithdrawalResource($contest))->additional([
+            'code' => 200,
+            'message' => 'Successfully withdrawn from the contest!'
         ]);
     }
 }

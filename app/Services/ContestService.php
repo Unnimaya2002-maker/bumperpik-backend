@@ -79,4 +79,20 @@ class ContestService
         $contest->update(['deleted_reason' => $reason]);
         $contest->delete();
     }
+
+    public function withdrawContest(int $contestId): Promotion
+    {
+        $vendor = auth('vendor')->user();
+
+        // Find the contest and verify vendor owns it
+        $contest = Promotion::where('id', $contestId)
+            ->where('vendor_id', $vendor->id)
+            ->where('type', 'contest')
+            ->firstOrFail();
+
+        // Update approval status to 'Withdrawn'
+        $contest->update(['approval' => 'Withdrawn']);
+
+        return $contest;
+    }
 }

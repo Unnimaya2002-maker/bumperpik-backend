@@ -201,6 +201,7 @@ Route::prefix('customer')->group(function () {
 
         Route::get('/contests', [ContestController::class, 'customercontests']);
         Route::get('/contests/{id}', [ContestController::class, 'show']);
+        Route::post('/contests/withdraw', [ContestController::class, 'withdrawContest']);
 
         // Contest Registeration
         Route::get('/contest-registerations', [ContestRegistrationController::class, 'index']);
