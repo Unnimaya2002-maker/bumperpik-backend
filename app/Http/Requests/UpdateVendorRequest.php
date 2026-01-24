@@ -63,6 +63,8 @@ class UpdateVendorRequest extends FormRequest
             'gst_number'         => 'nullable|string|max:20',
             'start_time'  => 'nullable|date_format:h:i A',
             'close_time'  => 'nullable|date_format:h:i A',
+            'category_ids' => 'nullable|array',
+            'category_ids.*' => 'required_with:category_ids|integer|exists:categories,id',
         ];
     }
 

@@ -30,6 +30,10 @@ class VendorAuthService
 {
     public function create(array $data): Vendor
     {
+        // Extract category_ids before updating vendor attributes
+        $categoryIds = $data['category_ids'] ?? [];
+        unset($data['category_ids']);
+
         if (isset($data['gst_certificate']) && $data['gst_certificate'] instanceof UploadedFile) {
             $path = $data['gst_certificate']->store('gst-certificates', 's3');
             $data['gst_certificate'] = Storage::disk('s3')->url($path);
@@ -55,10 +59,17 @@ class VendorAuthService
             }
         }
 
-        return Vendor::updateOrCreate(
+        $vendor = Vendor::updateOrCreate(
             ['id' => $data['vendor_id']],
             $data
         );
+
+        // Sync multiple categories
+        if (!empty($categoryIds)) {
+            $vendor->categories()->sync($categoryIds);
+        }
+
+        return $vendor;
     }
 
     public function sendOtp(string $phone): array
@@ -214,7 +225,26 @@ class VendorAuthService
 
     public function updateProfile($vendor, array $data)
     {
+        // Extract category_ids if provided and remove before updating attributes
+        $categoryIds = $data['category_ids'] ?? null;
+        if (array_key_exists('category_ids', $data)) {
+            unset($data['category_ids']);
+        }
+
+        // Handle image upload if present
+        if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
+            $path = $data['image']->store('vendor-profiles', 's3');
+            $data['image'] = Storage::disk('s3')->url($path);
+        }
+
         $vendor->update($data);
+
+        // Sync categories when provided
+        if (!is_null($categoryIds)) {
+            // If empty array provided, detach all categories
+            $vendor->categories()->sync($categoryIds);
+        }
+
         return $vendor;
     }
 
@@ -281,7 +311,7 @@ class VendorAuthService
             ->whereNotNull('end_date')
             ->whereDate('end_date', '<', $now)
             ->count();
-        
+
         $availedOffersCount = CartPromotion::where('status', 0)
             ->whereHas('promotion', function ($q) use ($vendorId) {
                 $q->where('vendor_id', $vendorId);

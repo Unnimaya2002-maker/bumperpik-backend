@@ -16,15 +16,40 @@ class VendorProfileResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        // Prepare image URL safely — only use S3 when bucket is configured
+        $imageUrl = null;
+        if ($this->image) {
+            try {
+                $s3Bucket = config('filesystems.disks.s3.bucket') ?? env('AWS_BUCKET');
+                if (!empty($s3Bucket)) {
+                    $imageUrl = Storage::disk('s3')->url($this->image);
+                } else {
+                    $imageUrl = $this->image;
+                }
+            } catch (\Exception $e) {
+                $imageUrl = $this->image;
+            }
+        }
+
         return [
             'id' => $this->id,
             'profile_code' => $this->profile_code,
-            'image_url' => $this->image ? Storage::disk('s3')->url($this->image) : null,
+            'image_url' => $imageUrl,
             'name' => $this->name,
             'phone_number' => $this->phone_number,
             'email' => $this->email,
             'dob' => $this->dob,
-            'category' => optional($this->category)->name,
+            'categories' => $this->categories ? $this->categories->map(function ($category) {
+                return [
+                    'id' => $category->id,
+                    'name' => $category->name,
+                    'slug' => $category->slug,
+                    'image' => $category->image,
+                    'created_at' => $category->created_at,
+                    'updated_at' => $category->updated_at,
+                    'parent_id' => $category->parent_id,
+                ];
+            }) : [],
             'establishment_name' => $this->establishment_name,
             'brand_name' => $this->brand_name,
             'establishment_address' => $this->establishment_address,

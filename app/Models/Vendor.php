@@ -11,7 +11,7 @@ use Carbon\Carbon;
 class Vendor extends Authenticatable implements JWTSubject
 {
     use Notifiable;
-    
+
     protected $fillable = [
         'profile_code',
         'image',
@@ -66,6 +66,11 @@ class Vendor extends Authenticatable implements JWTSubject
     public function getJWTCustomClaims(): array
     {
         return [];
+    }
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_vendor');
     }
 
     public function category()
