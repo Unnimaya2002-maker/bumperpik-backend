@@ -42,6 +42,7 @@ class ContestController extends Controller
 
     public function store(StoreContestRequest $request)
     {
+
         $data = $request->validated();
 
         $contest = $this->contestService->create($data, $request->file('media') ?? []);
