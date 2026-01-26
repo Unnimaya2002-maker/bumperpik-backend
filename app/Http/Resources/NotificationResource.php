@@ -20,14 +20,69 @@ class NotificationResource extends JsonResource
             default => 'admin',
         };
 
+        // Extract notification type and ID from data
+        $notificationType = $this->getNotificationType();
+        $relatedId = $this->getRelatedId();
+
         return [
             'topic' => $topic,
             'notification' => [
                 'id' => $this->id,
                 'title' => $this->data['title'] ?? 'No Title',
                 'body' => $this->data['message'] ?? $this->data['body'] ?? $this->data['description'] ?? 'No Message',
+                'type' => $notificationType,
+                'related_id' => $relatedId,
                 'sent_at' => $this->created_at?->format('Y-m-d H:i:s'),
             ]
         ];
+    }
+
+    /**
+     * Determine notification type based on available data
+     */
+    private function getNotificationType(): string
+    {
+        $data = $this->data;
+
+        if (isset($data['offer_id'])) {
+            return 'offer';
+        } elseif (isset($data['event_id'])) {
+            return 'event';
+        } elseif (isset($data['campaign_id'])) {
+            return 'campaign';
+        } elseif (isset($data['contest_id'])) {
+            return 'contest';
+        } elseif (isset($data['scratch_card_id'])) {
+            return 'scratch_card';
+        } elseif (isset($data['ticket_id'])) {
+            return 'ticket';
+        } elseif (isset($data['promotion_id'])) {
+            return 'promotion';
+        } elseif (isset($data['vendor_id'])) {
+            return 'vendor';
+        } elseif (isset($data['customer_id'])) {
+            return 'customer';
+        }
+
+        return 'general';
+    }
+
+    /**
+     * Get the related ID for the notification
+     */
+    private function getRelatedId(): ?int
+    {
+        $data = $this->data;
+
+        return $data['offer_id']
+            ?? $data['event_id']
+            ?? $data['campaign_id']
+            ?? $data['contest_id']
+            ?? $data['scratch_card_id']
+            ?? $data['ticket_id']
+            ?? $data['promotion_id']
+            ?? $data['vendor_id']
+            ?? $data['customer_id']
+            ?? null;
     }
 }

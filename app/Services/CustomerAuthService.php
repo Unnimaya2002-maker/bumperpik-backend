@@ -123,4 +123,17 @@ class CustomerAuthService
         $customer->update($data);
         return $customer;
     }
+
+    public function getCounts(Customer $customer): array
+    {
+        $favoritesCount = $customer->favouritePromotions()->count();
+        $cartItemsCount = $customer->cart_offers()->count();
+        $notificationCount = $customer->notifications()->count();
+
+        return [
+            'favorites_count' => $favoritesCount,
+            'cart_items_count' => $cartItemsCount,
+            'notification_count' => $notificationCount,
+        ];
+    }
 }

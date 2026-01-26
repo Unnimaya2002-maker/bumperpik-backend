@@ -59,4 +59,16 @@ class CustomerController extends Controller
             'message' => 'Customer location updated successfully!'
         ]);
     }
+
+    public function getCounts()
+    {
+        $customer = auth('customer')->user();
+        $counts = $this->customerService->getCounts($customer);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Counts fetched successfully!',
+            'data' => $counts
+        ]);
+    }
 }
