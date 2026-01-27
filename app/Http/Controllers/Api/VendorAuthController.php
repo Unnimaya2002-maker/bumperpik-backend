@@ -16,6 +16,8 @@ use App\Http\Resources\VendorDetailsResource;
 use App\Http\Resources\VendorLoginResource;
 use App\Http\Resources\VendorRegisterResource;
 use App\Http\Requests\VendorSelectAdsSubscriptionRequest;
+use App\Http\Requests\UpgradeSubscriptionRequest;
+use App\Http\Resources\SubscriptionUpgradeResource;
 use App\Services\VendorAuthService;
 
 use Tymon\JWTAuth\Facades\JWTAuth;
@@ -220,6 +222,20 @@ class VendorAuthController extends Controller
             'code' => 200,
             'message' => 'Vendor dashboard fetched successfully!',
             'dashboard_stats' => $dashboardStats
+        ]);
+    }
+
+    public function upgradeSubscription(UpgradeSubscriptionRequest $request)
+    {
+        $vendor = auth('vendor')->user();
+        $subscriptionId = $request->validated()['subscription_id'];
+
+        $result = $this->vendorAuthService->upgradeSubscription($vendor, $subscriptionId);
+
+        return (new SubscriptionUpgradeResource($result['subscription']))->additional([
+            'code' => $result['code'],
+            'message' => $result['message'],
+            'calculations' => $result['calculations'] ?? null
         ]);
     }
 }

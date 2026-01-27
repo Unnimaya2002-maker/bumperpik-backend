@@ -423,4 +423,171 @@ class VendorAuthService
             'expired_ads_count' => $expiredAdsCount,
         ];
     }
+
+    public function upgradeSubscription(Vendor $vendor, int $newSubscriptionId): array
+    {
+        $currentSubscription = $vendor->activeSubscription;
+        $newSubscription = Subscription::findOrFail($newSubscriptionId);
+
+        // Check if vendor has an active subscription
+        if (!$currentSubscription) {
+            return [
+                'success' => false,
+                'message' => 'No active subscription found. Please purchase a subscription first.',
+                'code' => 400,
+            ];
+        }
+
+        $currentEndDate = Carbon::parse($currentSubscription->end_date);
+        $today = Carbon::now();
+
+        // Scenario 1: Plan expired or expiring today - simple upgrade after expiry
+        if ($today->greaterThanOrEqualTo($currentEndDate)) {
+            return $this->simpleUpgrade($vendor, $currentSubscription, $newSubscription);
+        }
+
+        // Scenario 2: Mid-plan upgrade with prorated calculation
+        return $this->midPlanUpgrade($vendor, $currentSubscription, $newSubscription);
+    }
+
+    /**
+     * Scenario 1: Upgrade after current plan expires
+     * No proration, new plan starts after expiry
+     */
+    private function simpleUpgrade(Vendor $vendor, VendorSubscription $currentSub, Subscription $newSub): array
+    {
+        $newStartDate = Carbon::parse($currentSub->end_date)->addDay();
+        $timePeriodDays = $this->getTimePeriodDays($newSub->time_period);
+        $newEndDate = $newStartDate->copy()->addDays($timePeriodDays);
+
+        $newVendorSubscription = VendorSubscription::create([
+            'vendor_id' => $vendor->id,
+            'subscription_id' => $newSub->id,
+            'status' => 0,
+            'start_date' => $newStartDate,
+            'end_date' => $newEndDate,
+            'payment_transaction_id' => 'PENDING_' . time(),
+        ]);
+
+        return [
+            'success' => true,
+            'message' => 'Subscription upgraded successfully! New plan will activate after current plan expires.',
+            'code' => 200,
+            'data' => [
+                'upgrade_type' => 'simple',
+                'current_plan_expires' => $currentSub->end_date,
+                'new_plan_starts' => $newStartDate->format('Y-m-d'),
+                'new_plan_expires' => $newEndDate->format('Y-m-d'),
+                'new_subscription_name' => $newSub->name,
+                'new_subscription_price' => $newSub->price,
+                'amount_to_pay' => $newSub->price,
+                'gst_included' => true,
+            ],
+        ];
+    }
+
+    /**
+     * Scenario 2: Upgrade during active period with prorated amount
+     * Calculate remaining value, reverse GST, carry forward base amount, apply new GST
+     */
+    private function midPlanUpgrade(Vendor $vendor, VendorSubscription $currentSub, Subscription $newSub): array
+    {
+        $currentStartDate = Carbon::parse($currentSub->start_date);
+        $currentEndDate = Carbon::parse($currentSub->end_date);
+        $today = Carbon::now();
+
+        // Calculate remaining days in current plan
+        $totalDays = $currentStartDate->diffInDays($currentEndDate);
+        $usedDays = $currentStartDate->diffInDays($today);
+        $remainingDays = $totalDays - $usedDays;
+
+        // Get current subscription details
+        $currentSubscription = $currentSub->subscription;
+        $currentPrice = $currentSubscription->price;
+
+        // Assume GST rate (configure as needed)
+        $gstRate = 0.18; // 18% GST
+
+        // Calculate remaining value with GST reverse
+        $amountWithGst = $currentPrice;
+        $gstAmount = $amountWithGst / (1 + $gstRate) * $gstRate;
+        $baseAmount = $amountWithGst - $gstAmount;
+
+        // Prorate remaining base amount
+        $dailyBaseAmount = $baseAmount / $totalDays;
+        $proratedBaseAmount = $dailyBaseAmount * $remainingDays;
+
+        // Get new subscription details
+        $newPrice = $newSub->price;
+        $newGstAmount = $newPrice * $gstRate;
+        $newBaseAmount = $newPrice - $newGstAmount;
+
+        // Calculate amount to pay for new plan
+        $amountToPay = $newPrice - $proratedBaseAmount;
+
+        // Create new subscription
+        $timePeriodDays = $this->getTimePeriodDays($newSub->time_period);
+        $newStartDate = $today;
+        $newEndDate = $newStartDate->copy()->addDays($timePeriodDays);
+
+        VendorSubscription::create([
+            'vendor_id' => $vendor->id,
+            'subscription_id' => $newSub->id,
+            'status' => 1,
+            'start_date' => $newStartDate,
+            'end_date' => $newEndDate,
+            'payment_transaction_id' => 'PENDING_' . time(),
+        ]);
+
+        // Soft delete or mark old subscription as inactive if desired
+        // $currentSub->update(['status' => 0]);
+
+        return [
+            'success' => true,
+            'message' => 'Subscription upgraded with prorated calculation.',
+            'code' => 200,
+            'data' => [
+                'upgrade_type' => 'mid_plan',
+                'current_plan_remaining_days' => $remainingDays,
+                'current_plan_details' => [
+                    'name' => $currentSubscription->name,
+                    'original_price' => $currentPrice,
+                    'gst_amount' => round($gstAmount, 2),
+                    'base_amount' => round($baseAmount, 2),
+                ],
+                'proration_details' => [
+                    'daily_base_amount' => round($dailyBaseAmount, 2),
+                    'prorated_base_amount_for_remaining_days' => round($proratedBaseAmount, 2),
+                    'gst_reversed' => round($gstAmount, 2),
+                ],
+                'new_plan_details' => [
+                    'name' => $newSub->name,
+                    'price' => $newPrice,
+                    'gst_amount' => round($newGstAmount, 2),
+                    'base_amount' => round($newBaseAmount, 2),
+                ],
+                'payment_calculation' => [
+                    'new_plan_price' => $newPrice,
+                    'carried_forward_base_amount' => round($proratedBaseAmount, 2),
+                    'amount_to_pay' => round($amountToPay, 2),
+                ],
+                'new_plan_starts' => $newStartDate->format('Y-m-d H:i:s'),
+                'new_plan_expires' => $newEndDate->format('Y-m-d'),
+            ],
+        ];
+    }
+
+    /**
+     * Convert time period string to days
+     */
+    private function getTimePeriodDays(string $timePeriod): int
+    {
+        return match ($timePeriod) {
+            'monthly' => 30,
+            'quarterly' => 90,
+            'quarterly_6months' => 180,
+            'annually' => 365,
+            default => 30,
+        };
+    }
 }

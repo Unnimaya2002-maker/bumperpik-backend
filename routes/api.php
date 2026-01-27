@@ -58,6 +58,7 @@ Route::prefix('vendor')->group(function () {
         Route::post('/notifications/destroy', [NotificationController::class, 'destroy']);
 
         Route::post('/select-subscription', [VendorAuthController::class, 'selectSubscription']);
+        Route::post('/upgrade-subscription', [VendorAuthController::class, 'upgradeSubscription']);
         Route::post('/registration-confirm', [VendorAuthController::class, 'registrationConfirm']);
         Route::post('/subscribe-ads-subscription', [VendorAuthController::class, 'subscribeAdsSubscription']);
 
