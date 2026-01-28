@@ -48,6 +48,17 @@ class VendorProfileResource extends JsonResource
                     'created_at' => $category->created_at,
                     'updated_at' => $category->updated_at,
                     'parent_id' => $category->parent_id,
+                    'subcategory' => $category->subcategory ? $category->subcategory->map(function ($sub) {
+                        return [
+                            'id' => $sub->id,
+                            'name' => $sub->name,
+                            'slug' => $sub->slug,
+                            'image' => $sub->image,
+                            'created_at' => $sub->created_at,
+                            'updated_at' => $sub->updated_at,
+                            'parent_id' => $sub->parent_id,
+                        ];
+                    }) : [],
                 ];
             }) : [],
             'establishment_name' => $this->establishment_name,
