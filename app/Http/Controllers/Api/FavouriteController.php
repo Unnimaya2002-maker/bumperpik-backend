@@ -19,12 +19,12 @@ class FavouriteController extends Controller
             // Unfavourite
             $customer->favouritePromotions()->detach($promotion->id);
             $status = 'removed';
-            Helper::sendMasterNotification($customer, 'favorite_removed');
+            // Helper::sendMasterNotification($customer, 'favorite_removed');
         } else {
             // Favourite
             $customer->favouritePromotions()->attach($promotion->id);
             $status = 'added';
-            Helper::sendMasterNotification($customer, 'favorite_added');
+            // Helper::sendMasterNotification($customer, 'favorite_added');
         }
 
         return response()->json([

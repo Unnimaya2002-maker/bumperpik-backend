@@ -61,9 +61,9 @@ class OfferController extends Controller
 
         $offer->save();
         if ($request->approval === 'Rejected') {
-            Helper::sendMasterNotification($offer->vendor, 'offer_rejected');
+            Helper::sendMasterNotification($offer->vendor, 'offer_rejected', ['offer_id' => $offer->id]);
         } else {
-            Helper::sendMasterNotification($offer->vendor, 'offer_approved');
+            Helper::sendMasterNotification($offer->vendor, 'offer_approved', ['offer_id' => $offer->id]);
         }
 
         if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {

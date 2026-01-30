@@ -39,7 +39,7 @@ class EventController extends Controller
     public function store(StoreEventRequest $request)
     {
         $event = $this->eventService->create($request->validated(), $request->file('banner_image'));
-        Helper::sendMasterNotification(auth('vendor')->user(), 'event_added');
+        Helper::sendMasterNotification(auth('vendor')->user(), 'event_added', ['event_id' => $event->id]);
 
         return response()->json([
             'code' => 201,

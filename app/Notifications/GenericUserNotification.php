@@ -14,15 +14,17 @@ class GenericUserNotification extends Notification
     public string $title;
     public string $description;
     protected $fcmResult;
+    protected $data;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct(string $title, string $description, $fcmResult = null)
+    public function __construct(string $title, string $description, $fcmResult = null, array $data = [])
     {
         $this->title = $title;
         $this->description = $description;
         $this->fcmResult = $fcmResult;
+        $this->data = $data;
     }
 
     /**
@@ -46,6 +48,7 @@ class GenericUserNotification extends Notification
             'title' => $this->title,
             'description' => $this->description,
             'fcm_result' => $this->fcmResult,
+            'data' => $this->data,
         ];
     }
 }

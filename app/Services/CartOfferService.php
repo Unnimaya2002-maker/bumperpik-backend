@@ -97,7 +97,7 @@ class CartOfferService
         ->get();
 
         foreach ($customers as $customer) {
-            Helper::sendMasterNotification($customer, 'offers_redeem_reminder');
+            Helper::sendMasterNotification($customer, 'offers_redeem_reminder', ['offer_id' => $promotionId]);
         }
 
         return $customers;

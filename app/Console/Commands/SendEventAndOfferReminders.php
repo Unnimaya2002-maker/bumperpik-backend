@@ -51,7 +51,8 @@ class SendEventAndOfferReminders extends Command
                         new GenericUserNotification(
                             $eventMaster->title . ' - ' . $event->name,
                             $eventMaster->description,
-                            $fcmResult
+                            $fcmResult,
+                            ['event_id' => $event->id]
                         )
                     );
                 }
@@ -75,7 +76,7 @@ class SendEventAndOfferReminders extends Command
                 ->chunk(500, function ($carts) use ($offer) {
                     foreach ($carts as $cart) {
                         if ($cart->customer) {
-                            Helper::sendMasterNotification($cart->customer, 'offer_expiry');
+                            Helper::sendMasterNotification($cart->customer, 'offer_expiry', ['offer_id' => $offer->id]);
                         }
                     }
                 });
@@ -94,7 +95,7 @@ class SendEventAndOfferReminders extends Command
             ->chunk(500, function ($cartOffers) {
                 foreach ($cartOffers as $cartOffer) {
                     if ($cartOffer->customer) {
-                        Helper::sendMasterNotification($cartOffer->customer, 'offers_redeem_reminder');
+                        Helper::sendMasterNotification($cartOffer->customer, 'offers_redeem_reminder', ['offer_id' => $cartOffer->promotion_id]);
 
                         $cartOffer->update([
                             'redeem_reminded_at' => now()

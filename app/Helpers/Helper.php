@@ -33,7 +33,7 @@ class Helper
         };
     }
 
-    public static function sendMasterNotification($notifiable, string $type): void
+    public static function sendMasterNotification($notifiable, string $type, array $payload = []): void
     {
         $master = MasterNotification::where('type', $type)->first();
         if ($master && $notifiable) {
@@ -43,7 +43,8 @@ class Helper
                     ->sendToDevice($notifiable->device_token, $master->title, $master->description);
             }
 
-            $notifiable->notify(new GenericUserNotification($master->title, $master->description, $fcmResult));
+            // Pass payload so notification data can include entity ids/types
+            $notifiable->notify(new GenericUserNotification($master->title, $master->description, $fcmResult, $payload));
         }
     }
 }

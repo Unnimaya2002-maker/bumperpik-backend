@@ -74,7 +74,7 @@ class CustomerAuthController extends Controller
                 ], 404);
             }
             $token = \Tymon\JWTAuth\Facades\JWTAuth::fromUser($customer);
-            Helper::sendMasterNotification($customer, 'otp_success');
+            // Helper::sendMasterNotification($customer, 'otp_success');
             return (new CustomerResource($customer))->additional([
                 'code' => 200,
                 'message' => 'Login successful (test OTP)',
@@ -96,7 +96,7 @@ class CustomerAuthController extends Controller
             ], 422);
         }
 
-        Helper::sendMasterNotification($result['customer'], 'otp_success');
+        // Helper::sendMasterNotification($result['customer'], 'otp_success');
 
         return (new CustomerResource($result['customer']))->additional([
             'code' => 200,

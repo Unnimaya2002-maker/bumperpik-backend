@@ -41,12 +41,12 @@ class CartOfferController extends Controller
         $customer = auth('customer')->user();
         $avail_offers = $this->cartOfferService->create($request->validated());
 
-        Helper::sendMasterNotification($avail_offers->promotion->vendor, 'offer_avail');
+        // Helper::sendMasterNotification($avail_offers->promotion->vendor, 'offer_avail');
 
         if ($customer->favouritePromotions()->where('promotion_id', $request->input('offer_id'))->exists()) {
             // Unfavourite
             $customer->favouritePromotions()->detach($request->input('offer_id'));
-            Helper::sendMasterNotification($customer, 'favorite_removed');
+            // Helper::sendMasterNotification($customer, 'favorite_removed');
         }
 
         return response()->json([
@@ -105,8 +105,8 @@ class CartOfferController extends Controller
             $this->cartOfferService->redeem($cartOffer->id);
         }
 
-        Helper::sendMasterNotification($customer, 'offer_redeemed');
-        Helper::sendMasterNotification(auth('vendor')->user(), 'offer_redeemed_to_vendor');
+        Helper::sendMasterNotification($customer, 'offer_redeemed', ['offer_id' => $offerId]);
+        Helper::sendMasterNotification(auth('vendor')->user(), 'offer_redeemed_to_vendor', ['offer_id' => $offerId]);
 
         return response()->json([
             'code' => 200,

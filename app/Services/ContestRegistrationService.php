@@ -34,10 +34,10 @@ class ContestRegistrationService
             $contest_registeration->save();
 
             if ($data['winners'][$key] == '1') {
-                Helper::sendMasterNotification(Customer::find($contest_registeration->customer_id), 'contest_winners');
+                Helper::sendMasterNotification(Customer::find($contest_registeration->customer_id), 'contest_winners', ['contest_id' => $contest_registeration->promotion_id]);
             }
 
-            Helper::sendMasterNotification(Customer::find($contest_registeration->customer_id), 'contest_positions');
+            Helper::sendMasterNotification(Customer::find($contest_registeration->customer_id), 'contest_positions', ['contest_id' => $contest_registeration->promotion_id]);
         }
     }
 
