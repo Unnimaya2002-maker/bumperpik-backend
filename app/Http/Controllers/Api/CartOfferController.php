@@ -105,8 +105,8 @@ class CartOfferController extends Controller
             $this->cartOfferService->redeem($cartOffer->id);
         }
 
-        Helper::sendMasterNotification($customer, 'offer_redeemed', ['offer_id' => $offerId]);
-        Helper::sendMasterNotification(auth('vendor')->user(), 'offer_redeemed_to_vendor', ['offer_id' => $offerId]);
+        Helper::sendMasterNotification($customer, 'offer_redeemed', ['id' => $offerId, 'type' => 'offer_redeemed']);
+        Helper::sendMasterNotification(auth('vendor')->user(), 'offer_redeemed_to_vendor', ['id' => $offerId, 'type' => 'offer_redeemed_to_vendor']);
 
         return response()->json([
             'code' => 200,
