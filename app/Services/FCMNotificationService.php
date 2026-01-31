@@ -54,7 +54,7 @@ class FCMNotificationService
         return $response->json();
     }
 
-    public function sendToDevice($token, $title, $body)
+    public function sendToDevice($token, $title, $body, $data = [])
     {
         $accessToken = $this->getAccessToken();
 
@@ -69,6 +69,19 @@ class FCMNotificationService
                 ],
             ]
         ];
+
+        if (!empty($data) && is_array($data)) {
+            $message['message']['data'] = [];
+            foreach ($data as $k => $v) {
+                if (is_bool($v)) {
+                    $message['message']['data'][$k] = $v ? '1' : '0';
+                } elseif (is_scalar($v)) {
+                    $message['message']['data'][$k] = (string) $v;
+                } else {
+                    $message['message']['data'][$k] = json_encode($v);
+                }
+            }
+        }
 
         $response = Http::withToken($accessToken)
             ->withHeaders(['Content-Type' => 'application/json'])
