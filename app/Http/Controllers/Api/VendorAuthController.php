@@ -232,10 +232,17 @@ class VendorAuthController extends Controller
 
         $result = $this->vendorAuthService->upgradeSubscription($vendor, $subscriptionId);
 
+        if (!($result['success'] ?? false)) {
+            return response()->json([
+                'code' => $result['code'] ?? 400,
+                'message' => $result['message'] ?? 'Server error occurred.',
+            ], $result['code'] ?? 400);
+        }
+
         return (new SubscriptionUpgradeResource($result['subscription']))->additional([
-            'code' => $result['code'],
-            'message' => $result['message'],
-            'calculations' => $result['calculations'] ?? null
+            'code' => $result['code'] ?? 200,
+            'message' => $result['message'] ?? 'Subscription upgraded successfully',
+            'calculations' => $result['data'] ?? null
         ]);
     }
 }

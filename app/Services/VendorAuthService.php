@@ -460,19 +460,22 @@ class VendorAuthService
         $timePeriodDays = $this->getTimePeriodDays($newSub->time_period);
         $newEndDate = $newStartDate->copy()->addDays($timePeriodDays);
 
-        $newVendorSubscription = VendorSubscription::create([
-            'vendor_id' => $vendor->id,
+        // Update the existing vendor subscription entry instead of creating a new one
+        $currentSub->update([
             'subscription_id' => $newSub->id,
             'status' => 0,
-            'start_date' => $newStartDate,
-            'end_date' => $newEndDate,
+            'start_date' => $newStartDate->format('Y-m-d'),
+            'end_date' => $newEndDate->format('Y-m-d'),
             'payment_transaction_id' => 'PENDING_' . time(),
         ]);
+
+        $currentSub->refresh();
 
         return [
             'success' => true,
             'message' => 'Subscription upgraded successfully! New plan will activate after current plan expires.',
             'code' => 200,
+            'subscription' => $currentSub,
             'data' => [
                 'upgrade_type' => 'simple',
                 'current_plan_expires' => $currentSub->end_date,
@@ -530,14 +533,16 @@ class VendorAuthService
         $newStartDate = $today;
         $newEndDate = $newStartDate->copy()->addDays($timePeriodDays);
 
-        VendorSubscription::create([
-            'vendor_id' => $vendor->id,
+        // Update the existing vendor subscription entry to the new subscription
+        $currentSub->update([
             'subscription_id' => $newSub->id,
             'status' => 1,
-            'start_date' => $newStartDate,
-            'end_date' => $newEndDate,
+            'start_date' => $newStartDate->format('Y-m-d'),
+            'end_date' => $newEndDate->format('Y-m-d'),
             'payment_transaction_id' => 'PENDING_' . time(),
         ]);
+
+        $currentSub->refresh();
 
         // Soft delete or mark old subscription as inactive if desired
         // $currentSub->update(['status' => 0]);
@@ -546,6 +551,7 @@ class VendorAuthService
             'success' => true,
             'message' => 'Subscription upgraded with prorated calculation.',
             'code' => 200,
+            'subscription' => $currentSub,
             'data' => [
                 'upgrade_type' => 'mid_plan',
                 'current_plan_remaining_days' => $remainingDays,

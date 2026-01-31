@@ -15,6 +15,7 @@ class SubscriptionResource extends ResourceCollection
                     'name' => $name,
                     'time_period' => $subscription->time_period,
                     'price' => $subscription->price,
+                    'is_subscribed' => isset($subscription->is_subscribed) ? (bool) $subscription->is_subscribed : false,
                     'features' => $subscription->features->map(function ($feature) {
                         $rawValue = $feature->pivot->value;
                         return [

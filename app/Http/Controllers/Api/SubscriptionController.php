@@ -17,15 +17,24 @@ class SubscriptionController extends Controller
 
     public function index()
     {
-        $minPrice = null;
+        $currentSubscriptionId = null;
+        $currentSubscriptionName = null;
 
-        // If a vendor is authenticated, use their active subscription price to exclude downgraded plans
+        // If a vendor is authenticated, use their active subscription to exclude downgraded plans
         $vendor = auth('vendor')->user();
         if ($vendor && $vendor->activeSubscription && $vendor->activeSubscription->subscription) {
-            $minPrice = (float) $vendor->activeSubscription->subscription->price;
+            $currentSubscriptionId = $vendor->activeSubscription->subscription->id;
+            $currentSubscriptionName = $vendor->activeSubscription->subscription->name;
         }
 
-        $subscriptions = $this->service->getAllWithFeatures($minPrice);
+        $subscriptions = $this->service->getAllWithFeatures($currentSubscriptionName);
+
+        // mark subscribed package for the authenticated user (if any)
+        if ($currentSubscriptionId) {
+            $subscriptions->each(function ($sub) use ($currentSubscriptionId) {
+                $sub->is_subscribed = $sub->id == $currentSubscriptionId;
+            });
+        }
 
         return response()->json([
             'code' => 200,
