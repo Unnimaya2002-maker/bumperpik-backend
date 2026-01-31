@@ -38,13 +38,18 @@ class Helper
         $master = MasterNotification::where('type', $type)->first();
         if ($master && $notifiable) {
             $fcmResult = null;
+            // Ensure body includes offer_id and message
+            $body = $payload;
+            // $body['offer_id'] = $payload['offer_id'] ?? $payload['offerId'] ?? null;
+            $body['message'] = $payload['message'] ?? $master->description;
+
             if ($notifiable->device_token) {
                 $fcmResult = app(\App\Services\FCMNotificationService::class)
-                    ->sendToDevice($notifiable->device_token, $master->title, $master->description);
+                    ->sendToDevice($notifiable->device_token, $master->title, $body);
             }
 
-            // Pass payload so notification data can include entity ids/types
-            $notifiable->notify(new GenericUserNotification($master->title, $master->description, $fcmResult, $payload));
+            // Pass body so notification data includes offer id and message
+            $notifiable->notify(new GenericUserNotification($master->title, $master->description, $fcmResult, $body));
         }
     }
 }
