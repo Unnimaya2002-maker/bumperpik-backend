@@ -42,7 +42,7 @@ class Helper
             $body['message'] = $payload['message'] ?? $master->description;
             if ($notifiable->device_token) {
                 $fcmResult = app(\App\Services\FCMNotificationService::class)
-                    ->sendToDevice($notifiable->device_token, $master->title, $master->description);
+                    ->sendToDevice($notifiable->device_token, $master->title, $master->description, $payload);
             }
 
             // Pass payload so notification data can include entity ids/types
