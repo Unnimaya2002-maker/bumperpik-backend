@@ -15,10 +15,10 @@ class SubscriptionResource extends ResourceCollection
                     'id' => $subscription->id,
                     'name' => $name,
                     'time_period' => $subscription->time_period,
-                    'price' => round($subscription->price, 2),
+                    'price' => number_format((float)$subscription->price, 2, '.', ''),
                     'payable_price' => isset($subscription->payable_price)
-                                        ? round($subscription->payable_price, 2)
-                                        : $subscription->price,
+    ? number_format((float)$subscription->payable_price, 2, '.', '')
+    : number_format((float)$subscription->price, 2, '.', ''),
                     'is_subscribed' => isset($subscription->is_subscribed) ? (bool) $subscription->is_subscribed : false,
                     'features' => $subscription->features->map(function ($feature) {
                         $rawValue = $feature->pivot->value;
