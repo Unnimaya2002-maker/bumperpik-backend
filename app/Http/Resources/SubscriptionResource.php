@@ -15,7 +15,7 @@ class SubscriptionResource extends ResourceCollection
                     'id' => $subscription->id,
                     'name' => $name,
                     'time_period' => $subscription->time_period,
-                    'price' => $subscription->price,
+                    'price' => round($subscription->price, 2),
                     'payable_price' => isset($subscription->payable_price)
                                         ? round($subscription->payable_price, 2)
                                         : $subscription->price,
