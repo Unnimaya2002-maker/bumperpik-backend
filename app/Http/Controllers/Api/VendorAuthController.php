@@ -85,7 +85,7 @@ class VendorAuthController extends Controller
             ], 422);
         }
 
-        Helper::sendMasterNotification($result['vendor'], 'otp_success');
+        // Helper::sendMasterNotification($result['vendor'], 'otp_success');
 
         return (new VendorLoginResource($result['vendor'], $result['is_registered']))->additional([
             'code' => 200,
