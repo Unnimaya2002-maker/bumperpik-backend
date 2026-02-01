@@ -3,10 +3,11 @@
 namespace App\Services;
 
 use App\Models\Subscription;
+use Carbon\Carbon;
 
 class SubscriptionService
 {
-    public function getAllWithFeatures(?string $currentSubscriptionName = null)
+   /* public function getAllWithFeatures(?string $currentSubscriptionName = null)
     {
         $query = Subscription::with(['features:id,name,type'])->orderBy('id');
 
@@ -35,5 +36,78 @@ class SubscriptionService
         }
 
         return $query->get();
-    }
+    }*/
+        public function getAllWithFeatures(?string $currentSubscriptionName = null)
+        {
+            $tiers = [
+                'Silver'   => 1,
+                'Gold'     => 2,
+                'Platinum' => 3,
+            ];
+
+            $query = Subscription::with(['features:id,name,type'])
+                        ->orderBy('id');
+
+            // If user has active subscription
+            if (!empty($currentSubscriptionName)) {
+
+                $currentName = trim($currentSubscriptionName);
+                $currentRank = $tiers[$currentName] ?? null;
+
+                if ($currentRank !== null) {
+
+                    // Only current + higher plans
+                    $allowedNames = collect($tiers)
+                        ->filter(function ($rank) use ($currentRank) {
+                            return $rank >= $currentRank;
+                        })
+                        ->keys()
+                        ->toArray();
+
+                    $query->whereIn('name', $allowedNames);
+                }
+            }
+
+            return $query->get();
+        }
+
+        public function calculateUpgradePrice($vendor, $newSubscription)
+        {
+            $active = $vendor->activeSubscription;
+
+            // If no active plan → full price
+            if (!$active) {
+                return $newSubscription->price;
+            }
+
+            $start = Carbon::parse($active->start_date);
+            $end   = Carbon::parse($active->end_date);
+            $now   = Carbon::now();
+
+            // Expired plan
+            if ($now->gte($end)) {
+                return $newSubscription->price;
+            }
+
+            // Total days
+            $totalDays = $start->diffInDays($end);
+
+            // Used days
+            $usedDays = $start->diffInDays($now);
+
+            // Remaining days
+            $remainingDays = max($totalDays - $usedDays, 0);
+
+            // Old plan daily price
+            $oldDailyPrice = (int)$active->subscription->price / $totalDays;
+
+            // Remaining value
+            $remainingAmount = $oldDailyPrice * $remainingDays;
+
+            // New plan payable
+            $payable = $newSubscription->price - $remainingAmount;
+            // dd($usedDays, $totalDays, $remainingDays,$active->subscription->price, $oldDailyPrice,$remainingAmount,$payable,max(round($payable, 2), 0));
+            return max(round($payable, 2), 0);
+        }
+
 }

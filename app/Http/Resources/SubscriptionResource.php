@@ -10,11 +10,15 @@ class SubscriptionResource extends ResourceCollection
     {
         return $this->collection->groupBy('name')->map(function ($group, $name) {
             return $group->map(function ($subscription) use ($name) {
-                return [
+                // dd($subscription);
+            return [
                     'id' => $subscription->id,
                     'name' => $name,
                     'time_period' => $subscription->time_period,
                     'price' => $subscription->price,
+                    'payable_price' => isset($subscription->payable_price)
+                                        ? round($subscription->payable_price, 2)
+                                        : $subscription->price,
                     'is_subscribed' => isset($subscription->is_subscribed) ? (bool) $subscription->is_subscribed : false,
                     'features' => $subscription->features->map(function ($feature) {
                         $rawValue = $feature->pivot->value;
