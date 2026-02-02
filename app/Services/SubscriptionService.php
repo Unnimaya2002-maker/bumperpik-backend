@@ -99,8 +99,8 @@ class SubscriptionService
             $remainingDays = max($totalDays - $usedDays, 0);
             // dd( $remainingDays);
             // Old plan daily price
-            $oldDailyPrice = (int)$active->subscription->price / $totalDays;
-
+            //$oldDailyPrice = (int)$active->subscription->price / $totalDays;
+            $oldDailyPrice = (float)$active->subscription->price / $totalDays;
             // Remaining value
             $remainingAmount = $oldDailyPrice * $remainingDays;
 

@@ -65,6 +65,12 @@ class SubscriptionController extends Controller
                 'Platinum' => 3,
             ];
 
+            $periodRanks = [
+                'monthly'   => 1,
+                'quarterly' => 2, // safety
+                'annually'  => 3,
+            ];
+
             $currentRank = $tiers[$currentSubscriptionName] ?? null;
 
            /* $subscriptions->each(function ($sub) use ($currentSubscriptionId, $tiers, $currentRank) {
@@ -85,6 +91,12 @@ class SubscriptionController extends Controller
                     $sub->is_upgrade = false;
                 }
             });*/
+            $currentPeriod = null;
+
+            if ($vendor && $vendor->activeSubscription) {
+                $currentPeriod = $vendor->activeSubscription->subscription->time_period;
+            }
+            /*
             $subscriptions->each(function ($sub)
                 use ($currentSubscriptionId, $tiers, $currentRank, $vendor) {
 
@@ -112,6 +124,52 @@ class SubscriptionController extends Controller
 
                     $sub->is_upgrade = false;
                     $sub->payable_price = $sub->price; // full price
+                }
+            });
+            */
+            $subscriptions->each(function ($sub)
+                use (
+                    $currentSubscriptionId,
+                    $tiers,
+                    $currentRank,
+                    $vendor,
+                    $currentPeriod,
+                    $periodRanks
+                ) {
+
+                // Current plan
+                $sub->is_subscribed = $sub->id == $currentSubscriptionId;
+
+                $sub->is_upgrade = false;
+                $sub->payable_price = null;
+
+                if ($currentRank !== null && $currentPeriod !== null) {
+
+                    $subRank = $tiers[$sub->name] ?? null;
+
+                    $currentPeriodRank = $periodRanks[$currentPeriod] ?? null;
+                    $subPeriodRank     = $periodRanks[$sub->time_period] ?? null;
+
+                    // ✅ Upgrade Conditions
+                    $isHigherPlan   = $subRank > $currentRank;
+                    $isLongerPeriod = ($subRank == $currentRank)
+                                    && ($subPeriodRank > $currentPeriodRank);
+
+                    if ($isHigherPlan || $isLongerPeriod) {
+
+                        $sub->is_upgrade = true;
+
+                        // Prorated price
+                        $sub->payable_price = app('App\Services\SubscriptionService')
+                            ->calculateUpgradePrice($vendor, $sub);
+
+                    }
+
+                } else {
+
+                    // Fresh user
+                    $sub->is_upgrade = false;
+                    $sub->payable_price = $sub->price;
                 }
             });
         // dd($subscriptions);
