@@ -20,6 +20,7 @@ class SubscriptionResource extends ResourceCollection
     ? number_format((float)$subscription->payable_price, 2, '.', '')
     : number_format((float)$subscription->price, 2, '.', ''),
                     'is_subscribed' => isset($subscription->is_subscribed) ? (bool) $subscription->is_subscribed : false,
+                    'is_upgrade' => (bool) ($subscription->is_upgrade ?? false),
                     'features' => $subscription->features->map(function ($feature) {
                         $rawValue = $feature->pivot->value;
                         return [

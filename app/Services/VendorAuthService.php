@@ -269,6 +269,7 @@ class VendorAuthService
     public function subscribeAdsSubscription($vendor, $data)
     {
         $adsPackage = AdsPackage::find($data['ads_subscription_id']);
+
         $durationDays = (int) $adsPackage?->getFeatureValue('duration_days') ?? 30;
 
         $adsSubscription = SubscribeAdsSubscription::where('vendor_id', $vendor->id)

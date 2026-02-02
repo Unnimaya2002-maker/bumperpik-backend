@@ -17,7 +17,15 @@ class AdsPackageResource extends JsonResource
         return [
             'id'     => $this->id,
             'name'   => $this->name,
-            'price'  => $this->price,
+            'price' => number_format((float)$this->price, 2, '.', ''),
+
+            'payable_price' => isset($this->payable_price)
+                ? number_format((float)$this->payable_price, 2, '.', '')
+                : number_format((float)$this->price, 2, '.', ''),
+
+            'is_subscribed' => (bool) ($this->is_subscribed ?? false),
+
+            'is_upgrade' => (bool) ($this->is_upgrade ?? false),
             'features' => $this->features->map(function ($feature) {
                 return [
                     'id'    => $feature->id,
