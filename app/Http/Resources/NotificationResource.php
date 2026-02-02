@@ -43,7 +43,7 @@ class NotificationResource extends JsonResource
     private function getNotificationType(): string
     {
         $data = $this->data;
-
+        dd($data);
         if (isset($data['id'])) {
             return $data['type'];
         } elseif (isset($data['event_id'])) {
