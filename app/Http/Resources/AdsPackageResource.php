@@ -19,10 +19,20 @@ class AdsPackageResource extends JsonResource
             'name'   => $this->name,
             'price' => number_format((float)$this->price, 2, '.', ''),
 
-            'payable_price' => isset($this->payable_price)
-                ? number_format((float)$this->payable_price, 2, '.', '')
-                : number_format((float)$this->price, 2, '.', ''),
+            'payable_price' => (function () {
+                $gstRate = 18;
 
+                $baseAmount = isset($this->payable_price)
+                    ? (float) $this->payable_price
+                    : (float) $this->price;
+
+                $gstAmount = ($baseAmount * $gstRate) / 100;
+
+                $finalAmount = $baseAmount + $gstAmount;
+
+                return number_format(round($finalAmount), 0, '.', '');
+
+            })(),
             'is_subscribed' => (bool) ($this->is_subscribed ?? false),
 
             'is_upgrade' => (bool) ($this->is_upgrade ?? false),
