@@ -16,9 +16,23 @@ class SubscriptionResource extends ResourceCollection
                     'name' => $name,
                     'time_period' => $subscription->time_period,
                     'price' => number_format((float)$subscription->price, 2, '.', ''),
-                    'payable_price' => isset($subscription->payable_price)
-    ? number_format((float)$subscription->payable_price, 2, '.', '')
-    : number_format((float)$subscription->price, 2, '.', ''),
+                    'payable_price' => (function () use ($subscription) {
+                        $gstRate = 18;
+
+                        // Base amount
+                        $baseAmount = isset($subscription->payable_price)
+                            ? (float) $subscription->payable_price
+                            : (float) $subscription->price;
+
+                        // GST
+                        $gstAmount = ($baseAmount * $gstRate) / 100;
+
+                        // Final
+                        $finalAmount = $baseAmount + $gstAmount;
+
+                        return number_format($finalAmount, 2, '.', '');
+
+                    })(),
                     'is_subscribed' => isset($subscription->is_subscribed) ? (bool) $subscription->is_subscribed : false,
                     'is_upgrade' => (bool) ($subscription->is_upgrade ?? false),
                     'features' => $subscription->features->map(function ($feature) {
