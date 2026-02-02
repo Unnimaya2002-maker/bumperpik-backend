@@ -272,7 +272,7 @@ class VendorAuthService
 
         $durationDays = (int) $adsPackage?->getFeatureValue('duration_days') ?? 30;
 
-        $adsSubscription = SubscribeAdsSubscription::where('vendor_id', $vendor->id)
+        /*$adsSubscription = SubscribeAdsSubscription::where('vendor_id', $vendor->id)
             ->where('ads_subscription_id', $data['ads_subscription_id'])
             ->first();
 
@@ -287,7 +287,26 @@ class VendorAuthService
             ]);
         } else {
             $adsSubscription->update(['status' => 'active']);
-        }
+        }*/
+            // 1️⃣ Deactivate all previous subscriptions
+            SubscribeAdsSubscription::where('vendor_id', $vendor->id)
+                ->where('status', 'active')
+                ->update([
+                    'status' => 'inactive',
+                ]);
+
+            // 2️⃣ Create new active subscription
+            SubscribeAdsSubscription::create([
+                'vendor_id' => $vendor->id,
+                'ads_subscription_id' => $adsPackage->id,
+                'status' => 'active',
+
+                'payment_transaction_id' =>
+                    $data['payment_transaction_id'] ?? null,
+
+                'start_date' => now(),
+                'end_date'   => now()->addDays($durationDays),
+            ]);
 
         return $vendor;
     }
