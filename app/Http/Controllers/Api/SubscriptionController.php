@@ -172,7 +172,7 @@ class SubscriptionController extends Controller
                     $sub->payable_price = $sub->price;
                 }
             });
-        dd($subscriptions);
+        // dd($subscriptions);
             return response()->json([
                 'code'    => 200,
                 'message' => 'Subscriptions fetched successfully',
