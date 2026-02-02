@@ -75,6 +75,50 @@ class SubscriptionService
         {
             $active = $vendor->activeSubscription;
 
+            // No active plan → full price
+            if (!$active) {
+                return $newSubscription->price;
+            }
+
+            $start = Carbon::parse($active->start_date);
+            $end   = Carbon::parse($active->end_date);
+            $now   = Carbon::now();
+
+            // Expired plan → full price
+            if ($now->gte($end)) {
+                return $newSubscription->price;
+            }
+
+            // Total days
+            $totalDays = $start->diffInDays($end);
+
+            // Used days
+            $usedDays = $start->diffInDays($now);
+
+            // ✅ Convert days → months (round UP)
+            $totalMonths = ceil($totalDays / 30);
+            $usedMonths  = ceil($usedDays / 30);
+
+            // Remaining months
+            $remainingMonths = max($totalMonths - $usedMonths, 0);
+
+            // Old plan monthly price
+            $oldMonthlyPrice = (float)$active->subscription->price / $totalMonths;
+
+            // Remaining value
+            $remainingAmount = $oldMonthlyPrice * $remainingMonths;
+
+            // Payable amount
+            $payable = (float)$newSubscription->price - $remainingAmount;
+
+            return max(number_format($payable, 2, '.', ''), 0);
+        }
+
+        //day wise calculation for upgrade price
+        /*public function calculateUpgradePrice($vendor, $newSubscription)
+        {
+            $active = $vendor->activeSubscription;
+
             // If no active plan → full price
             if (!$active) {
                 return $newSubscription->price;
@@ -108,6 +152,6 @@ class SubscriptionService
             $payable = $newSubscription->price - $remainingAmount;
             // dd($usedDays, $totalDays, $remainingDays,$active->subscription->price, $oldDailyPrice,$remainingAmount,$payable,max(round($payable, 2), 0));
             return max(round($payable, 2), 0);
-        }
+        }*/
 
 }
