@@ -67,7 +67,7 @@ class SubscriptionController extends Controller
 
             $periodRanks = [
                 'monthly'   => 1,
-                'quarterly' => 2, // safety
+                'quaterly' => 2, // safety
                 'annually'  => 3,
             ];
 
