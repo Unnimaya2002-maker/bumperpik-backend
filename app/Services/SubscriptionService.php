@@ -115,10 +115,11 @@ class SubscriptionService
         }
 */
         //day wise calculation for upgrade price
-       public function calculateUpgradePrice($vendor, $newSubscription)
+        public function calculateUpgradePrice($vendor, $newSubscription)
         {
             $active = $vendor->activeSubscription;
 
+            // If no active plan → full price
             if (!$active) {
                 return $newSubscription->price;
             }
@@ -127,30 +128,30 @@ class SubscriptionService
             $end   = Carbon::parse($active->end_date);
             $now   = Carbon::now();
 
+            // Expired plan
             if ($now->gte($end)) {
                 return $newSubscription->price;
             }
 
+            // Total days
             $totalDays = $start->diffInDays($end);
-            $usedDays  = $start->diffInDays($now);
 
+            // Used days
+            $usedDays = $start->diffInDays($now);
+
+            // Remaining days
             $remainingDays = max($totalDays - $usedDays, 0);
-
+            // dd( $remainingDays);
+            // Old plan daily price
+            //$oldDailyPrice = (int)$active->subscription->price / $totalDays;
             $oldDailyPrice = (float)$active->subscription->price / $totalDays;
-
+            // Remaining value
             $remainingAmount = $oldDailyPrice * $remainingDays;
 
-            // Base payable
-            $payable = (float)$newSubscription->price - $remainingAmount;
-
-            // GST 18%
-            $gstRate   = 18;
-            $gstAmount = ($payable * $gstRate) / 100;
-
-            // Final with GST
-            $finalAmount = $payable + $gstAmount;
-
-            return max((int) round($finalAmount), 0);
+            // New plan payable
+            $payable = $newSubscription->price - $remainingAmount;
+            // dd($usedDays, $totalDays, $remainingDays,$active->subscription->price, $oldDailyPrice,$remainingAmount,$payable,max(round($payable, 2), 0));
+             return max((int) round($payable), 0);
         }
 
 }

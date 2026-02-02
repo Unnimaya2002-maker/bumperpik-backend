@@ -30,7 +30,7 @@ class SubscriptionResource extends ResourceCollection
                         // Final
                         $finalAmount = $baseAmount + $gstAmount;
 
-                        return number_format($finalAmount, 2, '.', '');
+                        return number_format(round($finalAmount), 0, '.', '');
 
                     })(),
                     'is_subscribed' => isset($subscription->is_subscribed) ? (bool) $subscription->is_subscribed : false,
