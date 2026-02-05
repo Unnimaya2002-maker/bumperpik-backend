@@ -43,17 +43,40 @@ class SubscriptionInvoiceMail extends Mailable
 
         $activeSubscription = VendorSubscription::findOrFail($this->vendorSubscription->id);
         $fileName = 'vendor_subscriptions/INV-' . str_pad($activeSubscription->id, 6, '0', STR_PAD_LEFT) . '.pdf';
-        Storage::disk('s3')->put($fileName, $pdf->output());
+
+        // Try to write to S3, fall back to local 'public' disk if S3 isn't configured or write fails
+        $diskUsed = 's3';
+        try {
+            if (empty(config('filesystems.disks.s3.bucket'))) {
+                throw new \Exception('S3 bucket not configured');
+            }
+            Storage::disk('s3')->put($fileName, $pdf->output());
+        } catch (\Throwable $e) {
+            // Log the error and use local 'public' disk instead
+            \Log::warning('Failed to write invoice to S3, falling back to public disk: ' . $e->getMessage());
+
+            $diskUsed = 'public';
+            Storage::disk($diskUsed)->put($fileName, $pdf->output());
+        }
+
         $activeSubscription->file = $fileName;
         $activeSubscription->save();
 
-        return $this->subject('Your BumperPik Subscription Invoice')
+        $mail = $this->subject('Your BumperPik Subscription Invoice')
             ->view('emails.subscription-invoice')
             ->with([
                 'vendor' => $this->vendor,
-            ])
-            ->attachFromStorageDisk('s3', $fileName, 'INV-' . str_pad($activeSubscription->id, 6, '0', STR_PAD_LEFT) . '.pdf', [
+            ]);
+
+        // Attach if file exists on chosen disk
+        if (Storage::disk($diskUsed)->exists($fileName)) {
+            $mail->attachFromStorageDisk($diskUsed, $fileName, 'INV-' . str_pad($activeSubscription->id, 6, '0', STR_PAD_LEFT) . '.pdf', [
                 'mime' => 'application/pdf',
             ]);
+        } else {
+            \Log::warning('Invoice file not found on disk ' . $diskUsed . ': ' . $fileName);
+        }
+
+        return $mail;
     }
 }
