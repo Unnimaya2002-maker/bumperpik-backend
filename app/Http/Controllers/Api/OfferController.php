@@ -269,7 +269,12 @@ class OfferController extends Controller
         }
 
         if (!empty($sortBy) && in_array($sortBy, [1, 2, 3, 4])) {
-            $offersQuery->latest();
+            // sortBy 1 = Latest (default), 2/3/4 need distance calculation so sort after
+            if ($sortBy == 1) {
+                $offersQuery->latest();
+            } else {
+                $offersQuery->latest(); // will be overridden after distance calculation
+            }
         } else {
             $offersQuery->latest();
         }
@@ -306,12 +311,18 @@ class OfferController extends Controller
             })->values();
         }
 
-        if ($sortBy == 2) {
+        if ($sortBy == 1) {
+            // Latest (default) - already sorted by query, keep as is
+            $offers = $offers->values();
+        } elseif ($sortBy == 2) {
             $offers = $offers->sortBy('distance')->values();
         } elseif ($sortBy == 3) {
             $offers = $offers->sortByDesc('distance')->values();
         } elseif ($sortBy == 4) {
             $offers = $offers->sortByDesc('average_rating')->values();
+        } else {
+            // No sort_by provided, default to latest
+            $offers = $offers->values();
         }
 
         $ads = VendrAd::whereDate('start_date', '<=', now())
