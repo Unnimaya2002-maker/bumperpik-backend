@@ -73,7 +73,7 @@
                                         <tr>
                                             <td>{{ $offer->vendor->establishment_name }}</td>
                                             <td>{{ $offer->title }}</td>
-                                            <td>{{ $offer->vendor->category->name }}</td>
+                                            <td>{{ $offer?->vendor?->category?->name }}</td>
                                             <td>{{ $offer->discount }}</td>
                                             <td>{{ $offer->start_date ?? 'N/A' }}</td>
                                             <td>{{ $offer->end_date ?? 'N/A' }}</td>
@@ -86,7 +86,7 @@
                                                         @csrf
                                                         <input type="hidden" name="offer_id" value="{{ $offer->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $offer->id }}">
-                                                        
+
                                                         <select name="approval" class="form-select approval-select" data-offer-id="{{ $offer->id }}" {{ $offer->approval != 'Pending' ? 'disabled' : '' }}>
                                                             <option value="Pending" {{ $offer->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="Accepted" {{ $offer->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
@@ -191,8 +191,8 @@
                                                                                 <tr>
                                                                                     <th scope="col">Brand</th>
                                                                                     @php
-                                                                                        $brandLogoUrl = $offer->brand_logo 
-                                                                                            ? Storage::disk('s3')->url($offer->brand_logo) 
+                                                                                        $brandLogoUrl = $offer->brand_logo
+                                                                                            ? Storage::disk('s3')->url($offer->brand_logo)
                                                                                             : null;
                                                                                     @endphp
                                                                                     <td scope="col">
