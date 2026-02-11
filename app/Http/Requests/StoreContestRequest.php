@@ -57,14 +57,14 @@ class StoreContestRequest extends FormRequest
             $periodEnd = $activeSubscription->end_date;
 
             if ($limit !== null && $limit !== 'Unlimited') {
-                $currentOffers = Promotion::withTrashed()
-                    ->where('type', 'contest')
+                $currentOffers = Promotion::where('type', 'contest')
+                    ->where('approval', 'Accepted')
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])
                     ->count();
 
                 if ($currentOffers >= (int) $limit) {
-                    $validator->errors()->add('offer_limit', 'You have reached your offer upload limit.');
+                    $validator->errors()->add('contest_limit', 'You have reached your contest upload limit.');
                 }
             }
         });

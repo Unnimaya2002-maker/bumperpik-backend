@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Promotion;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -38,6 +39,38 @@ class StoreScratchCardRequest extends FormRequest
             'terms' => 'required|string',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:30720',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $vendor = auth('vendor')->user();
+
+            if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
+                $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
+                return;
+            }
+
+            $activeSubscription = $vendor->activeSubscription;
+            $features = $vendor->activeSubscription->subscription->features ?? [];
+
+            $limit = collect($features)->firstWhere('id', 7)->pivot['value'] ?? null;
+
+            $periodStart = $activeSubscription->start_date;
+            $periodEnd = $activeSubscription->end_date;
+
+            if ($limit !== null && $limit !== 'Unlimited') {
+                $currentOffers = Promotion::where('type', 'scratch card')
+                    ->where('approval', 'Accepted')
+                    ->where('vendor_id', $vendor->id)
+                    ->whereBetween('created_at', [$periodStart, $periodEnd])
+                    ->count();
+
+                if ($currentOffers >= (int) $limit) {
+                    $validator->errors()->add('scratch_card_limit', 'You have reached your scratch card upload limit.');
+                }
+            }
+        });
     }
 
     protected function failedValidation(Validator $validator)

@@ -16,7 +16,7 @@ class StoreEventRequest extends FormRequest
         return auth('vendor')->check();
     }
 
- /**
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
@@ -33,12 +33,37 @@ class StoreEventRequest extends FormRequest
             'facebook_link' => 'nullable',
             'instagram_link' => 'nullable',
             'youtube_link' => 'nullable',
-            'start_date' => 'required|date|after_or_equal:today',
+            'start_date' => 'required|date',
             'start_time' => 'required|date_format:h:i A',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'end_time' => 'nullable|date_format:h:i A',
         ];
     }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+
+            $startDate = $this->start_date;
+            $startTime = $this->start_time;
+
+            if ($startDate && $startTime) {
+
+                $startDateTime = \Carbon\Carbon::createFromFormat(
+                    'Y-m-d h:i A',
+                    $startDate . ' ' . $startTime
+                );
+
+                if ($startDateTime <= now()) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Start date and time must be in the future.'
+                    );
+                }
+            }
+        });
+    }
+
 
     protected function failedValidation(Validator $validator)
     {

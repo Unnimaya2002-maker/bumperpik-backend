@@ -40,6 +40,7 @@ class OfferResource extends JsonResource
             'brand_name' => $this->brand_name,
             'brand_logo_url' => $this->brand_logo ? Storage::disk('s3')->url($this->brand_logo) : null,
             'description' => $this->description,
+            'distance' => $this->distance,
             'terms' => $this->terms,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,

@@ -17,7 +17,7 @@ class UpdateEventRequest extends FormRequest
         return auth('vendor')->check();
     }
 
- /**
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
@@ -38,11 +38,54 @@ class UpdateEventRequest extends FormRequest
             'facebook_link' => 'nullable',
             'instagram_link' => 'nullable',
             'youtube_link' => 'nullable',
-            'start_date' => 'required|date|after_or_equal:' . $createdAt,
+            'start_date' => 'required|date',
             'start_time' => 'required|date_format:h:i A',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'end_time' => 'nullable|date_format:h:i A',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+
+            $eventId = $this->route('id');
+            $event = Event::find($eventId);
+
+            if (!$event) {
+                $validator->errors()->add('event', 'Event not found.');
+                return;
+            }
+
+            // Create new start datetime
+            $startDateTime = \Carbon\Carbon::createFromFormat(
+                'Y-m-d h:i A',
+                $this->start_date . ' ' . $this->start_time
+            );
+
+            // New datetime must be future
+            if ($startDateTime <= now()) {
+                $validator->errors()->add(
+                    'start_date',
+                    'Start date and time must be in the future.'
+                );
+            }
+
+            // Block editing if event already started
+            if ($event->start_date && $event->start_time) {
+
+                $existingStart = \Carbon\Carbon::parse(
+                    $event->start_date . ' ' . $event->start_time
+                );
+
+                if ($existingStart <= now()) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'You cannot update an event that has already started.'
+                    );
+                }
+            }
+        });
     }
 
     protected function failedValidation(Validator $validator)
