@@ -81,7 +81,7 @@
         <!-- Invoice To -->
         <table>
             <tr>
-                <td width="70%">To,<br><b>{{ $vendor->name ?? 'Customer Name' }}</b></td>
+                <td width="70%">To,<br><b>{{ $vendor->name ?? $vendor->establishment_name ?? 'Customer' }}</b></td>
                 <td width="30%">
                     Invoice No: INV-{{ str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT) }}<br>
                     Date: {{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }}

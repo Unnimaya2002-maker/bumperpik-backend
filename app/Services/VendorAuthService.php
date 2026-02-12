@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Mail\AdsSubscriptionInvoiceMail;
 use App\Mail\SubscriptionInvoiceMail;
 use App\Models\PromotionRegistration;
 use App\Models\PromotionSubmission;
@@ -91,8 +92,8 @@ class VendorAuthService
                 'success' => false,
                 'code' => 502,
                 'message' => $result['error_message'] ?? 'Failed to send OTP. Please try again.',
-                'provider_code' => $result['error_code']   ?? null,
-                'provider_http' => $result['status']       ?? null,
+                'provider_code' => $result['error_code'] ?? null,
+                'provider_http' => $result['status'] ?? null,
             ];
         }
 
@@ -313,7 +314,7 @@ class VendorAuthService
             ]);
 
         // Create new active subscription
-        SubscribeAdsSubscription::create([
+        $vendorSubscription = SubscribeAdsSubscription::create([
             'vendor_id' => $vendor->id,
             'ads_subscription_id' => $adsPackage->id,
             'status' => 'active',
@@ -324,6 +325,19 @@ class VendorAuthService
             'start_date' => now(),
             'end_date' => now()->addDays($durationDays),
         ]);
+
+        // Send invoice email with GST included
+        if ($vendor->email) {
+            Mail::to($vendor->email)->send(new AdsSubscriptionInvoiceMail(
+                $vendor,
+                $vendorSubscription,
+                $adsPackage,
+                now(),
+                now()->addDays($durationDays),
+                $vendorSubscription,
+                $adsPackage->price * 1.18
+            ));
+        }
 
         return $vendor;
     }
