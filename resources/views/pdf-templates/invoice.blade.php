@@ -93,20 +93,23 @@
         <table>
             <tr class="bold center">
                 <td width="10%">S.No.</td>
-                <td width="40%">Particulars</td>
+                <td width="32%">Particulars</td>
                 <td width="10%">Qty.</td>
-                <td width="20%">Rate</td>
-                <td width="20%">Amount</td>
+                <td width="16%">Rate</td>
+                <td width="16%">Current Package Amount Adjustment</td>
+                <td width="16%">Amount</td>
             </tr>
             <tr class="center">
                 <td>1</td>
                 <td>{{ $subscription->name ?? 'Silver Plan' }}</td>
                 <td>1</td>
-                <td>{{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td> <!-- Base amount without GST -->
+                <td>{{ number_format($subscription->price ?? 0, 2) }}</td> <!-- Base amount without GST -->
+                <td>{{ number_format(($subscription->price - ($amountWithGst / (1 + 0.18))) ?? 0, 2) }}</td>
                 <td>{{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td> <!-- Base amount without GST -->
             </tr>
             <tr>
-                <td colspan="5">Total (in words): {{ ucwords($amountWithGst) }}</td>
+                <td colspan="6">Total (in words): {{ \App\Helpers\Helper::numberToWords($amountWithGst) }}</td>
+                <!-- Convert amount to words -->
             </tr>
         </table>
 

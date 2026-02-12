@@ -305,14 +305,14 @@ class VendorAuthService
         } else {
             $adsSubscription->update(['status' => 'active']);
         }*/
-        // 1️⃣ Deactivate all previous subscriptions
+        // Deactivate all previous subscriptions
         SubscribeAdsSubscription::where('vendor_id', $vendor->id)
             ->where('status', 'active')
             ->update([
                 'status' => 'inactive',
             ]);
 
-        // 2️⃣ Create new active subscription
+        // Create new active subscription
         SubscribeAdsSubscription::create([
             'vendor_id' => $vendor->id,
             'ads_subscription_id' => $adsPackage->id,
