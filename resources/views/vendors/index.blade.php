@@ -69,6 +69,7 @@
                                         <th>Email</th>
                                         <th>Subscription</th>
                                         <th>Invoice</th>
+                                        <th>Ad Invoice</th>
                                         @can('vendor edit')
                                             <th>Status</th>
                                             <th>Approval</th>
@@ -89,6 +90,17 @@
                                                     target="_blank" 
                                                     class="link-primary">
                                                         INV-{{ str_pad($vendor->activeSubscription->id, 6, '0', STR_PAD_LEFT) }}
+                                                    </a>
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if ($vendor->activeAdsSubscription && $vendor->activeAdsSubscription->file)
+                                                    <a href="{{ Storage::disk('s3')->url($vendor->activeAdsSubscription->file) }}" 
+                                                    target="_blank" 
+                                                    class="link-primary">
+                                                        ADINV-{{ str_pad($vendor->activeAdsSubscription->id, 6, '0', STR_PAD_LEFT) }}
                                                     </a>
                                                 @else
                                                     N/A
