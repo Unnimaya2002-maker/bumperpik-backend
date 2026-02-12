@@ -97,7 +97,7 @@ class VendorAuthService
         }
 
         $isRegistered = !empty($vendor->establishment_name);
-        $isApproved   = strtolower((string) $vendor->approval) === 'accepted' ? 1 : 0;
+        $isApproved = strtolower((string) $vendor->approval) === 'accepted' ? 1 : 0;
 
         return [
             'success' => true,
@@ -133,7 +133,8 @@ class VendorAuthService
         ];
     }
 
-    public function deviceTokenUpdate($data): Vendor{
+    public function deviceTokenUpdate($data): Vendor
+    {
 
         $vendor = Vendor::find($data['vendor_id']);
         $vendor->device_token = $data['device_token'];
@@ -168,7 +169,7 @@ class VendorAuthService
 
         return [
             'success' => true,
-            'code'    => 200,
+            'code' => 200,
             'message' => 'OTP resent successfully!',
         ];
     }
@@ -178,15 +179,18 @@ class VendorAuthService
         $subscription = Subscription::find($data['subscription_id']);
         $activeSubscription = $vendor->activeSubscription;
         $startDate = Carbon::today();
-        if ($activeSubscription &&
+
+        if (
+            $activeSubscription &&
             Carbon::parse($activeSubscription->end_date) >= $startDate &&
             ($activeSubscription->subscription->time_period !== $subscription->time_period ||
-            Carbon::parse($activeSubscription->start_date) < $startDate))
-        {
+                Carbon::parse($activeSubscription->start_date) < $startDate)
+        ) {
             $findEndDate = Carbon::parse($activeSubscription->end_date);
         } else {
             $findEndDate = Carbon::today();
         }
+
         // Set end date based on time period
         switch ($subscription->time_period) {
             case 'monthly':
@@ -202,6 +206,10 @@ class VendorAuthService
                 throw new \Exception("Invalid subscription time period.");
         }
 
+        // Calculate GST and total price
+        $gstRate = 0.18;
+        $amountWithGst = $subscription->price * (1 + $gstRate);
+
         $vendorSubscription = VendorSubscription::updateOrCreate(
             [
                 'vendor_id' => $vendor->id,
@@ -212,11 +220,20 @@ class VendorAuthService
                 'status' => $data['status'] ?? 0,
                 'start_date' => $startDate->format('Y-m-d'),
                 'end_date' => $endDate->format('Y-m-d'),
+                'amount' => $amountWithGst,  // Include GST in the amount
             ]
         );
+
+        // Send invoice email with GST included
         if ($vendor->email) {
             Mail::to($vendor->email)->send(new SubscriptionInvoiceMail(
-                $vendor, $vendorSubscription, $subscription, $startDate, $endDate, $data
+                $vendor,
+                $vendorSubscription,
+                $subscription,
+                $startDate,
+                $endDate,
+                $data,
+                $amountWithGst
             ));
         }
 
@@ -288,25 +305,25 @@ class VendorAuthService
         } else {
             $adsSubscription->update(['status' => 'active']);
         }*/
-            // 1️⃣ Deactivate all previous subscriptions
-            SubscribeAdsSubscription::where('vendor_id', $vendor->id)
-                ->where('status', 'active')
-                ->update([
-                    'status' => 'inactive',
-                ]);
-
-            // 2️⃣ Create new active subscription
-            SubscribeAdsSubscription::create([
-                'vendor_id' => $vendor->id,
-                'ads_subscription_id' => $adsPackage->id,
-                'status' => 'active',
-
-                'payment_transaction_id' =>
-                    $data['payment_transaction_id'] ?? null,
-
-                'start_date' => now(),
-                'end_date'   => now()->addDays($durationDays),
+        // 1️⃣ Deactivate all previous subscriptions
+        SubscribeAdsSubscription::where('vendor_id', $vendor->id)
+            ->where('status', 'active')
+            ->update([
+                'status' => 'inactive',
             ]);
+
+        // 2️⃣ Create new active subscription
+        SubscribeAdsSubscription::create([
+            'vendor_id' => $vendor->id,
+            'ads_subscription_id' => $adsPackage->id,
+            'status' => 'active',
+
+            'payment_transaction_id' =>
+                $data['payment_transaction_id'] ?? null,
+
+            'start_date' => now(),
+            'end_date' => now()->addDays($durationDays),
+        ]);
 
         return $vendor;
     }
@@ -372,14 +389,14 @@ class VendorAuthService
 
         $contestRegistrationsCount = PromotionRegistration::whereHas('promotion', function ($q) use ($vendorId) {
             $q->where('vendor_id', $vendorId)
-            ->where('approval', 'Accepted')
-            ->where('type', 'contest');
+                ->where('approval', 'Accepted')
+                ->where('type', 'contest');
         })->count();
 
         $contestSubmissionsCount = PromotionSubmission::whereHas('promotion', function ($q) use ($vendorId) {
             $q->where('vendor_id', $vendorId)
-            ->where('approval', 'Accepted')
-            ->where('type', 'contest');
+                ->where('approval', 'Accepted')
+                ->where('type', 'contest');
         })->count();
 
         $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
@@ -461,13 +478,32 @@ class VendorAuthService
         $currentEndDate = Carbon::parse($currentSubscription->end_date);
         $today = Carbon::now();
 
-        // Scenario 1: Plan expired or expiring today - simple upgrade after expiry
         if ($today->greaterThanOrEqualTo($currentEndDate)) {
-            return $this->simpleUpgrade($vendor, $currentSubscription, $newSubscription);
+            // Scenario 1: Plan expired or expiring today - simple upgrade after expiry
+            $upgradedSubscription = $this->simpleUpgrade($vendor, $currentSubscription, $newSubscription);
+        } else {
+            // Scenario 2: Mid-plan upgrade with prorated calculation
+            $upgradedSubscription = $this->midPlanUpgrade($vendor, $currentSubscription, $newSubscription);
         }
 
-        // Scenario 2: Mid-plan upgrade with prorated calculation
-        return $this->midPlanUpgrade($vendor, $currentSubscription, $newSubscription);
+        $vendorSubscription = VendorSubscription::where('subscription_id', $newSubscriptionId)
+            ->where('vendor_id', auth()->id())
+            ->first();
+
+        // Send invoice email with GST included
+        if ($vendor->email) {
+            Mail::to($vendor->email)->send(new SubscriptionInvoiceMail(
+                $vendor,
+                $vendorSubscription,
+                $newSubscription,
+                $upgradedSubscription['data']['new_plan_starts'],
+                $upgradedSubscription['data']['new_plan_expires'],
+                $upgradedSubscription,
+                $upgradedSubscription['data']['amount_to_pay'] ?? $upgradedSubscription['data']['payment_calculation']['amount_to_pay']
+            ));
+        }
+
+        return $upgradedSubscription;
     }
 
     /**
@@ -610,7 +646,7 @@ class VendorAuthService
     {
         return match ($timePeriod) {
             'monthly' => 30,
-            'quarterly' => 90,
+            'quaterly' => 90,
             'quarterly_6months' => 180,
             'annually' => 365,
             default => 30,

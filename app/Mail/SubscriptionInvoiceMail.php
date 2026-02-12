@@ -19,8 +19,9 @@ class SubscriptionInvoiceMail extends Mailable
     public $startDate;
     public $endDate;
     public $data;
+    public $amountWithGst;
 
-    public function __construct($vendor, $vendorSubscription, $subscription, $startDate, $endDate, $data)
+    public function __construct($vendor, $vendorSubscription, $subscription, $startDate, $endDate, $data, $amountWithGst)
     {
         $this->vendor = $vendor;
         $this->vendorSubscription = $vendorSubscription;
@@ -28,6 +29,7 @@ class SubscriptionInvoiceMail extends Mailable
         $this->startDate = $startDate;
         $this->endDate = $endDate;
         $this->data = $data;
+        $this->amountWithGst = $amountWithGst;
     }
 
     public function build()
@@ -38,7 +40,8 @@ class SubscriptionInvoiceMail extends Mailable
             'subscription' => $this->subscription,
             'startDate' => $this->startDate,
             'endDate' => $this->endDate,
-            'data' => $this->data
+            'data' => $this->data,
+            'amountWithGst' => $this->amountWithGst
         ]);
 
         $activeSubscription = VendorSubscription::findOrFail($this->vendorSubscription->id);
