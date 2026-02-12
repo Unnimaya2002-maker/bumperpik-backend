@@ -50,7 +50,7 @@ class StoreEventRequest extends FormRequest
             if ($startDate && $startTime) {
 
                 $startDateTime = \Carbon\Carbon::createFromFormat(
-                    'Y-m-d h:i A',
+                    'd-m-Y h:i A',
                     $startDate . ' ' . $startTime
                 );
 
