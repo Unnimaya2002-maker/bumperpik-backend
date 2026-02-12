@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Support\Facades\DB;
 
 
 class VendorAdsRequest extends FormRequest
@@ -18,8 +19,8 @@ class VendorAdsRequest extends FormRequest
     {
         return [
             'banner' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp|max:30720',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
+            'start_date' => 'required|date|after_or_equal:today',
+            'end_date' => 'required|date|after_or_equal:start_date|before_or_equal:' . auth('vendor')->user()->activeAdsSubscription->end_date,
         ];
     }
 
@@ -45,6 +46,25 @@ class VendorAdsRequest extends FormRequest
 
             if (!$vendor || !$vendor->activeAdsSubscription) {
                 $validator->errors()->add('subscription', 'You need an active ads subscription to create an ad.');
+            }
+
+            $activeSubscription = $vendor->activeAdsSubscription;
+            $features = $vendor->activeAdsSubscription->adsPackage->features ?? [];
+
+            $limit = collect($features)->firstWhere('id', 1)->pivot['value'] ?? null;
+
+            $periodStart = $activeSubscription->start_date;
+            $periodEnd = $activeSubscription->end_date;
+
+            if ($limit !== null && $limit !== 'Unlimited') {
+                $currentOffers = DB::table('vendr_ads')
+                    ->where('vendor_id', $vendor->id)
+                    ->whereBetween('created_at', [$periodStart, $periodEnd])
+                    ->count();
+
+                if ($currentOffers >= (int) $limit) {
+                    $validator->errors()->add('ads_limit', 'You have reached your ads upload limit.');
+                }
             }
         });
     }
