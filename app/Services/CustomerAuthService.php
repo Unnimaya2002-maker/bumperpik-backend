@@ -18,7 +18,7 @@ class CustomerAuthService
         Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
 
         $message = "Your OTP is {$otp}. Use this to verify your mobile number on Bumperpick.";
-        $routeType = 1; // Transactional
+        $routeType = 1;
         $tid = '1707175550833216358';
 
         $sms = app(SmsService::class);

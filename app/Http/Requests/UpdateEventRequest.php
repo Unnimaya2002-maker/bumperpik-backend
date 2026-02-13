@@ -24,10 +24,6 @@ class UpdateEventRequest extends FormRequest
      */
     public function rules(): array
     {
-        $eventId = $this->route('id');
-        $event = Event::find($eventId);
-        $createdAt = $event ? $event->created_at->toDateString() : now()->toDateString();
-
         return [
             'vendor_id' => 'required|exists:vendors,id',
             'banner_image' => 'nullable|image|mimes:jpeg,png,jpg|max:30720',
@@ -59,7 +55,7 @@ class UpdateEventRequest extends FormRequest
 
             // Create new start datetime
             $startDateTime = \Carbon\Carbon::createFromFormat(
-                'Y-m-d h:i A',
+                'd-m-Y h:i A',
                 $this->start_date . ' ' . $this->start_time
             );
 
