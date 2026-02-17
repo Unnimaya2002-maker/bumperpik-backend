@@ -357,7 +357,7 @@ class VendorAuthService
             ->count();
 
         $expiredOffersCount = Promotion::where('vendor_id', $vendorId)
-            ->where('approval', 'Accepted')
+            // ->where('approval', 'Accepted')
             ->where('type', 'offer')
             ->whereNotNull('end_date')
             ->whereDate('end_date', '<', $now)
@@ -395,7 +395,7 @@ class VendorAuthService
             ->count();
 
         $expiredContestsCount = Promotion::where('vendor_id', $vendorId)
-            ->where('approval', 'Accepted')
+            // ->where('approval', 'Accepted')
             ->where('type', 'contest')
             ->whereNotNull('end_date')
             ->whereDate('end_date', '<', $now)
@@ -423,7 +423,7 @@ class VendorAuthService
             ->count();
 
         $expiredCampaignsCount = Campaign::where('vendor_id', $vendorId)
-            ->where('approval', 'approved')
+            // ->where('approval', 'approved')
             ->whereNotNull('end_date')
             ->whereDate('end_date', '<', $now)
             ->count();
@@ -438,7 +438,7 @@ class VendorAuthService
             ->count();
 
         $expiredEventsCount = Event::where('vendor_id', $vendorId)
-            ->where('approval', 'approved')
+            // ->where('approval', 'approved')
             ->whereNotNull('end_date')
             ->whereDate('end_date', '<', $now)
             ->count();
