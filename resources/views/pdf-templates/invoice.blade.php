@@ -127,7 +127,7 @@
                 <td>{{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td> <!-- Base amount without GST -->
                 <td>18%</td>
                 <td>{{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.18))), 2) }}</td> <!-- GST amount -->
-                <td>{{ number_format($amountWithGst, 2) }}</td> <!-- Total amount with GST -->
+                <td>{{ max((int) round($amountWithGst), 0) }}</td> <!-- Total amount with GST -->
             </tr>
         </table>
 
