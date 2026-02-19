@@ -186,7 +186,7 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Category</th>
-                                                                                    <td scope="col">{{ $offer->vendor->category->name }}</td>
+                                                                                    <td scope="col">{{ $offer?->vendor?->category?->name }}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Brand</th>
