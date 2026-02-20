@@ -38,18 +38,21 @@ class SendEventAndOfferReminders extends Command
             Customer::whereNotNull('device_token')->chunk(500, function ($customers) use ($fcmService, $eventMaster, $event) {
                 foreach ($customers as $customer) {
                     $fcmResult = null;
-
+                    $title = implode(' - ', array_filter([
+                                $eventMaster->title ?? null,
+                                $event->name ?? null
+                            ]));
                     if (!empty($customer->device_token)) {
                         $fcmResult = $fcmService->sendToDevice(
                             $customer->device_token,
-                            $eventMaster->title . ' - ' . $event->name,
+                            $title,
                             $eventMaster->description
                         );
                     }
 
                     $customer->notify(
                         new GenericUserNotification(
-                            $eventMaster->title . ' - ' . $event->name,
+                            $title,
                             $eventMaster->description,
                             $fcmResult,
                             ['id' => $event->id, 'type' => 'event_added']
