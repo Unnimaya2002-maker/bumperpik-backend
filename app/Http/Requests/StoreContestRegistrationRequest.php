@@ -36,15 +36,38 @@ class StoreContestRegistrationRequest extends FormRequest
     protected function withValidator($validator)
     {
         $validator->after(function ($validator) {
+
             $customerId = auth('customer')->id();
             $contestId = $this->input('contest_id');
 
-            $exists = PromotionRegistration::where('customer_id', $customerId)
+            // Check already registered
+            $alreadyRegistered = PromotionRegistration::where('customer_id', $customerId)
                 ->where('promotion_id', $contestId)
                 ->exists();
 
-            if ($exists) {
-                $validator->errors()->add('offer_id', 'You have already register this contest.');
+            if ($alreadyRegistered) {
+                $validator->errors()->add('contest_id', 'You have already registered for this contest.');
+                return;
+            }
+
+            // Get promotion
+            $promotion = \App\Models\Promotion::find($contestId);
+
+            if (!$promotion) {
+                return;
+            }
+
+            // If unlimited → allow
+            if ($promotion->is_unlimited == 1) {
+                return;
+            }
+
+            // Count current registrations
+            $registrationCount = PromotionRegistration::where('promotion_id', $contestId)->count();
+
+            // If limit reached
+            if ($registrationCount >= $promotion->no_of_participants) {
+                $validator->errors()->add('contest_id', 'Contest registration limit has been reached.');
             }
         });
     }

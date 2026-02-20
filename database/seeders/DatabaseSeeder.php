@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             SubscriptionSeeder::class,
             AdsPackageSeeder::class,
             MasterNotificationSeeder::class,
+            CitiesSeeder::class,
         ]);
     }
 }

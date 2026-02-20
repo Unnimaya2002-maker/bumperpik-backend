@@ -95,10 +95,9 @@
                         @foreach($ticket->messages->sortByDesc('id')->values() as $index => $message)
                             @php
                                 $collapseId = 'collapseMessage' . $index;
-                                $folder = class_basename($message->author_type) === 'Customer' ? 'customer_profiles' : 'vendor_profiles';
                                 $imagePath = $message->author->image
-                                    ? $folder . '/' . $message->author->image
-                                    : $folder . '/user.png';
+                                    ? $message->author->image
+                                    : '/user.png';
                             @endphp
 
                             <div class="mb-3 border-bottom pb-3">

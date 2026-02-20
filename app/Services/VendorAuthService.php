@@ -26,9 +26,17 @@ use App\Models\CartPromotion;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Mail;
 use App\Services\SmsService;
+use App\Services\AdsPackageService;
 
 class VendorAuthService
 {
+    protected $adsPackageService;
+
+    public function __construct(AdsPackageService $adsPackageService)
+    {
+        $this->adsPackageService = $adsPackageService;
+    }
+
     public function create(array $data): Vendor
     {
         // Extract category_ids before updating vendor attributes
@@ -287,6 +295,18 @@ class VendorAuthService
     public function subscribeAdsSubscription($vendor, $data)
     {
         $adsPackage = AdsPackage::find($data['ads_subscription_id']);
+        $currentSubscription = SubscribeAdsSubscription::where('vendor_id', $vendor->id)->latest()->first();
+
+        $currentEndDate = Carbon::parse($currentSubscription->end_date);
+        $today = Carbon::now();
+
+        if ($today->greaterThanOrEqualTo($currentEndDate)) {
+            // Scenario 1: Plan expired or expiring today - simple upgrade after expiry
+            $payable_price = $adsPackage->price * 1.18;
+        } else {
+            // Scenario 2: Mid-plan upgrade with prorated calculation
+            $payable_price = $this->adsPackageService->calculateAdsUpgradePrice($vendor, $adsPackage) * 1.18;
+        }
 
         $durationDays = (int) $adsPackage?->getFeatureValue('duration_days') ?? 30;
 
@@ -335,7 +355,7 @@ class VendorAuthService
                 now(),
                 now()->addDays($durationDays),
                 $vendorSubscription,
-                $adsPackage->price * 1.18
+                $payable_price
             ));
         }
 

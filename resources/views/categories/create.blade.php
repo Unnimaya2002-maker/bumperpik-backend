@@ -69,7 +69,7 @@
                                     <label for="icon" class="form-label">Icon</label>
                                     <input type="file" class="form-control" id="icon" name="icon">
                                     <div id="icon" class="form-text">
-                                        Icon size should be of 16x16.
+                                        Icon size should be of 512px.
                                     </div>
                                 </div>
                             </div>

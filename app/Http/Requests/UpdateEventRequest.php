@@ -25,7 +25,6 @@ class UpdateEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'vendor_id' => 'required|exists:vendors,id',
             'banner_image' => 'nullable|image|mimes:jpeg,png,jpg|max:30720',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
