@@ -23,14 +23,27 @@ class CustomerOfferRequest extends FormRequest
      */
     public function rules(): array
     {
-      return [
-        'category_id'      => 'nullable|array',
-        'category_id.*'    => 'exists:categories,id',
-        'sub_category_id'  => 'nullable|exists:categories,id',
-        'sort_by'          => 'nullable|in:1,2,3,4',
-        'distance_filter'  => 'nullable|numeric',
-        'search'           => 'nullable|string',
-      ];
+        return [
+            'category_id' => 'nullable|array',
+            'category_id.*' => 'exists:categories,id',
+            'sub_category_id' => 'nullable|exists:categories,id',
+            'sort_by' => 'nullable|in:1,2,3,4',
+            'distance_filter' => 'nullable|numeric',
+            'search' => 'nullable|string',
+        ];
+    }
+
+    protected function prepareForValidation()
+    {
+        if ($this->has('category_id')) {
+            $filtered = array_filter((array) $this->category_id, function ($value) {
+                return $value != 0;
+            });
+
+            $this->merge([
+                'category_id' => $filtered ?: null
+            ]);
+        }
     }
 
     protected function failedValidation(Validator $validator)

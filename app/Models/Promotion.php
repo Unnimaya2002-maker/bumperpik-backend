@@ -54,6 +54,14 @@ class Promotion extends Model
     }
 
     /**
+     * Relationship: Promotion belongs to a sub category
+     */
+    public function subCategory()
+    {
+        return $this->belongsTo(Category::class, 'sub_category_id');
+    }
+
+    /**
      * Relationship: Promotion has many media items
      */
     public function media()

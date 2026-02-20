@@ -10,6 +10,7 @@ use App\Http\Resources\CategoryResource;
 use App\Http\Resources\OfferDetailsResource;
 use App\Http\Resources\VendorProfileResource;
 use App\Models\CartPromotion;
+use App\Models\Category;
 use App\Models\Promotion;
 use App\Models\User;
 use App\Models\VendrAd;
@@ -259,8 +260,8 @@ class OfferController extends Controller
             });
 
         if (!empty($categoryIds)) {
-            $offersQuery->whereHas('vendor', function ($q) use ($categoryIds) {
-                $q->whereIn('category_id', $categoryIds);
+            $offersQuery->whereHas('subCategory', function ($q) use ($categoryIds) {
+                $q->whereIn('parent_id', $categoryIds);
             });
         }
 
