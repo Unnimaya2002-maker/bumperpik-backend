@@ -99,7 +99,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/events', [EventController::class, 'store'])->name('events.store')->middleware('can:event create');
     Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('events.edit')->middleware('can:event edit');
     Route::put('/events/{event}', [EventController::class, 'update'])->name('events.update')->middleware('can:event edit');
-    Route::delete('/events/{adsPackage}', [EventController::class, 'destroy'])->name('events.destroy')->middleware('can:event delete');
+    Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('events.destroy')->middleware('can:event delete');
     Route::post('/events/approval-update', [EventController::class, 'approvalUpdate'])->name('events.approval-update')->middleware('can:event edit');
     Route::post('/events/status-update', [EventController::class, 'statusUpdate'])->name('events.status-update')->middleware('can:event edit');
 
