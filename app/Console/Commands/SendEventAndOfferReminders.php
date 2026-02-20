@@ -52,7 +52,7 @@ class SendEventAndOfferReminders extends Command
                             $eventMaster->title . ' - ' . $event->name,
                             $eventMaster->description,
                             $fcmResult,
-                            ['event_id' => $event->id]
+                            ['id' => $event->id, 'type' => 'event_added']
                         )
                     );
                 }
