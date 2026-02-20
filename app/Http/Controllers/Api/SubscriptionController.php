@@ -42,142 +42,134 @@ class SubscriptionController extends Controller
             'data' => new SubscriptionResource($subscriptions),
         ]);
     }*/
-        public function index()
-        {
-            $currentSubscriptionId = null;
-            $currentSubscriptionName = null;
+    public function index()
+    {
+        $currentSubscriptionId = null;
+        $currentSubscriptionName = null;
 
-            $vendor = auth('vendor')->user();
+        $vendor = auth('vendor')->user();
 
-            if ($vendor && $vendor->activeSubscription && $vendor->activeSubscription->subscription) {
+        if ($vendor && $vendor->activeSubscription && $vendor->activeSubscription->subscription) {
 
-                $currentSubscriptionId   = $vendor->activeSubscription->subscription->id;
-                $currentSubscriptionName = $vendor->activeSubscription->subscription->name;
-            }
+            $currentSubscriptionId = $vendor->activeSubscription->subscription->id;
+            $currentSubscriptionName = $vendor->activeSubscription->subscription->name;
+        }
 
-            $subscriptions = $this->service
-                    ->getAllWithFeatures($currentSubscriptionName);
+        $subscriptions = $this->service
+            ->getAllWithFeatures($currentSubscriptionName);
 
-            // Tier priority
-            $tiers = [
-                'Silver'   => 1,
-                'Gold'     => 2,
-                'Platinum' => 3,
-            ];
+        // Tier priority
+        $tiers = [
+            'Silver' => 1,
+            'Gold' => 2,
+            'Platinum' => 3,
+        ];
 
-            $periodRanks = [
-                'monthly'   => 1,
-                'quaterly' => 2, // safety
-                'annually'  => 3,
-            ];
+        $periodRanks = [
+            'monthly' => 1,
+            'quaterly' => 2, // safety
+            'annually' => 3,
+        ];
 
-            $currentRank = $tiers[$currentSubscriptionName] ?? null;
+        $currentRank = $tiers[$currentSubscriptionName] ?? null;
 
-           /* $subscriptions->each(function ($sub) use ($currentSubscriptionId, $tiers, $currentRank) {
+        /* $subscriptions->each(function ($sub) use ($currentSubscriptionId, $tiers, $currentRank) {
 
-                // Current subscribed
-                $sub->is_subscribed = $sub->id == $currentSubscriptionId;
+             // Current subscribed
+             $sub->is_subscribed = $sub->id == $currentSubscriptionId;
 
-                // Upgrade flag
-                if ($currentRank !== null) {
+             // Upgrade flag
+             if ($currentRank !== null) {
 
-                    $subRank = $tiers[$sub->name] ?? null;
+                 $subRank = $tiers[$sub->name] ?? null;
 
-                    $sub->is_upgrade = $subRank > $currentRank;
+                 $sub->is_upgrade = $subRank > $currentRank;
 
-                } else {
+             } else {
 
-                    // First time user
-                    $sub->is_upgrade = false;
-                }
-            });*/
-            $currentPeriod = null;
+                 // First time user
+                 $sub->is_upgrade = false;
+             }
+         });*/
+        $currentPeriod = null;
 
-            if ($vendor && $vendor->activeSubscription) {
-                $currentPeriod = $vendor->activeSubscription->subscription->time_period;
-            }
-            /*
-            $subscriptions->each(function ($sub)
-                use ($currentSubscriptionId, $tiers, $currentRank, $vendor) {
+        if ($vendor && $vendor->activeSubscription) {
+            $currentPeriod = $vendor->activeSubscription->subscription->time_period;
+        }
+        /*
+        $subscriptions->each(function ($sub)
+            use ($currentSubscriptionId, $tiers, $currentRank, $vendor) {
 
-                // Current subscribed
-                $sub->is_subscribed = $sub->id == $currentSubscriptionId;
+            // Current subscribed
+            $sub->is_subscribed = $sub->id == $currentSubscriptionId;
 
-                // Upgrade flag
-                if ($currentRank !== null) {
+            // Upgrade flag
+            if ($currentRank !== null) {
 
-                    $subRank = $tiers[$sub->name] ?? null;
+                $subRank = $tiers[$sub->name] ?? null;
 
-                    $sub->is_upgrade = $subRank > $currentRank;
+                $sub->is_upgrade = $subRank > $currentRank;
 
-                    // Calculate prorated price
-                    if ($sub->is_upgrade) {
+                // Calculate prorated price
+                if ($sub->is_upgrade) {
 
-                        $sub->payable_price = app('App\Services\SubscriptionService')
-                            ->calculateUpgradePrice($vendor, $sub);
-
-                    } else {
-                        $sub->payable_price = null;
-                    }
+                    $sub->payable_price = app('App\Services\SubscriptionService')
+                        ->calculateUpgradePrice($vendor, $sub);
 
                 } else {
-
-                    $sub->is_upgrade = false;
-                    $sub->payable_price = $sub->price; // full price
+                    $sub->payable_price = null;
                 }
-            });
-            */
-            $subscriptions->each(function ($sub)
-                use (
-                    $currentSubscriptionId,
-                    $tiers,
-                    $currentRank,
-                    $vendor,
-                    $currentPeriod,
-                    $periodRanks
-                ) {
 
-                // Current plan
-                $sub->is_subscribed = $sub->id == $currentSubscriptionId;
+            } else {
 
                 $sub->is_upgrade = false;
-                $sub->payable_price = null;
+                $sub->payable_price = $sub->price; // full price
+            }
+        });
+        */
+        $subscriptions->each(function ($sub) use ($currentSubscriptionId, $tiers, $currentRank, $vendor, $currentPeriod, $periodRanks) {
 
-                if ($currentRank !== null && $currentPeriod !== null) {
+            // Current plan
+            $sub->is_subscribed = $sub->id == $currentSubscriptionId;
 
-                    $subRank = $tiers[$sub->name] ?? null;
+            $sub->is_upgrade = false;
+            $sub->payable_price = null;
 
-                    $currentPeriodRank = $periodRanks[$currentPeriod] ?? null;
-                    $subPeriodRank     = $periodRanks[$sub->time_period] ?? null;
+            if ($currentRank !== null && $currentPeriod !== null) {
 
-                    // ✅ Upgrade Conditions
-                    $isHigherPlan   = $subRank > $currentRank;
-                    $isLongerPeriod = ($subRank == $currentRank)
-                                    && ($subPeriodRank > $currentPeriodRank);
+                $subRank = $tiers[$sub->name] ?? null;
 
-                    if ($isHigherPlan || $isLongerPeriod) {
+                $currentPeriodRank = $periodRanks[$currentPeriod] ?? null;
+                $subPeriodRank = $periodRanks[$sub->time_period] ?? null;
 
-                        $sub->is_upgrade = true;
+                // ✅ Upgrade Conditions
+                $isHigherPlan = $subRank > $currentRank;
+                $isLongerPeriod = ($subRank == $currentRank)
+                    && ($subPeriodRank > $currentPeriodRank);
 
-                        // Prorated price
-                        $sub->payable_price = app('App\Services\SubscriptionService')
-                            ->calculateUpgradePrice($vendor, $sub);
+                if ($isHigherPlan || $isLongerPeriod) {
 
-                    }
+                    $sub->is_upgrade = true;
 
-                } else {
+                    // Prorated price
+                    $sub->payable_price = app('App\Services\SubscriptionService')
+                        ->calculateUpgradePrice($vendor, $sub);
 
-                    // Fresh user
-                    $sub->is_upgrade = false;
-                    $sub->payable_price = $sub->price;
                 }
-            });
+
+            } else {
+
+                // Fresh user
+                $sub->is_upgrade = false;
+                $sub->payable_price = $sub->price;
+            }
+        });
         // dd($subscriptions);
-            return response()->json([
-                'code'    => 200,
-                'message' => 'Subscriptions fetched successfully',
-                'data'    => new SubscriptionResource($subscriptions),
-            ]);
-        }
+        return response()->json([
+            'code' => 200,
+            'message' => 'Subscriptions fetched successfully',
+            'data' => new SubscriptionResource($subscriptions),
+        ]);
+    }
 
 }

@@ -513,7 +513,7 @@ class VendorAuthService
                 $upgradedSubscription['data']['new_plan_starts'],
                 $upgradedSubscription['data']['new_plan_expires'],
                 $upgradedSubscription,
-                $upgradedSubscription['data']['amount_to_pay'] ?? $upgradedSubscription['data']['payment_calculation']['amount_to_pay']
+                $upgradedSubscription['data']['amount_to_pay'],
             ));
         }
 
@@ -548,13 +548,9 @@ class VendorAuthService
             'subscription' => $currentSub,
             'data' => [
                 'upgrade_type' => 'simple',
-                'current_plan_expires' => $currentSub->end_date,
                 'new_plan_starts' => $newStartDate->format('Y-m-d'),
                 'new_plan_expires' => $newEndDate->format('Y-m-d'),
-                'new_subscription_name' => $newSub->name,
-                'new_subscription_price' => $newSub->price,
                 'amount_to_pay' => $newSub->price,
-                'gst_included' => true,
             ],
         ];
     }
@@ -569,34 +565,31 @@ class VendorAuthService
         $currentEndDate = Carbon::parse($currentSub->end_date);
         $today = Carbon::now();
 
-        // Calculate remaining days in current plan
+        $currentPrice = (float) $currentSub->subscription->price;
+        $newPrice = (float) $newSub->price;
+
         $totalDays = $currentStartDate->diffInDays($currentEndDate);
         $usedDays = $currentStartDate->diffInDays($today);
-        $remainingDays = $totalDays - $usedDays;
+        $remainingDays = max($totalDays - $usedDays, 0);
 
-        // Get current subscription details
-        $currentSubscription = $currentSub->subscription;
-        $currentPrice = $currentSubscription->price;
+        // Old plan daily price
+        $oldDailyPrice = $currentPrice / $totalDays;
 
-        // Assume GST rate (configure as needed)
-        $gstRate = 0.18; // 18% GST
+        // Remaining value
+        $remainingAmount = $oldDailyPrice * $remainingDays;
 
-        // Calculate remaining value with GST reverse
-        $amountWithGst = $currentPrice;
-        $gstAmount = $amountWithGst / (1 + $gstRate) * $gstRate;
-        $baseAmount = $amountWithGst - $gstAmount;
+        // Base payable before GST
+        $basePayable = $newPrice - $remainingAmount;
 
-        // Prorate remaining base amount
-        $dailyBaseAmount = $baseAmount / $totalDays;
-        $proratedBaseAmount = $dailyBaseAmount * $remainingDays;
+        // Safety check
+        $basePayable = max($basePayable, 0);
 
-        // Get new subscription details
-        $newPrice = $newSub->price;
-        $newGstAmount = $newPrice * $gstRate;
-        $newBaseAmount = $newPrice - $newGstAmount;
+        // GST calculation (add at end)
+        $gstRate = 0.18;
+        $gstAmount = $basePayable * $gstRate;
 
-        // Calculate amount to pay for new plan
-        $amountToPay = $newPrice - $proratedBaseAmount;
+        // Final payable amount
+        $amountToPay = $basePayable + $gstAmount;
 
         // Create new subscription
         $timePeriodDays = $this->getTimePeriodDays($newSub->time_period);
@@ -624,29 +617,7 @@ class VendorAuthService
             'subscription' => $currentSub,
             'data' => [
                 'upgrade_type' => 'mid_plan',
-                'current_plan_remaining_days' => $remainingDays,
-                'current_plan_details' => [
-                    'name' => $currentSubscription->name,
-                    'original_price' => $currentPrice,
-                    'gst_amount' => round($gstAmount, 2),
-                    'base_amount' => round($baseAmount, 2),
-                ],
-                'proration_details' => [
-                    'daily_base_amount' => round($dailyBaseAmount, 2),
-                    'prorated_base_amount_for_remaining_days' => round($proratedBaseAmount, 2),
-                    'gst_reversed' => round($gstAmount, 2),
-                ],
-                'new_plan_details' => [
-                    'name' => $newSub->name,
-                    'price' => $newPrice,
-                    'gst_amount' => round($newGstAmount, 2),
-                    'base_amount' => round($newBaseAmount, 2),
-                ],
-                'payment_calculation' => [
-                    'new_plan_price' => $newPrice,
-                    'carried_forward_base_amount' => round($proratedBaseAmount, 2),
-                    'amount_to_pay' => round($amountToPay, 2),
-                ],
+                'amount_to_pay' => $amountToPay,
                 'new_plan_starts' => $newStartDate->format('Y-m-d H:i:s'),
                 'new_plan_expires' => $newEndDate->format('Y-m-d'),
             ],
