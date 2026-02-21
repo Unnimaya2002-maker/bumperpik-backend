@@ -150,18 +150,23 @@ class ContestController extends Controller
 
     public function withdrawContest(WithdrawContestRequest $request)
     {
-        $customer = auth('customer')->user();
-        $contestId = $request->validated()['contest_id'];
+        $data = $request->validated();
 
-        // Find the registration for this customer
-        $registration = PromotionRegistration::where('promotion_id', $contestId)
-            ->where('customer_id', $customer->id)
-            ->firstOrFail();
+        $registration = PromotionRegistration::where('promotion_id', $data['contest_id'])
+            ->where('customer_id', auth('customer')->id())
+            ->first();
 
-        // Soft delete the registration (withdraw from contest)
+        if (!$registration) {
+            return response()->json([
+                'code' => 404,
+                'message' => 'No registration found for this contest.'
+            ], 404);
+        }
+
+        // Soft delete (withdraw)
         $registration->delete();
 
-        $contest = Promotion::find($contestId);
+        $contest = Promotion::find($data['contest_id']);
 
         return (new ContestWithdrawalResource($contest))->additional([
             'code' => 200,
