@@ -19,7 +19,7 @@ class CampaignRegisterResource extends JsonResource
 
         $now = \Carbon\Carbon::now();
         $startDate = \Carbon\Carbon::parse($this->campaign->start_date);
-        $endDate = $this->campaign->end_date ? \Carbon\Carbon::parse($this->campaign->end_date) : null;
+        $endDate = $this->campaign->end_date ? \Carbon\Carbon::parse($this->campaign->end_date)->endOfDay() : null;
         $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
 
         return [

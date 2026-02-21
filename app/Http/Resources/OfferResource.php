@@ -19,7 +19,7 @@ class OfferResource extends JsonResource
 
         $now = \Carbon\Carbon::now();
         $startDate = \Carbon\Carbon::parse($this->start_date);
-        $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date) : null;
+        $endDate = $this->end_date ? \Carbon\Carbon::parse($this->end_date)->endOfDay() : null;
         $isActive = $startDate->lte($now) && (!$endDate || $endDate->gte($now));
 
         return [

@@ -202,7 +202,7 @@ class VendorAuthController extends Controller
     public function subscribeAdsSubscription(VendorSelectAdsSubscriptionRequest $request)
     {
         $vendor = auth('vendor')->user();
-        // dd($vendor);
+        dd($request->toArray());
         $this->vendorAuthService->subscribeAdsSubscription($vendor, $request->validated());
 
         return (new VendorDetailsResource($vendor))->additional([
