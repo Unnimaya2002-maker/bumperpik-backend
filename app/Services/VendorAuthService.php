@@ -297,15 +297,17 @@ class VendorAuthService
         $adsPackage = AdsPackage::find($data['ads_subscription_id']);
         $currentSubscription = SubscribeAdsSubscription::where('vendor_id', $vendor->id)->latest()->first();
 
-        $currentEndDate = Carbon::parse($currentSubscription->end_date);
-        $today = Carbon::now();
+        if ($currentSubscription) {
+            $currentEndDate = Carbon::parse($currentSubscription->end_date);
+            $today = Carbon::now();
 
-        if ($today->greaterThanOrEqualTo($currentEndDate)) {
-            // Scenario 1: Plan expired or expiring today - simple upgrade after expiry
-            $payable_price = $adsPackage->price * 1.18;
-        } else {
-            // Scenario 2: Mid-plan upgrade with prorated calculation
-            $payable_price = $this->adsPackageService->calculateAdsUpgradePrice($vendor, $adsPackage) * 1.18;
+            if ($today->greaterThanOrEqualTo($currentEndDate)) {
+                // Scenario 1: Plan expired or expiring today - simple upgrade after expiry
+                $payable_price = $adsPackage->price * 1.18;
+            } else {
+                // Scenario 2: Mid-plan upgrade with prorated calculation
+                $payable_price = $this->adsPackageService->calculateAdsUpgradePrice($vendor, $adsPackage) * 1.18;
+            }
         }
 
         $durationDays = (int) $adsPackage?->getFeatureValue('duration_days') ?? 30;
@@ -355,7 +357,7 @@ class VendorAuthService
                 now(),
                 now()->addDays($durationDays),
                 $vendorSubscription,
-                $payable_price
+                $payable_price ?? $adsPackage->price * 1.18,
             ));
         }
 
