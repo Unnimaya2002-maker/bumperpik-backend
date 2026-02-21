@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Campaign;
 use Carbon\Carbon;
 use App\Models\Event;
 use App\Models\Promotion;
@@ -28,7 +29,7 @@ class AutoApprove extends Command
      */
     public function handle()
     {
-        $cutoff = Carbon::now()->subMinutes(15);
+        $cutoff = Carbon::now()->subMinutes(2);
 
         /**
          * Auto-approve Offers
@@ -73,5 +74,19 @@ class AutoApprove extends Command
         }
 
         $this->info($events->count().' events auto-approved.');
+
+        /**
+         * Auto-approve Campaign
+         */
+
+        $compaigns = Campaign::where('approval', 'pending')
+            ->where('created_at', '<=', $cutoff)
+            ->get();
+
+        foreach ($compaigns as $compaign) {
+            $compaign->update(['approval' => 'approved']);
+        }
+
+        $this->info($compaigns->count().' compaigns auto-approved.');
     }
 }
