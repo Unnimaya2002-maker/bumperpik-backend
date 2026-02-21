@@ -49,6 +49,7 @@ class MasterNotificationSeeder extends Seeder
             ['type' => 'vendor_approved', 'title' => 'Vendor Approved', 'description' => 'Your vendor account has been approved.'],
             ['type' => 'vendor_rejected', 'title' => 'Vendor Rejected', 'description' => 'Your vendor account has been rejected.'],
             ['type' => 'mail_to_user', 'title' => 'Admin Notified', 'description' => 'A new message was received from the admin.'],
+            ['type' => 'ticket_closed', 'title' => 'Ticket Closed', 'description' => 'Admin closed your ticket.'],
             ['type' => 'offers_redeem_reminder', 'title' => 'Offers Redeem Reminder', 'description' => 'You have pending offers to redeem!'],
         ];
 

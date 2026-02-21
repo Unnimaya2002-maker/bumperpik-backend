@@ -102,6 +102,8 @@ class TicketController extends Controller
         $ticket->status = 'closed';
         $ticket->save();
 
+        Helper::sendMasterNotification($ticket->sender, 'ticket_closed');
+
         return back()->with('success', 'Ticket has been closed.');
     }
 }

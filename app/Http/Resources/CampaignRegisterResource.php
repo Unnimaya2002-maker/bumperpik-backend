@@ -15,7 +15,7 @@ class CampaignRegisterResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $isExpired = $this->campaign->end_date && \Carbon\Carbon::parse($this->campaign->end_date)->isPast();
+        $isExpired = $this->end_date && \Carbon\Carbon::parse($this->end_date)->endOfDay()->isPast();
 
         $now = \Carbon\Carbon::now();
         $startDate = \Carbon\Carbon::parse($this->campaign->start_date);
