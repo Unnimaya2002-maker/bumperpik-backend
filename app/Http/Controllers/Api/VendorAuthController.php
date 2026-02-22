@@ -245,4 +245,16 @@ class VendorAuthController extends Controller
             'calculations' => $result['data'] ?? null
         ]);
     }
+
+    public function getCounts()
+    {
+        $vendor = auth('vendor')->user();
+        $counts = $this->vendorAuthService->getCounts($vendor);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Counts fetched successfully!',
+            'data' => $counts
+        ]);
+    }
 }
