@@ -659,4 +659,15 @@ class VendorAuthService
             default => 30,
         };
     }
+
+    public function getCounts(Vendor $vendor): array
+    {
+
+        $notificationCount = $vendor->notifications()->count();
+
+        return [
+
+            'notification_count' => $notificationCount,
+        ];
+    }
 }

@@ -6,6 +6,7 @@ use App\Helpers\Helper;
 use App\Models\CartPromotion;
 use App\Models\Customer;
 use App\Models\Promotion;
+use Illuminate\Validation\ValidationException;
 
 class CartOfferService
 {
@@ -35,10 +36,31 @@ class CartOfferService
         return $query->latest()->get();
     }
 
+    /*public function create($data)
+    {
+        $data['customer_id'] = auth('customer')->id();
+        $data['promotion_id'] = $data['offer_id'];
+        return CartPromotion::create($data);
+    }*/
+
     public function create($data)
     {
         $data['customer_id'] = auth('customer')->id();
         $data['promotion_id'] = $data['offer_id'];
+
+        // Get promotion
+        $promotion = Promotion::findOrFail($data['promotion_id']);
+
+        // Count already used
+        $usedCount = CartPromotion::where('promotion_id', $promotion->id)->count();
+
+        // Check limit
+        if ($usedCount >= $promotion->quantity) {
+            throw ValidationException::withMessages([
+                'message' => 'This offer is no longer availed. Limit reached.'
+            ]);
+        }
+
         return CartPromotion::create($data);
     }
 

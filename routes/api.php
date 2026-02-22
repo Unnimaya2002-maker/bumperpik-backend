@@ -54,6 +54,7 @@ Route::prefix('vendor')->group(function () {
         Route::get('vendor-dashboard', [VendorAuthController::class, 'vendorDashboard']);
 
         Route::post('/device-token/update', [VendorAuthController::class, 'deviceTokenUpdate']);
+        Route::get('/counts', [VendorAuthController::class, 'getCounts']);
         Route::get('/notifications', [NotificationController::class, 'index']);
         Route::post('/notifications/destroy', [NotificationController::class, 'destroy']);
 
