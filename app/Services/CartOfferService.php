@@ -57,7 +57,7 @@ class CartOfferService
         // Check limit
         if ($usedCount >= $promotion->quantity) {
             throw ValidationException::withMessages([
-                'message' => 'This offer is no longer availed. Limit reached.'
+                'offer_id' => ['This offer is no longer availed. Limit reached.']
             ]);
         }
 

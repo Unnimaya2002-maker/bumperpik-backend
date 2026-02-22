@@ -14,6 +14,7 @@ use App\Models\CartPromotion;
 use App\Models\Customer;
 use App\Services\CartOfferService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class CartOfferController extends Controller
 {
@@ -38,7 +39,7 @@ class CartOfferController extends Controller
 
     public function create(StoreCartOfferRequest $request)
     {
-        $customer = auth('customer')->user();
+       /* $customer = auth('customer')->user();
         $avail_offers = $this->cartOfferService->create($request->validated());
 
         // Helper::sendMasterNotification($avail_offers->promotion->vendor, 'offer_avail');
@@ -53,7 +54,42 @@ class CartOfferController extends Controller
             'code' => 200,
             'message' => 'Offer avail successfully!',
             'data' => new CartOfferResource($avail_offers)
-        ], 200);
+        ], 200);*/
+        try {
+
+            $customer = auth('customer')->user();
+
+            $avail_offers = $this->cartOfferService->create($request->validated());
+
+            if ($customer->favouritePromotions()
+                ->where('promotion_id', $request->input('offer_id'))
+                ->exists()) {
+
+                $customer->favouritePromotions()->detach($request->input('offer_id'));
+            }
+
+            return response()->json([
+                'code' => 200,
+                'message' => 'Offer avail successfully!',
+                'data' => new CartOfferResource($avail_offers)
+            ], 200);
+
+        } catch (ValidationException $e) {
+
+            return response()->json([
+                'code' => 422,
+                'message' => $e->errors()['offer_id'][0] ?? 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'code' => 500,
+                'message' => 'Something went wrong',
+            ], 500);
+
+        }
     }
 
     public function redeem(Request $request)
