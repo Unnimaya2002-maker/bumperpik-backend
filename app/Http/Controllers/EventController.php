@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Helpers\Helper;
 use App\Models\City;
+use App\Models\Customer;
+use App\Models\MasterNotification;
+use App\Notifications\GenericUserNotification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EventApprovalUpdated;
@@ -77,8 +80,6 @@ class EventController extends Controller
         $validated['end_date'] = isset($validated['end_date'])
             ? \Carbon\Carbon::createFromFormat('d-m-Y', $validated['end_date'])->format('Y-m-d')
             : null;
-
-        $validated['approval'] = 'approved';
 
         Event::create($validated);
 
@@ -171,6 +172,29 @@ class EventController extends Controller
             Helper::sendMasterNotification($event->vendor, 'event_rejected');
         } else {
             Helper::sendMasterNotification($event->vendor, 'event_approved');
+            $customers = Customer::where('status', 1)->get();
+            $master = MasterNotification::where('type', 'event_added')->first();
+
+            $fcmService = app(\App\Services\FCMNotificationService::class);
+
+            foreach ($customers as $notifiable) {
+                $fcmResult = null;
+                if (!empty($notifiable->device_token)) {
+                    $fcmResult = $fcmService->sendToDevice(
+                        $notifiable->device_token,
+                        $master->title,
+                        $master->description
+                    );
+                }
+
+                $notifiable->notify(
+                    new GenericUserNotification(
+                        $master->title,
+                        $master->description,
+                        $fcmResult
+                    )
+                );
+            }
         }
 
         if (!empty($event->vendor->email) && $request->approval === 'rejected') {

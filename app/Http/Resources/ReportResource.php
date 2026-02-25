@@ -21,6 +21,7 @@ class ReportResource extends JsonResource
             'customer_id' => $this->customer_id,
             'reason' => $this->reason,
             'details' => $this->details,
+            'reply' => $this->reply,
         ];
     }
 }

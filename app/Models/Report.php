@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Report extends Model
 {
-    protected $fillable = ['reportable_id', 'reportable_type', 'customer_id', 'reason', 'details'];
+    protected $fillable = ['reportable_id', 'reportable_type', 'customer_id', 'reason', 'details', 'reply'];
 
     public function reportable()
     {

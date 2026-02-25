@@ -49,6 +49,58 @@ class UpdateContestRequest extends FormRequest
         ];
     }
 
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $vendor = auth('vendor')->user();
+
+            if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
+                $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
+                return;
+            }
+
+            $activeSubscription = $vendor->activeSubscription;
+            $features = $vendor->activeSubscription->subscription->features ?? [];
+
+            $limit = collect($features)->firstWhere('id', 9)->pivot['value'] ?? null;
+
+            $periodStart = $activeSubscription->start_date;
+            $periodEnd = $activeSubscription->end_date;
+
+            if ($limit !== null && $limit !== 'Unlimited') {
+                $currentContests = Promotion::where('type', 'contest')
+                    ->where('vendor_id', $vendor->id)
+                    ->whereBetween('created_at', [$periodStart, $periodEnd])
+                    ->count();
+
+                if ($currentContests >= (int) $limit) {
+                    $validator->errors()->add('contest_limit', 'You have reached your contest upload limit.');
+                }
+            }
+
+            $contestStart = \Carbon\Carbon::parse($this->input('start_date'))->format('Y-m-d');
+            $contestEnd = \Carbon\Carbon::parse($this->input('end_date'))->format('Y-m-d');
+
+            if ($contestStart) {
+                if ($contestStart < $periodStart || $contestStart > $periodEnd) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Contest start date must be within your active subscription period.'
+                    );
+                }
+            }
+
+            if ($contestEnd) {
+                if ($contestEnd < $periodStart || $contestEnd > $periodEnd) {
+                    $validator->errors()->add(
+                        'end_date',
+                        'Contest end date must be within your active subscription period.'
+                    );
+                }
+            }
+        });
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $firstError = collect($validator->errors()->all())->first();

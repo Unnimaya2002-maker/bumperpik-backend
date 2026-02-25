@@ -44,26 +44,18 @@ class UpdateEventRequest extends FormRequest
     {
         $validator->after(function ($validator) {
 
+            $vendor = auth('vendor')->user();
             $eventId = $this->route('id');
             $event = Event::find($eventId);
+
+            if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
+                $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
+                return;
+            }
 
             if (!$event) {
                 $validator->errors()->add('event', 'Event not found.');
                 return;
-            }
-
-            // Create new start datetime
-            $startDateTime = \Carbon\Carbon::createFromFormat(
-                'd-m-Y h:i A',
-                $this->start_date . ' ' . $this->start_time
-            );
-
-            // New datetime must be future
-            if ($startDateTime <= now()) {
-                $validator->errors()->add(
-                    'start_date',
-                    'Start date and time must be in the future.'
-                );
             }
 
             // Block editing if event already started
@@ -77,6 +69,53 @@ class UpdateEventRequest extends FormRequest
                     $validator->errors()->add(
                         'start_date',
                         'You cannot update an event that has already started.'
+                    );
+                }
+            }
+
+            $activeSubscription = $vendor->activeSubscription;
+
+            $periodStart = $activeSubscription->start_date;
+            $periodEnd = $activeSubscription->end_date;
+
+            $subscriptionStart = \Carbon\Carbon::parse($periodStart);
+            $subscriptionEnd = \Carbon\Carbon::parse($periodEnd);
+
+            $eventStartDate = $this->input('start_date');
+            $eventEndDate = $this->input('end_date');
+            $eventStartTime = $this->input('start_time');
+
+            // New datetime must be future
+            if ($eventStartDate && $eventStartTime) {
+
+                $startDateTime = \Carbon\Carbon::parse($eventStartDate . ' ' . $eventStartTime);
+
+                if ($startDateTime->lte(now())) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Start date and time must be in the future.'
+                    );
+                }
+            }
+
+            if ($eventStartDate) {
+                $eventStart = \Carbon\Carbon::parse($eventStartDate);
+
+                if ($eventStart->lt($subscriptionStart) || $eventStart->gt($subscriptionEnd)) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Event start date must be within your active subscription period.'
+                    );
+                }
+            }
+
+            if ($eventEndDate) {
+                $eventEnd = \Carbon\Carbon::parse($eventEndDate);
+
+                if ($eventEnd->lt($subscriptionStart) || $eventEnd->gt($subscriptionEnd)) {
+                    $validator->errors()->add(
+                        'end_date',
+                        'Event end date must be within your active subscription period.'
                     );
                 }
             }

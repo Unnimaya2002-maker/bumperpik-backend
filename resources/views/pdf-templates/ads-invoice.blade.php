@@ -15,7 +15,6 @@
         .invoice-box {
             width: 700px;
             margin: 0 auto;
-            border: 1px solid #000;
             padding: 10px;
         }
 
@@ -35,6 +34,14 @@
         .no-border td,
         .no-border th {
             border: none;
+        }
+
+        .invoice-header td {
+            height: 90px !important;
+        }
+
+        .invoice-body td {
+            height: 200px !important;
         }
 
         .center {
@@ -80,33 +87,51 @@
 
         <!-- Invoice To -->
         <table>
-            <tr>
-                <td width="70%">To,<br><b>{{ $vendor->name ?? $vendor->establishment_name ?? 'Customer' }}</b></td>
-                <td width="30%">
-                    Invoice No: ADINV-{{ str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT) }}<br>
-                    Date: {{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }}
+            <tr class="invoice-header">
+                <td>
+
+                    <div style="width:70%; float:left;">
+                        To,<br>
+                        <b>{{ $vendor->name ?? $vendor->establishment_name ?? 'Customer' }}</b>
+                    </div>
+
+                    <div style="width:30%; float:right; text-align:right;">
+                        Invoice No: ADINV-{{ str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT) }}<br>
+                        Date: {{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }}
+                    </div>
+
+                    <div style="clear:both;"></div>
+
                 </td>
             </tr>
         </table>
+
+        @php $adjustmentAmount = ($subscription->price - ($amountWithGst / (1 + 0.18))) ?? 0; @endphp
 
         <!-- Item Table -->
         <table>
             <tr class="bold center">
                 <td width="10%">S.No.</td>
-                <td width="40%">Particulars</td>
+                <td width="32%">Particulars</td>
                 <td width="10%">Qty.</td>
-                <td width="20%">Rate</td>
-                <td width="20%">Amount</td>
+                <td width="16%">Rate</td>
+                @if($adjustmentAmount > 0)
+                    <td width="16%">Current Package Adjustment Amount</td>
+                @endif
+                <td width="16%">Amount</td>
             </tr>
-            <tr class="center">
+            <tr class="center invoice-body">
                 <td>1</td>
                 <td>{{ $subscription->name ?? 'Starter' }}</td>
                 <td>1</td>
-                <td>{{ number_format($subscription->price ?? 0, 2) }}</td> <!-- Base amount without GST -->
-                <td>{{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td> <!-- Base amount without GST -->
+                <td>₹ {{ number_format($subscription->price ?? 0, 2) }}</td>
+                @if($adjustmentAmount > 0)
+                    <td>₹ {{ number_format($adjustmentAmount, 2) }}</td>
+                @endif
+                <td>₹ {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td>
             </tr>
             <tr>
-                <td colspan="5">Total (in words): {{ \App\Helpers\Helper::numberToWords($amountWithGst) }}</td>
+                <td colspan="6">Total (in words): {{ \App\Helpers\Helper::numberToWords($amountWithGst) }}</td>
                 <!-- Convert amount to words -->
             </tr>
         </table>
@@ -122,10 +147,10 @@
                 <td>Total Amount</td>
             </tr>
             <tr class="center">
-                <td>{{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td> <!-- Base amount without GST -->
+                <td>₹ {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td> <!-- Base amount without GST -->
                 <td>18%</td>
-                <td>{{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.18))), 2) }}</td> <!-- GST amount -->
-                <td>{{ max((int) round($amountWithGst), 0) }}</td> <!-- Total amount with GST -->
+                <td>₹ {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.18))), 2) }}</td> <!-- GST amount -->
+                <td>₹ {{ max((int) round($amountWithGst), 0) }}</td> <!-- Total amount with GST -->
             </tr>
         </table>
 
@@ -138,7 +163,8 @@
             IFSC Code: UTIB0003213
         </p>
 
-        <p class="small">This is a computer generated invoice and therefore physical signatures are not required.</p>
+        <p class="small">This is a computer-generated invoice; signature not required.</p>
+        <p class="small">E&O.E</p>
 
         <p class="right bold" style="margin-top:30px;">Authorised Signatory</p>
 

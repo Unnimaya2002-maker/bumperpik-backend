@@ -67,7 +67,7 @@ class AdsSubscriptionInvoiceMail extends Mailable
         $activeSubscription->file = $fileName;
         $activeSubscription->save();
 
-        $mail = $this->subject('Your BumperPik Ads Subscription Invoice')
+        $mail = $this->subject('Welcome to Bumperpick – Subscription Confirmation & Invoice')
             ->view('emails.ads-subscription-invoice')
             ->with([
                 'vendor' => $this->vendor,

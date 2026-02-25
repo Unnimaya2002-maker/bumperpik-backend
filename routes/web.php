@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
 
     // Complaints
     Route::get('/complaints', [ComplaintController::class, 'index'])->name('complaints.index')->middleware('can:complaint list');
+    Route::patch('/complaints/{complaint}/reply', [ComplaintController::class, 'reply'])->name('complaints.reply')->middleware('can:complaint edit');
 
     // Contests
     Route::get('/contests', [ContestController::class, 'index'])->name('contests.index')->middleware('can:contest list');

@@ -34,6 +34,44 @@ class StoreCampaignRequest extends FormRequest
         ];
     }
 
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $vendor = auth('vendor')->user();
+
+            if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
+                $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
+                return;
+            }
+
+            $activeSubscription = $vendor->activeSubscription;
+
+            $periodStart = $activeSubscription->start_date;
+            $periodEnd = $activeSubscription->end_date;
+
+            $campaignStart = \Carbon\Carbon::parse($this->input('start_date'))->format('Y-m-d');
+            $campaignEnd = \Carbon\Carbon::parse($this->input('end_date'))->format('Y-m-d');
+
+            if ($campaignStart) {
+                if ($campaignStart < $periodStart || $campaignStart > $periodEnd) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Campaign start date must be within your active subscription period.'
+                    );
+                }
+            }
+
+            if ($campaignEnd) {
+                if ($campaignEnd < $periodStart || $campaignEnd > $periodEnd) {
+                    $validator->errors()->add(
+                        'end_date',
+                        'Campaign end date must be within your active subscription period.'
+                    );
+                }
+            }
+        });
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $firstError = collect($validator->errors()->all())->first();

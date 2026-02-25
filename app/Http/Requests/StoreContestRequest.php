@@ -57,14 +57,34 @@ class StoreContestRequest extends FormRequest
             $periodEnd = $activeSubscription->end_date;
 
             if ($limit !== null && $limit !== 'Unlimited') {
-                $currentOffers = Promotion::where('type', 'contest')
-                    ->where('approval', 'Accepted')
+                $currentContests = Promotion::where('type', 'contest')
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])
                     ->count();
 
-                if ($currentOffers >= (int) $limit) {
+                if ($currentContests >= (int) $limit) {
                     $validator->errors()->add('contest_limit', 'You have reached your contest upload limit.');
+                }
+            }
+
+            $contestStart = \Carbon\Carbon::parse($this->input('start_date'))->format('Y-m-d');
+            $contestEnd = \Carbon\Carbon::parse($this->input('end_date'))->format('Y-m-d');
+
+            if ($contestStart) {
+                if ($contestStart < $periodStart || $contestStart > $periodEnd) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Contest start date must be within your active subscription period.'
+                    );
+                }
+            }
+
+            if ($contestEnd) {
+                if ($contestEnd < $periodStart || $contestEnd > $periodEnd) {
+                    $validator->errors()->add(
+                        'end_date',
+                        'Contest end date must be within your active subscription period.'
+                    );
                 }
             }
         });
