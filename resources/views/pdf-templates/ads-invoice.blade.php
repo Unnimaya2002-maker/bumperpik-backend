@@ -131,7 +131,7 @@
                 <td>₹ {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td>
             </tr>
             <tr>
-                <td colspan="6">Total (in words): {{ \App\Helpers\Helper::numberToWords($amountWithGst) }}</td>
+                <td colspan="{{ $adjustmentAmount > 0 ? 6 : 5 }}">Total (in words): {{ \App\Helpers\Helper::numberToWords($amountWithGst) }}</td>
                 <!-- Convert amount to words -->
             </tr>
         </table>
