@@ -13,7 +13,7 @@
         }
 
         .invoice-box {
-            width: 800px;
+            width: 700px;
             margin: 0 auto;
             padding: 10px;
         }
