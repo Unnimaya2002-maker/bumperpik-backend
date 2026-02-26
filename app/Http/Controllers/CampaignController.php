@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\Helper;
+use App\Models\Customer;
+use App\Models\MasterNotification;
+use App\Notifications\GenericUserNotification;
 use Illuminate\Support\Facades\Storage;
 use App\Mail\CampaignApprovalUpdated;
 use Illuminate\Support\Facades\Mail;
@@ -37,10 +40,10 @@ class CampaignController extends Controller
             Storage::disk('s3')->delete($campaign->banner_image);
         }
 
-            if (Storage::disk('s3')->exists($campaign->banner_image)) {
-                Storage::disk('s3')->delete($campaign->banner_image);
-            }
-        
+        if (Storage::disk('s3')->exists($campaign->banner_image)) {
+            Storage::disk('s3')->delete($campaign->banner_image);
+        }
+
 
         $campaign->delete();
         return redirect()->back()->with('message', 'Campaign deleted successfully!');
@@ -55,7 +58,7 @@ class CampaignController extends Controller
         $campaign = Campaign::findOrFail($request->campaign_id);
 
         // $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
-        
+
         $campaign->approval = $request->approval;
         // $campaign->rejection_reason = $reason;
 
@@ -65,6 +68,29 @@ class CampaignController extends Controller
             Helper::sendMasterNotification($campaign->vendor, 'campaign_rejected');
         } else {
             Helper::sendMasterNotification($campaign->vendor, 'campaign_approved');
+            $customers = Customer::where('status', 1)->get();
+            $master = MasterNotification::where('type', 'campaign_added')->first();
+
+            $fcmService = app(\App\Services\FCMNotificationService::class);
+
+            foreach ($customers as $notifiable) {
+                $fcmResult = null;
+                if (!empty($notifiable->device_token)) {
+                    $fcmResult = $fcmService->sendToDevice(
+                        $notifiable->device_token,
+                        $master->title,
+                        $master->description
+                    );
+                }
+
+                $notifiable->notify(
+                    new GenericUserNotification(
+                        $master->title,
+                        $master->description,
+                        $fcmResult
+                    )
+                );
+            }
         }
 
         if (!empty($campaign->vendor->email) && $request->approval === 'rejected') {

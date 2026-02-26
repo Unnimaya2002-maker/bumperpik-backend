@@ -16,11 +16,33 @@ class ReportResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'reportable_id' => $this->reportable_id,
-            'reportable_type' => $this->reportable_type,
             'customer_id' => $this->customer_id,
             'reason' => $this->reason,
             'details' => $this->details,
+            'reply' => $this->reply,
+            'reportable' => $this->whenLoaded('reportable', function () {
+
+                if (!$this->reportable) {
+                    return null;
+                }
+
+                return match ($this->reportable_type) {
+
+                    \App\Models\Promotion::class => match ($this->reportable->type) {
+                            'offer' => new OfferResource($this->reportable),
+                            'contest' => new ContestResource($this->reportable),
+                            default => null,
+                        },
+
+                    \App\Models\Event::class =>
+                    new EventResource($this->reportable),
+
+                    \App\Models\Campaign::class =>
+                    new CampaignResource($this->reportable),
+
+                    default => null,
+                };
+            }),
         ];
     }
 }

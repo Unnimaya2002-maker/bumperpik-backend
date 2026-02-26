@@ -41,7 +41,6 @@ class CampaignController extends Controller
     public function store(StoreCampaignRequest $request)
     {
         $campaign = $this->campaignService->create($request->validated(), $request->file('banner_image'));
-        Helper::sendMasterNotification(auth('vendor')->user(), 'campaign_added', ['id' => $campaign->id, 'type' => 'campaign_added']);
 
         return response()->json([
             'code' => 201,

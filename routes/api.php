@@ -219,5 +219,6 @@ Route::prefix('customer')->group(function () {
         // Report
         Route::get('/reports', [ReportController::class, 'index']);
         Route::post('/reports/store', [ReportController::class, 'store']);
+        Route::get('/reports/{id}/show', [ReportController::class, 'show']);
     });
 });

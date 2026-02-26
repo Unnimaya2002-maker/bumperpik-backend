@@ -133,7 +133,7 @@ class OfferController extends Controller
 
         return response()->json([
             'code' => 200,
-            'message' => 'Offer soft-deleted successfully with reason.',
+            'message' => 'Offer deleted successfully with reason.',
         ]);
     }
 

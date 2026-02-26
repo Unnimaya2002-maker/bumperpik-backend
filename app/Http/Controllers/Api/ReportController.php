@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReportRequest;
 use App\Http\Resources\ReportResource;
+use App\Models\Report;
 use App\Services\ReportService;
 use Illuminate\Http\Request;
 
@@ -28,10 +29,22 @@ class ReportController extends Controller
         ], 200);
     }
 
+    public function show($id){
+        
+        $report = Report::with('reportable')->findOrFail($id);
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'Report fetched successfully',
+            'data' => new ReportResource($report),
+        ], 200);
+    }
+
     public function store(StoreReportRequest $request){
 
         $report = $this->reportService->create($request->validated());
-
+        $report->load('reportable');
+        
         return response()->json([
             'code' => 201,
             'message' => 'Report created successfully',

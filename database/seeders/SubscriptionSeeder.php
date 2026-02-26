@@ -16,7 +16,7 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'monthly',
                 'price' => 1000,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '1', 7],
+                    'Logo on home screen' => ['boolean', '0', 7],
                     'Offer booking facility for customers with payment' => ['boolean', '1', 10],
                     'Reminder to customers' => ['boolean', '1', 8],
                     'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
@@ -33,7 +33,7 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'quaterly',
                 'price' => 2800,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '1', 7],
+                    'Logo on home screen' => ['boolean', '0', 7],
                     'Offer booking facility for customers with payment' => ['boolean', '1', 10],
                     'Reminder to customers' => ['boolean', '1', 8],
                     'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],
@@ -50,7 +50,7 @@ class SubscriptionSeeder extends Seeder
                 'time_period' => 'annually',
                 'price' => 1150,
                 'features' => [
-                    'Logo on home screen' => ['boolean', '1', 7],
+                    'Logo on home screen' => ['boolean', '0', 7],
                     'Offer booking facility for customers with payment' => ['boolean', '1', 10],
                     'Reminder to customers' => ['boolean', '1', 8],
                     'Monthly viewers / redemption data with analysis' => ['boolean', '1', 9],

@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>BumperPik Subscription Invoice</title>
+    <title>Welcome to Bumperpick – Subscription Confirmation & Invoice</title>
 </head>
 <body style="font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0;">
     <table width="100%" cellpadding="0" cellspacing="0">
@@ -11,20 +11,19 @@
                 <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
                     <tr>
                         <td style="background-color: #DB353F; padding: 20px; color: #ffffff; text-align: center; border-top-left-radius: 8px; border-top-right-radius: 8px;">
-                            <h2 style="margin: 0;">BumperPik Subscription Invoice</h2>
+                            <h2 style="margin: 0;">Welcome to Bumperpick – Subscription Confirmation & Invoice</h2>
                         </td>
                     </tr>
                     <tr>
                         <td style="padding: 30px; color: #333;">
-                            <p>Hello <strong>{{ $vendor->establishment_name }}</strong>,</p>
+                            <p>Dear <strong>{{ $vendor->name ?? $vendor->establishment_name }}</strong>,</p>
 
-                            <p>Please find attached your subscription invoice.</p>
+                            <p>Thank you for subscribing to Bumperpick updates — we’re excited to have you with us!</p>
+                            <p>You will now receive the latest news, updates, and exclusive content delivered directly to your inbox. We truly appreciate your interest and support.</p>
+                            <p>Please find your <b>subscription invoice</b> attached with this email for your reference.</p>
+                            <p>If you have any questions or need assistance, feel free to reply to this email or contact our support team at <a href="mailto:support@example.com" style="color: #DB353F;">[Support Email]</a>. We’re always happy to help.</p>
 
-                            <p>If you have any questions, feel free to reach out to our support team at 
-                                <a href="mailto:support@example.com" style="color: #DB353F;">[Support Email]</a>.
-                            </p>
-
-                            <p>Best,<br><strong>Bumper</strong></p>
+                            <p>Best regards,<br>Bumperpick Team</p>
                         </td>
                     </tr>
                     <tr>

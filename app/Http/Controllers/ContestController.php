@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Helpers\Helper;
 use App\Mail\ContestApprovalUpdated;
+use App\Models\Customer;
+use App\Models\MasterNotification;
 use App\Models\Promotion;
+use App\Notifications\GenericUserNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -59,7 +62,30 @@ class ContestController extends Controller
         if ($request->approval === 'Rejected') {
             Helper::sendMasterNotification($contest->vendor, 'contest_rejected',['id' => $contest->id, 'type' => 'contest_rejected']);
         } else {
-            Helper::sendMasterNotification($contest->vendor, 'contest_approved',['id' => $contest->id, 'type' => 'contest_approved']);
+            Helper::sendMasterNotification($contest->vendor, 'contest_approved', ['id' => $contest->id, 'type' => 'contest_approved']);
+            $customers = Customer::where('status', 1)->get();
+            $master = MasterNotification::where('type', 'contest_added')->first();
+
+            $fcmService = app(\App\Services\FCMNotificationService::class);
+
+            foreach ($customers as $notifiable) {
+                $fcmResult = null;
+                if (!empty($notifiable->device_token)) {
+                    $fcmResult = $fcmService->sendToDevice(
+                        $notifiable->device_token,
+                        $master->title,
+                        $master->description
+                    );
+                }
+
+                $notifiable->notify(
+                    new GenericUserNotification(
+                        $master->title,
+                        $master->description,
+                        $fcmResult
+                    )
+                );
+            }
         }
 
         if (!empty($contest->vendor->email) && $request->approval === 'Rejected') {

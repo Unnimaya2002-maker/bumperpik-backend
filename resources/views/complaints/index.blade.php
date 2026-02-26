@@ -57,9 +57,10 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
+                                        <th>Customer</th>
                                         <th>Type</th>
-                                        <th>Vendor</th>
-                                        <th>Title</th>
+                                        <th>Vendor's Offer</th>
+                                        <th>Offer's Title</th>
                                         <th>Reason</th>
                                         <th>Actions</th>
                                     </tr>
@@ -68,6 +69,7 @@
                                     @foreach($complaints as $complaint)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $complaint->customer->name ?? $complaint->customer->phone_number ?? $complaint->customer->email }}</td>
                                             <td>{{ $complaint->type_label }}</td>
                                             <td>{{ $complaint->reportable->vendor->name ?? $complaint->reportable->vendor->email ?? $complaint->reportable->vendor->phone_number ?? 'N/A' }}</td>
                                             <td>{{ $complaint->reportable->title }}</td>
@@ -119,6 +121,38 @@
                                                                         </table>
                                                                     </div>
                                                                 </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @endcan
+                                                @can('complaint edit')
+                                                    <a href="javascript:void(0)" class="btn btn-sm btn-success btn-icon"
+                                                        type="button" data-bs-toggle="modal"
+                                                        data-bs-target="#complaintReplyModal-{{ $complaint->id }}"><i
+                                                            class="ri-reply-line"></i></a>
+                                                    <div class="modal fade" id="complaintReplyModal-{{ $complaint->id }}" tabindex="-1"
+                                                        aria-labelledby="complaintReplyModalLabel-{{ $complaint->id }}"
+                                                        data-bs-keyboard="false" aria-hidden="true">
+                                                        <!-- Scrollable modal -->
+                                                        <div class="modal-dialog modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <form action="{{ route('complaints.reply', $complaint) }}" method="POST">
+                                                                    @csrf
+                                                                    @method('PATCH')
+                                                                    <div class="modal-header">
+                                                                        <h6 class="modal-title"
+                                                                            id="complaintReplyModalLabel-{{ $complaint->id }}">Respond to Complaint
+                                                                        </h6>
+                                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                            aria-label="Close"></button>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <textarea name="reply" id="reply" class="form-control">{{ old('reply') }}</textarea>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <button type="submit" class="btn btn-success">Send</button>
+                                                                    </div>
+                                                                </form>
                                                             </div>
                                                         </div>
                                                     </div>

@@ -45,6 +45,7 @@ class MasterNotification extends Model
         'vendor_rejected' => 'Vendor Rejected',
         'mail_to_user' => 'Message Sent from Admin',
         'ticket_closed' => 'Ticket Closed',
+        'complaint_reply' => 'Complaint Reply',
     ];
 
     public static function getTypes(): array
