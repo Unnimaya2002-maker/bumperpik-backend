@@ -13,7 +13,7 @@ class CartOfferService
 {
     public function getAllAvailOffers()
     {
-        DB::enableQueryLog();
+        // DB::enableQueryLog();
          CartPromotion::where('status', 0)
             ->where('customer_id', auth('customer')->id())
             ->whereHas('promotion', function ($query) {
@@ -21,7 +21,7 @@ class CartOfferService
             })
             ->latest()
             ->get();
-            dd(DB::getQueryLog());
+            // dd(DB::getQueryLog());
     }
 
     public function getAllRedeemOffers($offerId = null, $customerId = null)
