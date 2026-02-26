@@ -125,7 +125,7 @@ class ContestController extends Controller
 
         return response()->json([
             'code' => 200,
-            'message' => 'Contest soft-deleted successfully with reason.',
+            'message' => 'Contest deleted successfully with reason.',
         ]);
     }
 

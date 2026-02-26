@@ -62,7 +62,7 @@ class ContestController extends Controller
         if ($request->approval === 'Rejected') {
             Helper::sendMasterNotification($contest->vendor, 'contest_rejected');
         } else {
-            Helper::sendMasterNotification($contest->vendor, 'contest_approved');
+            Helper::sendMasterNotification($contest->vendor, 'contest_approved', ['id' => $contest->id, 'type' => 'contest_approved']);
             $customers = Customer::where('status', 1)->get();
             $master = MasterNotification::where('type', 'contest_added')->first();
 

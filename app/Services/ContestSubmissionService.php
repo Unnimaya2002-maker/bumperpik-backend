@@ -11,7 +11,7 @@ class ContestSubmissionService
     {
         return PromotionSubmission::where('customer_id', auth('customer')->id())
             ->whereHas('promotion', function ($query) {
-                $query->where('type', 'contest');
+                $query->where('type', 'contest')->whereNull('deleted_at');
             })
             ->latest()
             ->get();
