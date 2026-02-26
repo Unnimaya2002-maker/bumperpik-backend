@@ -16,7 +16,7 @@ class AdsPackageResource extends JsonResource
     {
         return [
             'id'     => $this->id,
-            'name'   => $this->name,
+            'name'   => str_replace('_', ' ', $this->name),
             'price' => number_format((float)$this->price, 2, '.', ''),
 
             'payable_price' => (function () {

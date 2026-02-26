@@ -74,7 +74,11 @@ class ContestController extends Controller
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
-                        $master->description
+                        $master->description,
+                        data: [
+                            'id' => $contest->id,
+                            'type' => 'contest_added'
+                        ]
                     );
                 }
 

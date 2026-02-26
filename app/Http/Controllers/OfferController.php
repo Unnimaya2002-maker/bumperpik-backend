@@ -78,7 +78,11 @@ class OfferController extends Controller
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
-                        $master->description
+                        $master->description,
+                        data: [
+                            'id' => $offer->id,
+                            'type' => 'offer_added'
+                        ]
                     );
                 }
 

@@ -183,7 +183,11 @@ class EventController extends Controller
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
-                        $master->description
+                        $master->description,
+                        data: [
+                            'id' => $event->id,
+                            'type' => 'event_added'
+                        ]
                     );
                 }
 

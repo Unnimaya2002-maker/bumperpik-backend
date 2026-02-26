@@ -67,7 +67,7 @@ class CampaignController extends Controller
         if ($request->approval === 'rejected') {
             Helper::sendMasterNotification($campaign->vendor, 'campaign_rejected');
         } else {
-            Helper::sendMasterNotification($campaign->vendor, 'campaign_approved');
+            Helper::sendMasterNotification($campaign->vendor, 'campaign_approved', ['id' => $campaign->id, 'type' => 'campaign_approved']);
             $customers = Customer::where('status', 1)->get();
             $master = MasterNotification::where('type', 'campaign_added')->first();
 
@@ -79,7 +79,11 @@ class CampaignController extends Controller
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
-                        $master->description
+                        $master->description,
+                        data: [
+                            'id' => $campaign->id,
+                            'type' => 'campaign_added'
+                        ]
                     );
                 }
 
