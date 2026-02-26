@@ -8,7 +8,7 @@ class ReportService
 {
     public function getAllCustomerSpecific()
     {
-        return Report::where('customer_id', auth('customer')->id())->latest()->get();
+        return Report::with('reportable')->where('customer_id', auth('customer')->id())->latest()->get();
     }
 
     public function create(array $data)

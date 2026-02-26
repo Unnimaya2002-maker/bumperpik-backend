@@ -31,7 +31,7 @@ class ReportController extends Controller
 
     public function show($id){
         
-        $report = Report::findOrFail($id);
+        $report = Report::with('reportable')->findOrFail($id);
 
         return response()->json([
             'code' => 200,
@@ -43,7 +43,8 @@ class ReportController extends Controller
     public function store(StoreReportRequest $request){
 
         $report = $this->reportService->create($request->validated());
-
+        $report->load('reportable');
+        
         return response()->json([
             'code' => 201,
             'message' => 'Report created successfully',
