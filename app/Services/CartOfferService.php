@@ -7,11 +7,13 @@ use App\Models\CartPromotion;
 use App\Models\Customer;
 use App\Models\Promotion;
 use Illuminate\Validation\ValidationException;
+use DB;
 
 class CartOfferService
 {
     public function getAllAvailOffers()
     {
+        DB::enableQueryLog();
         return CartPromotion::where('status', 0)
             ->where('customer_id', auth('customer')->id())
             ->whereHas('promotion', function ($query) {
@@ -19,6 +21,7 @@ class CartOfferService
             })
             ->latest()
             ->get();
+            dd(DB::getQueryLog());
     }
 
     public function getAllRedeemOffers($offerId = null, $customerId = null)
