@@ -14,7 +14,7 @@ class CartOfferService
     public function getAllAvailOffers()
     {
         DB::enableQueryLog();
-        return CartPromotion::where('status', 0)
+         CartPromotion::where('status', 0)
             ->where('customer_id', auth('customer')->id())
             ->whereHas('promotion', function ($query) {
                 $query->where('type', 'offer');
