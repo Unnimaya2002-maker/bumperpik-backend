@@ -34,7 +34,7 @@ class ContestSubmissionController extends Controller
     {
         $avail_contests = $this->contestSubmissionService->create($request->validated(), $request->file('file_path'));
 
-        Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_submission', ['id' => $avail_contests->id, 'type' => 'contest_submission']);
+        Helper::sendMasterNotification($avail_contests->promotion->vendor, 'contest_submission', ['id' => $avail_contests->promotion->id, 'type' => 'contest_submission']);
 
         return response()->json([
             'code' => 200,
