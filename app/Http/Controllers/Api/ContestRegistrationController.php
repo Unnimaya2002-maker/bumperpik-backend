@@ -37,7 +37,7 @@ class ContestRegistrationController extends Controller
     {
         $contest_registration = $this->contestRegistrationService->create($request->validated());
 
-        Helper::sendMasterNotification($contest_registration->promotion->vendor, 'contest_registeration',['id' => $contest_registration->id, 'type' => 'contest_added']);
+        Helper::sendMasterNotification($contest_registration->promotion->vendor, 'contest_registeration',['id' => $contest_registration->promotion->id, 'type' => 'contest_added']);
 
         return response()->json([
             'code' => 200,
