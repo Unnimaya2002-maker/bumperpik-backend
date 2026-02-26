@@ -57,9 +57,9 @@ class ContestController extends Controller
 
         $contest->save();
         if ($request->approval === 'Rejected') {
-            Helper::sendMasterNotification($contest->vendor, 'contest_rejected');
+            Helper::sendMasterNotification($contest->vendor, 'contest_rejected',['id' => $contest->id, 'type' => 'contest_rejected']);
         } else {
-            Helper::sendMasterNotification($contest->vendor, 'contest_approved');
+            Helper::sendMasterNotification($contest->vendor, 'contest_approved',['id' => $contest->id, 'type' => 'contest_approved']);
         }
 
         if (!empty($contest->vendor->email) && $request->approval === 'Rejected') {
