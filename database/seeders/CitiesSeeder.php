@@ -14,323 +14,61 @@ class CitiesSeeder extends Seeder
      */
     public function run(): void
     {
-        $cities = [
-            // Metropolitan Cities
-            'Delhi',
-            'Bangalore',
-            'Hyderabad',
-            'Ahmedabad',
-            'Chennai',
-            'Kolkata',
-            'Pune',
-            'Jaipur',
-            'Surat',
-            'Lucknow',
-            'Kanpur',
-            'Nagpur',
-            'Indore',
-            'Bhopal',
-            'Visakhapatnam',
-            'Patna',
-            'Vadodara',
-            'Ludhiana',
-            'Agra',
-            'Nashik',
-            'Faridabad',
-            'Meerut',
-            'Rajkot',
-            'Varanasi',
-            'Srinagar',
-            'Aurangabad',
-            'Dhanbad',
-            'Amritsar',
-            'Navi Mumbai',
-            'Allahabad',
-            'Ranchi',
-            'Howrah',
-            'Coimbatore',
-            'Jabalpur',
-            'Gwalior',
-            'Vijayawada',
-            'Jodhpur',
-            'Madurai',
-            'Raipur',
-            'Kota',
-            'Guwahati',
-            'Chandigarh',
-            'Solapur',
-            'Hubli-Dharwad',
-            'Mysore',
-            'Tiruchirappalli',
-            'Bareilly',
-            'Aligarh',
-            'Tiruppur',
-            'Gurgaon',
-            'Moradabad',
-            'Jalandhar',
-            'Bhubaneswar',
-            'Warangal',
-            'Salem',
-            'Mira-Bhayandar',
-            'Thiruvananthapuram',
-            'Bhiwandi',
-            'Saharanpur',
-            'Gorakhpur',
-            'Guntur',
-            'Amravati',
-            'Bikaner',
-            'Noida',
-            'Jamshedpur',
-            'Bhilai',
-            'Cuttack',
-            'Firozabad',
-            'Kochi',
-            'Nellore',
-            'Bhavnagar',
-            'Dehradun',
-            'Durgapur',
-            'Ajmer',
-            'Ulhasnagar',
-            'Kolhapur',
-            'Shillong',
-            'Puducherry',
-            'Karnal',
-            'Udaipur',
-            'Sangli',
-            'Jhansi',
-            'Thane',
-            'Tumkur',
-            'Kakinada',
-            'Ujjain',
-            'Nanded',
-            'Jalgaon',
-            'Akola',
-            'Gulbarga',
-            'Belgaum',
-            'Mangalore',
-            'Davanagere',
-            'Shimoga',
-            'Tirunelveli',
-            'Rourkela',
-            'Bokaro',
-            'Asansol',
-            'Agartala',
-            'Imphal',
-            'Panaji',
-            'Port Blair',
-            'Shimla',
-            'Gangtok',
-            'Kohima',
-            'Itanagar',
-            'Dispur',
-            'Aizawl',
-            'Gandhinagar',
-            'Silvassa',
-            'Daman',
-            'Kavaratti',
-            'Leh',
-            'Kargil',
-            'Tezpur',
-            'Silchar',
-            'Dimapur',
-            'Alappuzha',
-            'Ooty',
-            'Kodaikanal',
-            'Darjeeling',
-            'Mussoorie',
-            'Manali',
-            'Nainital',
-            'Puri',
-            'Khajuraho',
-            'Hampi',
-            'Mahabalipuram',
-            'Rameswaram',
-            'Kanyakumari',
-            'Vellore',
-            'Thanjavur',
-            'Kanchipuram',
-            'Tirupati',
-            'Rajahmundry',
-            'Eluru',
-            'Ongole',
-            'Anantapur',
-            'Hindupur',
-            'Chittoor',
-            'Kadapa',
-            'Proddatur',
-            'Nandyal',
-            'Adoni',
-            'Madanapalle',
-            'Dharmavaram',
-            'Srikakulam',
-            'Vizianagaram',
-            'Tenali',
-            'Chilakaluripet',
-            'Narasaraopet',
-            'Gudivada',
-            'Machilipatnam',
-            'Bhimavaram',
-            'Palakollu',
-            'Tadepalligudem',
-            'Tanuku',
-            'Amalapuram',
-            'Kavali',
-            'Markapur',
-            'Guntakal',
-            'Tadpatri',
-            'Bapatla',
-            'Ponnur',
-            'Repalle',
-            'Sattenapalle',
-            'Vinukonda',
-            'Piduguralla',
-            'Macherla',
-            'Gurazala',
-            'Chirala',
-            'Kandukur',
-            'Kanigiri',
-            'Podili',
-            'Darsi',
-            'Yerragondapalem',
-            'Cumbum',
-            'Giddalur',
-            'Nagarjunasagar',
-            'Srisailam',
-            'Nandikotkur',
-            'Atmakur',
-            'Kurnool',
-            'Banaganapalle',
-            'Koilkuntla',
-            'Bethamcherla',
-            'Yemmiganur',
-            'Mantralayam',
-            'Raichur',
-            'Manvi',
-            'Sindhanur',
-            'Gangavathi',
-            'Koppal',
-            'Yadgir',
-            'Shahapur',
-            'Shorapur',
-            'Badami',
-            'Bagalkot',
-            'Jamkhandi',
-            'Mudhol',
-            'Rabkavi',
-            'Teradal',
-            'Mahalingpur',
-            'Muddebihal',
-            'Basavana Bagevadi',
-            'Indi',
-            'Sindgi',
-            'Afzalpur',
-            'Jevargi',
-            'Gurmitkal',
-            'Chittapur',
-            'Sedam',
-            'Malkhed',
-            'Aland',
-            'Kalaburagi',
-            'Chincholi',
-            'Kamalapur',
-            'Wadi',
-            'Shahabad',
-            'Tandur',
-            'Vikarabad',
-            'Parigi',
-            'Kodangal',
-            'Narayanpet',
-            'Makthal',
-            'Paithan',
-            'Kannad',
-            'Sillod',
-            'Phulambri',
-            'Khuldabad',
-            'Soegaon',
-            'Bhokardan',
-            'Jalna',
-            'Ambad',
-            'Badnapur',
-            'Ghansawangi',
-            'Partur',
-            'Mantha',
-            'Beed',
-            'Majalgaon',
-            'Kaij',
-            'Dharur',
-            'Parli',
-            'Ambejogai',
-            'Patoda',
-            'Shirur',
-            'Karmala',
-            'Madha',
-            'Barshi',
-            'Osmanabad',
-            'Tuljapur',
-            'Udgir',
-            'Latur',
-            'Ausa',
-            'Nilanga',
-            'Renapur',
-            'Chakur',
-            'Ahmedpur',
-            'Jalkot',
-            'Shirur-Anantpal',
-            'Mukhed',
-            'Deglur',
-            'Biloli',
-            'Kandhar',
-            'Bhokar',
-            'Hadgaon',
-            'Kinwat',
-            'Mahur',
-            'Hingoli',
-            'Kalamnuri',
-            'Sengaon',
-            'Basmat',
-            'Parbhani',
-            'Gangakhed',
-            'Sonpeth',
-            'Palam',
-            'Purna',
-            'Jintur',
-            'Pathri',
-            'Manwath'
-        ];
+        $filePath = public_path('seeders/files/cities.csv');
 
-        // Remove duplicates by converting to associative array and back
-        $uniqueCities = array_values(array_unique($cities));
-        
-        // Sort cities alphabetically
-        sort($uniqueCities);
+        if (!file_exists($filePath)) {
+            $this->command->error("CSV file not found!");
+            return;
+        }
 
-        // Get existing city slugs for quick lookup
+        $handle = fopen($filePath, 'r');
+
+        if ($handle === false) {
+            $this->command->error("Unable to open CSV file!");
+            return;
+        }
+
+        // Existing slugs from DB
         $existingSlugs = City::pluck('slug')->flip()->toArray();
 
         $newCities = [];
-        $skipped = 0;
-        $duplicates = count($cities) - count($uniqueCities);
+        $processedSlugs = []; // CSV ke andar duplicate avoid karne ke liye
 
-        foreach ($uniqueCities as $city) {
-            $slug = Str::slug($city);
+        while (($row = fgetcsv($handle, 1000, ",")) !== false) {
 
-            // Check if city already exists by slug
-            if (!isset($existingSlugs[$slug])) {
-                $newCities[] = [
-                    'name' => $city,
-                    'slug' => $slug,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ];
-            } else {
-                $skipped++;
+            if (empty($row[0])) {
+                continue;
             }
+
+            $cityName = trim($row[0]);
+            $slug = Str::slug($cityName);
+
+            // Skip if already in DB
+            if (isset($existingSlugs[$slug])) {
+                continue;
+            }
+
+            // Skip if already processed in same CSV
+            if (isset($processedSlugs[$slug])) {
+                continue;
+            }
+
+            $newCities[] = [
+                'name' => $cityName,
+                'slug' => $slug,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+
+            // Mark as processed
+            $processedSlugs[$slug] = true;
         }
 
-        // Bulk insert new cities
+        fclose($handle);
+
+        // Bulk Insert
         if (!empty($newCities)) {
-            $chunks = array_chunk($newCities, 100);
-            foreach ($chunks as $chunk) {
+            foreach (array_chunk($newCities, 100) as $chunk) {
                 City::insert($chunk);
             }
         }
