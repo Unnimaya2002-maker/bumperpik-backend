@@ -15,9 +15,9 @@ class AdsPackageResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'     => $this->id,
-            'name'   => str_replace('_', ' ', $this->name),
-            'price' => number_format((float)$this->price, 2, '.', ''),
+            'id' => $this->id,
+            'name' => str_replace('_', ' ', $this->name),
+            'price' => number_format((float) $this->price, 2, '.', ''),
 
             'payable_price' => (function () {
                 $gstRate = 18;
@@ -38,9 +38,9 @@ class AdsPackageResource extends JsonResource
             'is_upgrade' => (bool) ($this->is_upgrade ?? false),
             'features' => $this->features->map(function ($feature) {
                 return [
-                    'id'    => $feature->id,
-                    'name'  => $feature->name,
-                    'type'  => $feature->type,
+                    'id' => $feature->id,
+                    'name' => ucfirst(str_replace('_', ' ', $feature->name)),
+                    'type' => $feature->type,
                     'value' => $feature->pivot->value,
                 ];
             }),
