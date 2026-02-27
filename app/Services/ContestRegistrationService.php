@@ -25,10 +25,13 @@ class ContestRegistrationService
         return PromotionRegistration::create($data);
     }
 
-    public function winners(array $data){
+    public function winners(array $data)
+    {
 
         foreach ($data['registration_ids'] as $key => $registration_id) {
-            $contest_registeration = PromotionRegistration::findOrFail($registration_id);
+            $contest_registeration = PromotionRegistration::whereHas('promotion', function ($query) {
+                $query->whereNull('deleted_at');
+            })->findOrFail($registration_id);
             $contest_registeration->position = $data['positions'][$key];
             $contest_registeration->winner = $data['winners'][$key];
             $contest_registeration->save();

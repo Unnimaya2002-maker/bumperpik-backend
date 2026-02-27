@@ -14,19 +14,22 @@ class CartOfferService
     public function getAllAvailOffers()
     {
         // DB::enableQueryLog();
-         return CartPromotion::where('status', 0)
+        return CartPromotion::where('status', 0)
             ->where('customer_id', auth('customer')->id())
             ->whereHas('promotion', function ($query) {
-                $query->where('type', 'offer');
+                $query->where('type', 'offer')->whereNull('deleted_at');
             })
             ->latest()
             ->get();
-            // dd(DB::getQueryLog());
+        // dd(DB::getQueryLog());
     }
 
     public function getAllRedeemOffers($offerId = null, $customerId = null)
     {
-        $query = CartPromotion::where('status', 1);
+        $query = CartPromotion::where('status', 1)
+            ->whereHas('promotion', function ($query) {
+                $query->whereNull('deleted_at');
+            });
 
         if ($offerId) {
             $query->where('promotion_id', $offerId);
@@ -119,7 +122,10 @@ class CartOfferService
             $q->where('status', 0);
             $q->where('promotion_id', $promotionId);
         })
-        ->get();
+            ->whereHas('cart_offers.promotion', function ($query) {
+                $query->whereNull('deleted_at');
+            })
+            ->get();
 
         foreach ($customers as $customer) {
             Helper::sendMasterNotification($customer, 'offers_redeem_reminder', ['id' => $promotionId, 'type' => 'offers_redeem_reminder']);

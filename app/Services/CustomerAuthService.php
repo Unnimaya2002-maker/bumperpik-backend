@@ -66,7 +66,8 @@ class CustomerAuthService
         ];
     }
 
-    public function deviceTokenUpdate($data): Customer{
+    public function deviceTokenUpdate($data): Customer
+    {
 
         $customer = Customer::find($data['customer_id']);
         $customer->device_token = $data['device_token'];
@@ -127,7 +128,9 @@ class CustomerAuthService
     public function getCounts(Customer $customer): array
     {
         $favoritesCount = $customer->favouritePromotions()->count();
-        $cartItemsCount = $customer->cart_offers()->count();
+        $cartItemsCount = $customer->cart_offers()->whereHas('promotion', function ($q) {
+            $q->whereNull('deleted_at');
+        })->count();
         $notificationCount = $customer->notifications()->count();
 
         return [

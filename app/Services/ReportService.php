@@ -8,7 +8,15 @@ class ReportService
 {
     public function getAllCustomerSpecific()
     {
-        return Report::with('reportable')->where('customer_id', auth('customer')->id())->latest()->get();
+        return Report::with('reportable')
+            ->where('customer_id', auth('customer')->id())
+            ->whereHas('reportable', function ($query) {
+                $query->where(function ($subQuery) {
+                    $subQuery->whereNull('deleted_at');
+                });
+            })
+            ->latest()
+            ->get();
     }
 
     public function create(array $data)

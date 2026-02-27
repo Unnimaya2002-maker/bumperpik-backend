@@ -14,7 +14,11 @@ class CampaignRegisterService
 
     public function getAllCustomerSpecific()
     {
-        return CampaignRegister::where('customer_id', auth('customer')->id())->latest()->get();
+        return CampaignRegister::where('customer_id', auth('customer')->id())
+            ->whereHas('campaign', function ($query) {
+                $query->whereNull('deleted_at');
+            })
+            ->latest()->get();
     }
 
     public function create(array $data)

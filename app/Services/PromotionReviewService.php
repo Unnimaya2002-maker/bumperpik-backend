@@ -9,7 +9,11 @@ class PromotionReviewService
 {
     public function getAll()
     {
-        return PromotionReview::where('customer_id', auth('customer')->id())->latest()->get();
+        return PromotionReview::where('customer_id', auth('customer')->id())
+            ->whereHas('promotion', function ($query) {
+                $query->whereNull('deleted_at');
+            })
+            ->latest()->get();
     }
 
     public function create(array $data)
@@ -20,7 +24,7 @@ class PromotionReviewService
     }
 
     public function update(PromotionReview $review, array $data)
-    {  
+    {
         $review->update($data);
         return $review;
     }
