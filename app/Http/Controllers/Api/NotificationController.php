@@ -24,7 +24,7 @@ class NotificationController extends Controller
             ->get()
             ->filter(function ($notification) {
                 // Decode the notification data
-                $data = json_decode($notification->data, true);
+                $data = $notification->data;
 
                 // Get the model type and ID from the notification data
                 $modelType = $data['data']['type'] ?? null;
