@@ -72,7 +72,7 @@
                                             <td>{{ $complaint->customer->name ?? $complaint->customer->phone_number ?? $complaint->customer->email }}</td>
                                             <td>{{ $complaint->type_label }}</td>
                                             <td>{{ $complaint->reportable->vendor->name ?? $complaint->reportable->vendor->email ?? $complaint->reportable->vendor->phone_number ?? 'N/A' }}</td>
-                                            <td>{{ $complaint->reportable->title }}</td>
+                                            <td>{{ $complaint->reportable->title ?? 'N/A' }}</td>
                                             <td>{{ $complaint->reason }}</td>
                                             <td>
                                                 @can('complaint view')
