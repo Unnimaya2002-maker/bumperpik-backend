@@ -41,7 +41,7 @@
         }
 
         .invoice-body td {
-            height: 250px !important;
+            height: 240px !important;
         }
 
         .center {
@@ -116,25 +116,42 @@
                 <td>Qty.</td>
                 <td>Rate</td>
                 @if($adjustmentAmount > 0)
-                    <td>Current Package Adjustment Amount</td>
+                    <td style="width: 15%">Current Package Adjustment Amount</td>
                 @endif
                 <td>Amount</td>
             </tr>
             <tr class="center invoice-body">
                 <td>1</td>
-                <td colspan="5" style="text-align: left;">{{ $subscription->name ?? 'Silver Plan' }}</td>
-                <td>1</td>
-                <td>₹ {{ number_format($subscription->price ?? 0, 2) }}</td> <!-- Base amount without GST -->
+                <td colspan="5" style="text-align: left; position: relative;">{{ $subscription->name ?? 'Silver Plan' }}
+                    <div
+                        style="position: absolute; bottom: 0; right: 0; font-style: italic; text-align: right; margin-bottom: 5px; margin-right: 5px;">
+                        CGST @% <br>
+                        SGST @%
+                    </div>
+                </td>
+                <td style="position: relative;">1
+                    <div
+                        style="position: absolute; bottom: 0; right: 0; font-style: italic; text-align: center; width: 100%; margin-bottom: 5px;">
+                        9% <br> 9%
+                    </div>
+                </td>
+                <td>₹ {{ number_format($subscription->price ?? 0, 2) }}</td>
                 @if($adjustmentAmount > 0)
                     <td>₹ {{ number_format($adjustmentAmount, 2) }}</td>
                 @endif
-                <td>₹ {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td> <!-- Base amount without GST -->
+                <td style="position: relative;">₹ {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}
+                    <div
+                        style="position: absolute; bottom: 0; right: 0; font-style: italic; text-align: center; width: 100%; margin-bottom: 5px;">
+                        ₹ {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.09))), 2) }} <br>
+                        ₹ {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.09))), 2) }}
+                    </div>
+                </td>
             </tr>
             <tr>
                 <td colspan="6">
                     <div style="display: flex; justify-content: space-between; width: 100%;">
                         <span>Total (in words):
-                            {{ \App\Helpers\Helper::numberToWords(($amountWithGst / (1 + 0.18)) ?? 0) }}</span>
+                            {{ \App\Helpers\Helper::numberToWords($amountWithGst) }}</span>
                         <span style="float: right;"><strong>Total</strong></span>
                     </div>
                 </td>
@@ -143,16 +160,16 @@
                 @if($adjustmentAmount > 0)
                     <td></td>
                 @endif
-                <td>₹ {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td>
+                <td class="center">₹ {{ max((int) round($amountWithGst), 0) }}</td>
             </tr>
             <tr>
                 <td rowspan="4" colspan="2" style="text-align: right; vertical-align: bottom;">
                     <div><strong>Total</strong></div>
                 </td>
-                <td rowspan="2" style="text-align: center; vertical-align: middle;"><strong>Taxable Value</strong></td>
+                <td rowspan="2" colspan="{{ $adjustmentAmount > 0 ? 2 : 1 }}" style="text-align: center; vertical-align: middle;"><strong>Taxable Value</strong></td>
                 <td colspan="2" style="text-align: center; vertical-align: middle;"><strong>CGST @%</strong></td>
                 <td colspan="2" style="text-align: center; vertical-align: middle;"><strong>SGST @%</strong></td>
-                <td colspan="{{ $adjustmentAmount > 0 ? 3 : 2 }}" rowspan="2"
+                <td colspan="2" rowspan="2"
                     style="text-align: center; vertical-align: middle;"><strong>Total Tax Amount</strong></td>
             </tr>
             <tr>
@@ -162,24 +179,28 @@
                 <td style="text-align: center; vertical-align: middle;"><strong>Amount</strong></td>
             </tr>
             <tr>
-                <td style="text-align: center; vertical-align: middle;">₹
-                    {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}</td>
+                <td colspan="{{ $adjustmentAmount > 0 ? 2 : 1 }}" style="text-align: center; vertical-align: middle;">₹
+                    {{ number_format(($amountWithGst / (1 + 0.18)) ?? 0, 2) }}
+                </td>
                 <td style="text-align: center; vertical-align: middle;">9%</td>
                 <td style="text-align: center; vertical-align: middle;">₹
-                    {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.09))), 2) }}</td>
+                    {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.09))), 2) }}
+                </td>
                 <td style="text-align: center; vertical-align: middle;">9%</td>
                 <td style="text-align: center; vertical-align: middle;">₹
-                    {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.09))), 2) }}</td>
-                <td colspan="{{ $adjustmentAmount > 0 ? 3 : 2 }}"></td>
+                    {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.09))), 2) }}
+                </td>
+                <td colspan="2" style="text-align: center; vertical-align: middle;">₹ {{ number_format(($amountWithGst - ($amountWithGst / (1 + 0.18))), 2) }}</td>
             </tr>
             <tr>
+                <td colspan="{{ $adjustmentAmount > 0 ? 2 : 1 }}"></td>
                 <td></td>
                 <td></td>
                 <td></td>
                 <td></td>
-                <td></td>
-                <td colspan="{{ $adjustmentAmount > 0 ? 3 : 2 }}" style="text-align: center; vertical-align: middle;">₹
-                    {{ max((int) round($amountWithGst), 0) }}</td>
+                <td colspan="2" style="text-align: center; vertical-align: middle;">₹
+                    {{ max((int) round($amountWithGst), 0) }}
+                </td>
             </tr>
             <tr>
                 <td colspan="{{ $adjustmentAmount > 0 ? 10 : 9 }}">Total (in words):
