@@ -61,7 +61,7 @@ class StoreScratchCardRequest extends FormRequest
 
             if ($limit !== null && $limit !== 'Unlimited') {
                 $currentOffers = Promotion::where('type', 'scratch card')
-                    ->where('approval', 'Accepted')
+                    ->where('approval', '!=', 'Rejected')
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])
                     ->count();

@@ -58,6 +58,7 @@ class StoreContestRequest extends FormRequest
 
             if ($limit !== null && $limit !== 'Unlimited') {
                 $currentContests = Promotion::where('type', 'contest')
+                    ->where('approval', '!=', 'Rejected')
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])
                     ->count();
