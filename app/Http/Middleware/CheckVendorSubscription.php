@@ -17,6 +17,13 @@ class CheckVendorSubscription
     {
         $vendor = auth('vendor')->user();
 
+        if ($vendor->status != 1) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Your account has been blocked by the administrator. Please contact support for further assistance.'
+            ], 403);
+        }
+
         if (!$vendor->activeSubscription()->exists()) {
             return response()->json([
                 'success' => false,

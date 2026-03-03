@@ -21,7 +21,7 @@ class CheckCustomerStatus
         if ($user && $user->status != 1) {
             return response()->json([
                 'code' => 403,
-                'message' => 'Your account is inactive. Please contact support.',
+                'message' => 'Your account has been blocked by the administrator. Please contact support for further assistance.',
             ], 403);
         }
 
