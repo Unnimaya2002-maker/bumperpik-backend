@@ -32,6 +32,20 @@ class AutoApprove extends Command
         $cutoff = Carbon::now()->subMinutes(2);
 
         /**
+         * Auto-approve Vendor
+         */
+
+        $vendors = Promotion::where('approval', 'Pending')
+            ->where('created_at', '<=', $cutoff)
+            ->get();
+
+        foreach ($vendors as $vendor) {
+            $vendor->update(['approval' => 'Accepted']);
+        }
+
+        $this->info($vendors->count().' vendors auto-approved.');
+
+        /**
          * Auto-approve Offers
          */
 
