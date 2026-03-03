@@ -24,6 +24,20 @@ class CheckVendorSubscription
             ], 403);
         }
 
+        if ($vendor->approval !== 'Accepted') {
+
+            $message = match ($vendor->approval) {
+                'Pending' => 'Your account is currently under review. It will be activated within 15 minutes. If it remains inactive, please contact the administrator.',
+                'Rejected' => 'Your account has been rejected by the administrator. Please contact support for further assistance.',
+                default => 'Your account is not approved. Please contact the administrator.',
+            };
+
+            return response()->json([
+                'success' => false,
+                'message' => $message
+            ], 403);
+        }
+
         return $next($request);
     }
 }
