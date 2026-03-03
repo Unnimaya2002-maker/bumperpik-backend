@@ -14,18 +14,22 @@ class SubscriptionUpgradeResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $start = \Carbon\Carbon::parse($this->activeSubscription->start_date);
+        $end = \Carbon\Carbon::parse($this->activeSubscription->end_date);
+        $days = $start->diffInDays($end);
+
         return [
-            'id' => $this->id,
-            'subscription_id' => $this->subscription_id,
-            'vendor_id' => $this->vendor_id,
-            'subscription_name' => $this->subscription->name,
-            'subscription_time_period' => $this->subscription->time_period,
-            'subscription_price' => $this->subscription->price,
-            'start_date' => $this->start_date,
-            'end_date' => $this->end_date,
-            'status' => $this->status ? 'active' : 'inactive',
-            'created_at' => $this->created_at?->toDateTimeString(),
-            'features' => $this->subscription->features->map(function ($feature) {
+            'id' => $this->activeSubscription->id,
+            'subscription_id' => $this->activeSubscription->subscription_id,
+            'vendor_id' => $this->id,
+            'subscription_name' => $this->activeSubscription->subscription->name,
+            'subscription_time_period' => $days,
+            'subscription_price' => $this->activeSubscription->subscription->price,
+            'start_date' => $this->activeSubscription->start_date,
+            'end_date' => $this->activeSubscription->end_date,
+            'status' => $this->activeSubscription->status ? 'active' : 'inactive',
+            'created_at' => $this->activeSubscription->created_at?->toDateTimeString(),
+            'features' => $this->activeSubscription->subscription->features->map(function ($feature) {
                 return [
                     'id' => $feature->id,
                     'name' => $feature->name,

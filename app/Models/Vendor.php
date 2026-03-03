@@ -96,6 +96,11 @@ class Vendor extends Authenticatable implements JWTSubject
         return $this->hasMany(VendorSubscription::class);
     }
 
+    public function currentSubscription()
+    {
+        return $this->hasOne(VendorSubscription::class)->latestOfMany();
+    }
+
     public function activeSubscription()
     {
         return $this->hasOne(VendorSubscription::class)

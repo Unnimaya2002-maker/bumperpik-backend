@@ -11,51 +11,51 @@ class AdsPackageService
 {
     public function getAllWithFeatures($currentPackageName)
     {
-         $tiers = [
-        'Starter'  => 1,
-        'Standard' => 2,
-        'premium'  => 3,
-       ];
+        $tiers = [
+            'Starter' => 1,
+            'Standard' => 2,
+            'premium' => 3,
+        ];
 
 
         //return AdsPackage::with(['features:id,name,type'])->orderBy('id')->get();
         $query = AdsPackage::with(['features:id,name,type'])
-                ->orderBy('id');
-     if (!empty($currentPackageName)) {
+            ->orderBy('id');
+        if (!empty($currentPackageName)) {
 
-        $currentRank = $tiers[$currentPackageName] ?? null;
+            $currentRank = $tiers[$currentPackageName] ?? null;
 
             if ($currentRank !== null) {
 
                 $allowed = collect($tiers)
-                    ->filter(fn ($rank) => $rank >= $currentRank)
+                    ->filter(fn($rank) => $rank >= $currentRank)
                     ->keys()
                     ->toArray();
 
                 $query->whereIn('name', $allowed);
             }
-    }
+        }
         return $query->get();
     }
 
     public function calculateAdsUpgradePrice($vendor, $newPackage)
     {
         $active = $vendor->activeAdsSubscription;
-        // dd($active);
+
         if (!$active) {
             return $newPackage->price;
         }
 
         $start = Carbon::parse($active->start_date);
-        $end   = Carbon::parse($active->end_date);
-        $now   = Carbon::now();
+        $end = Carbon::parse($active->end_date);
+        $now = Carbon::now();
 
         if ($now->gte($end)) {
             return $newPackage->price;
         }
 
         $totalDays = $start->diffInDays($end);
-        $usedDays  = $start->diffInDays($now);
+        $usedDays = $start->diffInDays($now);
 
         $remaining = max($totalDays - $usedDays, 0);
 
@@ -65,7 +65,10 @@ class AdsPackageService
 
         $payable = $newPackage->price - $remainingAmount;
 
-        return max(round($payable, 2), 0);
+        return [
+            'adjustment_amount' => $remainingAmount,
+            'amount' => $payable,
+        ];
     }
 
     public function getVendorActivePackage()

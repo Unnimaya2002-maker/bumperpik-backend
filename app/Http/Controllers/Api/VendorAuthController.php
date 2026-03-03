@@ -18,6 +18,7 @@ use App\Http\Resources\VendorRegisterResource;
 use App\Http\Requests\VendorSelectAdsSubscriptionRequest;
 use App\Http\Requests\UpgradeSubscriptionRequest;
 use App\Http\Resources\SubscriptionUpgradeResource;
+use App\Models\Vendor;
 use App\Services\VendorAuthService;
 
 use Tymon\JWTAuth\Facades\JWTAuth;
@@ -69,7 +70,6 @@ class VendorAuthController extends Controller
             'is_registered' => $result['is_registered'],
             'is_approved' => $result['is_approved'],
             'message' => 'OTP sent successfully!',
-            'otp' => $result['otp'],
         ]);
     }
 
@@ -83,7 +83,7 @@ class VendorAuthController extends Controller
                     'message' => 'Customer not found.'
                 ], 404);
             }
-            $token = \Tymon\JWTAuth\Facades\JWTAuth::fromUser($vendor);
+            $token = JWTAuth::fromUser($vendor);
             // Helper::sendMasterNotification($customer, 'otp_success');
             return (new VendorLoginResource($vendor))->additional([
                 'code' => 200,
@@ -248,7 +248,7 @@ class VendorAuthController extends Controller
 
     public function upgradeSubscription(UpgradeSubscriptionRequest $request)
     {
-        $vendor = auth('vendor')->user();
+        $vendor = Vendor::findOrFail(auth('vendor')->user()->id);
         $subscriptionId = $request->validated()['subscription_id'];
 
         $result = $this->vendorAuthService->upgradeSubscription($vendor, $subscriptionId);
@@ -260,7 +260,7 @@ class VendorAuthController extends Controller
             ], $result['code'] ?? 400);
         }
 
-        return (new SubscriptionUpgradeResource($result['subscription']))->additional([
+        return (new SubscriptionUpgradeResource($vendor))->additional([
             'code' => $result['code'] ?? 200,
             'message' => $result['message'] ?? 'Subscription upgraded successfully',
             'calculations' => $result['data'] ?? null
@@ -269,7 +269,7 @@ class VendorAuthController extends Controller
 
     public function getCounts()
     {
-        $vendor = auth('vendor')->user();
+        $vendor = Vendor::findOrFail(auth('vendor')->user()->id);
         $counts = $this->vendorAuthService->getCounts($vendor);
 
         return response()->json([

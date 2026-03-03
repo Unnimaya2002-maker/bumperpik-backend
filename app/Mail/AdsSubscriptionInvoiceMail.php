@@ -16,38 +16,23 @@ class AdsSubscriptionInvoiceMail extends Mailable
     use Queueable, SerializesModels;
 
     public $vendor;
-    public $vendorSubscription;
-    public $subscription;
-    public $startDate;
-    public $endDate;
-    public $data;
-    public $amountWithGst;
+    public $invoiceData;
 
-    public function __construct($vendor, $vendorSubscription, $subscription, $startDate, $endDate, $data, $amountWithGst)
+    public function __construct($vendor, $invoiceData)
     {
         $this->vendor = $vendor;
-        $this->vendorSubscription = $vendorSubscription;
-        $this->subscription = $subscription;
-        $this->startDate = $startDate;
-        $this->endDate = $endDate;
-        $this->data = $data;
-        $this->amountWithGst = $amountWithGst;
+        $this->invoiceData = $invoiceData;
     }
 
     public function build()
     {
         $pdf = Pdf::loadView('pdf-templates.ads-invoice', [
             'vendor' => $this->vendor,
-            'vendorSubscription' => $this->vendorSubscription,
-            'subscription' => $this->subscription,
-            'startDate' => $this->startDate,
-            'endDate' => $this->endDate,
-            'data' => $this->data,
-            'amountWithGst' => $this->amountWithGst
+            'invoiceData' => $this->invoiceData,
         ]);
 
-        $activeSubscription = SubscribeAdsSubscription::findOrFail($this->vendorSubscription->id);
-        $fileName = 'vendor_ads_subscriptions/ADINV-' . str_pad($activeSubscription->id, 6, '0', STR_PAD_LEFT) . '.pdf';
+        $activeSubscription = SubscribeAdsSubscription::findOrFail($this->invoiceData['vendor_subscription_id']);
+        $fileName = 'vendor_ads_subscriptions/' . $this->invoiceData['invoice_number'] . '.pdf';
 
         // Try to write to S3, fall back to local 'public' disk if S3 isn't configured or write fails
         $diskUsed = 's3';
@@ -75,7 +60,7 @@ class AdsSubscriptionInvoiceMail extends Mailable
 
         // Attach if file exists on chosen disk
         if (Storage::disk($diskUsed)->exists($fileName)) {
-            $mail->attachFromStorageDisk($diskUsed, $fileName, 'INV-' . str_pad($activeSubscription->id, 6, '0', STR_PAD_LEFT) . '.pdf', [
+            $mail->attachFromStorageDisk($diskUsed, $fileName, $this->invoiceData['invoice_number'] . '.pdf', [
                 'mime' => 'application/pdf',
             ]);
         } else {
