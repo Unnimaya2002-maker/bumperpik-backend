@@ -2,9 +2,10 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Campaign;
 use Carbon\Carbon;
 use App\Models\Event;
+use App\Models\Vendor;
+use App\Models\Campaign;
 use App\Models\Promotion;
 use Illuminate\Console\Command;
 
@@ -35,7 +36,7 @@ class AutoApprove extends Command
          * Auto-approve Vendor
          */
 
-        $vendors = Promotion::where('approval', 'Pending')
+        $vendors = Vendor::where('approval', 'Pending')
             ->where('created_at', '<=', $cutoff)
             ->get();
 
