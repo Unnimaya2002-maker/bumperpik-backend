@@ -257,6 +257,9 @@ class OfferController extends Controller
             ->where(function ($query) {
                 $query->whereDate('end_date', '>=', now())
                     ->orWhereNull('end_date');
+            })->where(function ($query) {
+                $query->where('is_unlimited', 1)
+                    ->orWhere('quantity', '>', 0);
             });
 
         if (!empty($categoryIds)) {

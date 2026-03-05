@@ -228,7 +228,7 @@ class VendorAuthController extends Controller
 
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
-            'message' => 'Ads subscription subscribed successfully'
+            'message' => 'Ad subscribed successfully.'
         ]);
     }
 

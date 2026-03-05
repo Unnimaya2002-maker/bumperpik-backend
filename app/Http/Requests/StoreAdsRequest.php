@@ -8,7 +8,7 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\DB;
 
 
-class VendorAdsRequest extends FormRequest
+class StoreAdsRequest extends FormRequest
 {
     public function authorize()
     {
@@ -18,7 +18,7 @@ class VendorAdsRequest extends FormRequest
     public function rules()
     {
         return [
-            'banner' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp|max:30720',
+            'banner' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp|max:3072',
             'start_date' => 'required|date|after_or_equal:today',
             'end_date' => 'required|date|after_or_equal:start_date|before_or_equal:' . auth('vendor')->user()->activeAdsSubscription->end_date,
         ];
@@ -29,7 +29,7 @@ class VendorAdsRequest extends FormRequest
         return [
             'banner.file' => 'The banner must be a valid file.',
             'banner.mimes' => 'The banner must be a file of type: jpg, jpeg, png, gif, webp.',
-            'banner.max' => 'The banner may not be greater than 2MB.',
+            'banner.max' => 'The banner may not be greater than 3MB.',
             'start_date.required' => 'The start date is required.',
             'start_date.date' => 'The start date must be a valid date.',
             'end_date.required' => 'The end date is required.',
@@ -64,6 +64,28 @@ class VendorAdsRequest extends FormRequest
 
                 if ($currentOffers >= (int) $limit) {
                     $validator->errors()->add('ads_limit', 'You have reached your ads upload limit.');
+                }
+            }
+
+            
+            $adStart = \Carbon\Carbon::parse($this->input('start_date'))->format('Y-m-d');
+            $adEnd = \Carbon\Carbon::parse($this->input('end_date'))->format('Y-m-d');
+
+            if ($adStart) {
+                if ($adStart < $periodStart || $adStart > $periodEnd) {
+                    $validator->errors()->add(
+                        'start_date',
+                        'Ad start date must be within your active subscription period.'
+                    );
+                }
+            }
+
+            if ($adEnd) {
+                if ($adEnd < $periodStart || $adEnd > $periodEnd) {
+                    $validator->errors()->add(
+                        'end_date',
+                        'Ad end date must be within your active subscription period.'
+                    );
                 }
             }
         });

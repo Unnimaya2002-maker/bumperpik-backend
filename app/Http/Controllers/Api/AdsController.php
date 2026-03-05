@@ -4,9 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Http\Requests\VendorAdsRequest;
-use App\Http\Resources\VendorAdsResource;
 use App\Services\VendorAdsService;
+use App\Http\Requests\StoreAdsRequest;
+use App\Http\Requests\UpdateAdsRequest;
+use App\Http\Resources\VendorAdsResource;
 
 class AdsController extends Controller
 {
@@ -42,13 +43,13 @@ class AdsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(VendorAdsRequest $request)
+    public function store(StoreAdsRequest $request)
     {
         $vendorAds = $this->vendorAdsService->create($request->validated(), $request->file('banner'));
 
         return response()->json([
             'code' => 201,
-            'message' => 'Ads created successfully!',
+            'message' => 'Ad created successfully!',
             'data' => new VendorAdsResource($vendorAds),
         ], 201);
     }
@@ -98,7 +99,7 @@ class AdsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateAdsRequest $request, string $id)
     {
         $vendorAd = $this->vendorAdsService->update($id, $request->all(), $request->file('banner'));
 
