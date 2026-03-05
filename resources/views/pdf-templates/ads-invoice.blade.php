@@ -92,7 +92,13 @@
 
                     <div style="width:70%; float:left;">
                         To,<br>
-                        <b>{{ $invoiceData['vendor_name'] ?? 'Customer' }}</b>
+                        <b>{{ $invoiceData['vendor_name'] ?? 'Customer' }}</b><br>
+                        @if ($invoiceData['vendor_address'])
+                            <b>{{ $invoiceData['vendor_address'] }}</b><br>
+                        @endif
+                        @if ($invoiceData['vendor_gst'])
+                            <b>{{ $invoiceData['vendor_gst'] }}</b>
+                        @endif
                     </div>
 
                     <div style="width:30%; float:right; text-align:right;">

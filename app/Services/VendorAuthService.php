@@ -229,7 +229,9 @@ class VendorAuthService
 
 
             $invoiceData = [
-                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? 'Customer',
+                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',
+                'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? null,
+                'vendor_gst' => $vendor->gst_number ?? null,
                 'vendor_subscription_id' => $vendorSubscription->id,
                 'invoice_number' => 'INV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => Carbon::parse($startDate)->format('d/m/Y'),
@@ -352,7 +354,9 @@ class VendorAuthService
             $totalAmount = round($baseAmount + $totalGst, 2);
 
             $invoiceData = [
-                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? 'Customer',
+                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',
+                'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? '',
+                'vendor_gst' => $vendor->gst_number ?? '',
                 'vendor_subscription_id' => $vendorSubscription->id,
                 'invoice_number' => 'ADINV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => $startDate->format('d/m/Y'),
@@ -581,7 +585,9 @@ class VendorAuthService
             'message' => 'Subscription upgraded successfully! New plan will activate after current plan expires.',
             'code' => 200,
             'data' => [
-                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? 'Customer',
+                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',
+                'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? '',
+                'vendor_gst' => $vendor->gst_number ?? '',
                 'vendor_subscription_id' => $vendorSubscription->id,
                 'invoice_number' => 'INV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => $newStartDate->format('d/m/Y'),
@@ -652,7 +658,9 @@ class VendorAuthService
             'message' => 'Subscription upgraded with prorated calculation.',
             'code' => 200,
             'data' => [
-                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? 'Customer',
+                'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',
+                'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? '',
+                'vendor_gst' => $vendor->gst_number ?? '',
                 'vendor_subscription_id' => $vendorSubscription->id,
                 'invoice_number' => 'INV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => $newStartDate->format('d/m/Y'),
