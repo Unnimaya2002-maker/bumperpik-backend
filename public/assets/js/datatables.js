@@ -7,6 +7,7 @@ $(function (e) {
             sSearch: '',
         },
         "pageLength": 10,
+        order: []
         // scrollX: true
     });
     // basic datatable

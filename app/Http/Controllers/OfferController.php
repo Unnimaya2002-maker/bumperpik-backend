@@ -27,7 +27,7 @@ class OfferController extends Controller
      */
     public function index()
     {
-        $offers = Promotion::where('type', 'offer')->get();
+        $offers = Promotion::where('type', 'offer')->latest()->get();
         return view('offers.index', compact('offers'));
     }
 
@@ -97,10 +97,11 @@ class OfferController extends Controller
         }
 
         if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {
-
             Mail::to($offer->vendor->email)->send(new OfferApprovalUpdated($offer));
         }
 
-        return back()->with('success', 'Offer approval updated successfully.');
+        $message = $request->approval === 'Rejected' ? 'Offer rejected successfully.' : 'Offer approved successfully.';
+
+        return back()->with('success', $message);
     }
 }
