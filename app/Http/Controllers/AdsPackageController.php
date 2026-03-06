@@ -49,7 +49,7 @@ class AdsPackageController extends Controller
             }
         }
 
-        return redirect()->route('ads-packages.index')->with('success', 'Ads packages created successfully!');
+        return redirect()->route('ads-packages.index')->with('success', 'Ad package created successfully!');
     }
 
     /**
@@ -97,7 +97,7 @@ class AdsPackageController extends Controller
 
         $adsPackage->features()->sync($featureData);
 
-        return redirect()->route('ads-packages.index')->with('success', 'Ads package updated successfully!');
+        return redirect()->route('ads-packages.index')->with('success', 'Ad package updated successfully!');
     }
 
     /**
@@ -106,6 +106,6 @@ class AdsPackageController extends Controller
     public function destroy(AdsPackage $adsPackage)
     {
         $adsPackage->delete();
-        return redirect()->route('ads-packages.index')->with('success', 'Ads package deleted.');
+        return redirect()->route('ads-packages.index')->with('success', 'Ad package deleted.');
     }
 }

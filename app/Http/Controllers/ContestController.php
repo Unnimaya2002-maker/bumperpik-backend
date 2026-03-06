@@ -60,7 +60,7 @@ class ContestController extends Controller
 
         $contest->save();
         if ($request->approval === 'Rejected') {
-            Helper::sendMasterNotification($contest->vendor, 'contest_rejected',['id' => $contest->id, 'type' => 'contest_rejected']);
+            Helper::sendMasterNotification($contest->vendor, 'contest_rejected', ['id' => $contest->id, 'type' => 'contest_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
         } else {
             Helper::sendMasterNotification($contest->vendor, 'contest_approved', ['id' => $contest->id, 'type' => 'contest_approved']);
             $customers = Customer::where('status', 1)->get();
@@ -70,15 +70,17 @@ class ContestController extends Controller
 
             foreach ($customers as $notifiable) {
                 $fcmResult = null;
+                $payload = [
+                    'id' => $contest->id,
+                    'type' => 'contest_added'
+                ];
+
                 if (!empty($notifiable->device_token)) {
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
                         $master->description,
-                        data: [
-                            'id' => $contest->id,
-                            'type' => 'contest_added'
-                        ]
+                        $payload
                     );
                 }
 
@@ -86,7 +88,9 @@ class ContestController extends Controller
                     new GenericUserNotification(
                         $master->title,
                         $master->description,
-                        $fcmResult
+                        $fcmResult,
+                        $payload,
+
                     )
                 );
             }
@@ -97,6 +101,8 @@ class ContestController extends Controller
             Mail::to($contest->vendor->email)->send(new ContestApprovalUpdated($contest));
         }
 
-        return back()->with('success', 'contest approval updated successfully.');
+        $message = $request->approval === 'Rejected' ? 'Contest rejected successfully.' : 'Contest approved successfully.';
+
+        return back()->with('success', $message);
     }
 }

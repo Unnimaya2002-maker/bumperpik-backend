@@ -35,7 +35,7 @@ class PromotionReviewController extends Controller
     {
         $review = $this->promotionReviewService->create($request->validated());
 
-        Helper::sendMasterNotification($review->promotion->vendor, 'rating_review');
+        Helper::sendMasterNotification($review->promotion->vendor, 'rating_review', ['id' => $review->id, 'type' => 'rating_review']);
 
         return response()->json([
             'code' => 201,

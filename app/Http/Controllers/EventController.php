@@ -49,7 +49,7 @@ class EventController extends Controller
     public function create()
     {
         $cities = City::orderBy('name', 'asc')->get();
-        return view('events.create',compact('cities'));
+        return view('events.create', compact('cities'));
     }
 
     /**
@@ -169,9 +169,9 @@ class EventController extends Controller
         $event->save();
 
         if ($request->approval === 'rejected') {
-            Helper::sendMasterNotification($event->vendor, 'event_rejected');
+            Helper::sendMasterNotification($event->vendor, 'event_rejected', ['id' => $event->id, 'type' => 'event_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
         } else {
-            Helper::sendMasterNotification($event->vendor, 'event_approved');
+            Helper::sendMasterNotification($event->vendor, 'event_approved', ['id' => $event->id, 'type' => 'event_approved']);
             $customers = Customer::where('status', 1)->get();
             $master = MasterNotification::where('type', 'event_added')->first();
 
@@ -179,15 +179,17 @@ class EventController extends Controller
 
             foreach ($customers as $notifiable) {
                 $fcmResult = null;
+                $payload = [
+                    'id' => $event->id,
+                    'type' => 'event_added'
+                ];
+
                 if (!empty($notifiable->device_token)) {
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
                         $master->description,
-                        data: [
-                            'id' => $event->id,
-                            'type' => 'event_added'
-                        ]
+                        $payload,
                     );
                 }
 
@@ -195,7 +197,8 @@ class EventController extends Controller
                     new GenericUserNotification(
                         $master->title,
                         $master->description,
-                        $fcmResult
+                        $fcmResult,
+                        $payload
                     )
                 );
             }
@@ -205,7 +208,9 @@ class EventController extends Controller
             Mail::to($event->vendor->email)->send(new EventApprovalUpdated($event));
         }
 
-        return back()->with('success', 'Offer approval updated successfully!');
+        $message = $request->approval === 'Rejected' ? 'Event rejected successfully.' : 'Event approved successfully.';
+
+        return back()->with('success', $message);
     }
 
     public function statusUpdate(Request $request)
@@ -215,9 +220,9 @@ class EventController extends Controller
         $event->save();
 
         if ($request->is_blocked === 0) {
-            Helper::sendMasterNotification($event->vendor, 'event_block');
+            Helper::sendMasterNotification($event->vendor, 'event_block', ['id' => $event->id, 'type' => 'event_block']);
         } else {
-            Helper::sendMasterNotification($event->vendor, 'event_unblock');
+            Helper::sendMasterNotification($event->vendor, 'event_unblock', ['id' => $event->id, 'type' => 'event_unblock']);
         }
 
         return back()->with('success', 'Event status updated successfully.');

@@ -57,15 +57,15 @@ class CampaignController extends Controller
         // dd($request);
         $campaign = Campaign::findOrFail($request->campaign_id);
 
-        // $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+        $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
 
         $campaign->approval = $request->approval;
-        // $campaign->rejection_reason = $reason;
+        $campaign->rejection_reason = $reason;
 
         $campaign->save();
 
         if ($request->approval === 'rejected') {
-            Helper::sendMasterNotification($campaign->vendor, 'campaign_rejected');
+            Helper::sendMasterNotification($campaign->vendor, 'campaign_rejected', ['id' => $campaign->id, 'type' => 'campaign_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
         } else {
             Helper::sendMasterNotification($campaign->vendor, 'campaign_approved', ['id' => $campaign->id, 'type' => 'campaign_approved']);
             $customers = Customer::where('status', 1)->get();
@@ -75,15 +75,17 @@ class CampaignController extends Controller
 
             foreach ($customers as $notifiable) {
                 $fcmResult = null;
+                $payload = [
+                    'id' => $campaign->id,
+                    'type' => 'campaign_added'
+                ];
+
                 if (!empty($notifiable->device_token)) {
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
                         $master->description,
-                        data: [
-                            'id' => $campaign->id,
-                            'type' => 'campaign_added'
-                        ]
+                        $payload,
                     );
                 }
 
@@ -91,7 +93,8 @@ class CampaignController extends Controller
                     new GenericUserNotification(
                         $master->title,
                         $master->description,
-                        $fcmResult
+                        $fcmResult,
+                        $payload
                     )
                 );
             }
@@ -101,6 +104,8 @@ class CampaignController extends Controller
             Mail::to($campaign->vendor->email)->send(new CampaignApprovalUpdated($campaign));
         }
 
-        return back()->with('success', 'Campaign approval updated successfully!');
+        $message = $request->approval === 'Rejected' ? 'Campaign rejected successfully.' : 'Campaign approved successfully.';
+
+        return back()->with('success', $message);
     }
 }

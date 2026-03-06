@@ -67,9 +67,9 @@ class VendorController extends Controller
         $vendor->save();
 
         if ($request->approval === 'Rejected') {
-            Helper::sendMasterNotification($vendor, 'vendor_rejected');
+            Helper::sendMasterNotification($vendor, 'vendor_rejected', ['id' => $vendor->id, 'type' => 'vendor_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
         } else {
-            Helper::sendMasterNotification($vendor, 'vendor_approved');
+            Helper::sendMasterNotification($vendor, 'vendor_approved', ['id' => $vendor->id, 'type' => 'vendor_approved']);
         }
 
         if (!empty($vendor->email)) {

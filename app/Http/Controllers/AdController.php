@@ -46,9 +46,9 @@ class AdController extends Controller
         $ad->save();
 
         if ($request->is_blocked === 0) {
-            Helper::sendMasterNotification($ad->vendor, 'ad_block');
+            Helper::sendMasterNotification($ad->vendor, 'ad_block', ['id' => $ad->id, 'type' => 'ad_block']);
         } else {
-            Helper::sendMasterNotification($ad->vendor, 'ad_unblock');
+            Helper::sendMasterNotification($ad->vendor, 'ad_unblock', ['id' => $ad->id, 'type' => 'ad_unblock']);
         }
 
         return back()->with('success', 'Ad status updated successfully.');

@@ -54,7 +54,7 @@ class TicketController extends Controller
             'status' => 'answered',
         ]);
 
-        Helper::sendMasterNotification($ticket->sender, 'mail_to_user');
+        Helper::sendMasterNotification($ticket->sender, 'mail_to_user', ['id' => $ticket->id, 'type' => 'mail_to_user']);
 
         return back()->with('success', 'Message sent successfully.');
     }
@@ -102,7 +102,7 @@ class TicketController extends Controller
         $ticket->status = 'closed';
         $ticket->save();
 
-        Helper::sendMasterNotification($ticket->sender, 'ticket_closed');
+        Helper::sendMasterNotification($ticket->sender, 'ticket_closed', ['id' => $ticket->id, 'type' => 'ticket_closed']);
 
         return back()->with('success', 'Ticket has been closed.');
     }

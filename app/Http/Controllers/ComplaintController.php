@@ -29,7 +29,7 @@ class ComplaintController extends Controller
         $complaint->reply = $validated['reply'];
         $complaint->save();
 
-        Helper::sendMasterNotification($complaint->customer, 'complaint_reply');
+        Helper::sendMasterNotification($complaint->customer, 'complaint_reply', ['id' => $complaint->id, 'type' => 'complaint_reply']);
 
         return redirect()->back()->with('success', 'Complaint response sent to customer successfully!');
     }

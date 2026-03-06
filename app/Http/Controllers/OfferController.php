@@ -64,7 +64,7 @@ class OfferController extends Controller
 
         $offer->save();
         if ($request->approval === 'Rejected') {
-            Helper::sendMasterNotification($offer->vendor, 'offer_rejected', ['id' => $offer->id, 'type' => 'offer_rejected', 'message' => $request->input('rejection_reason')]);
+            Helper::sendMasterNotification($offer->vendor, 'offer_rejected', ['id' => $offer->id, 'type' => 'offer_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
         } else {
             Helper::sendMasterNotification($offer->vendor, 'offer_approved', ['id' => $offer->id, 'type' => 'offer_approved']);
             $customers = Customer::where('status', 1)->get();
@@ -74,15 +74,17 @@ class OfferController extends Controller
 
             foreach ($customers as $notifiable) {
                 $fcmResult = null;
+                $payload = [
+                    'id' => $offer->id,
+                    'type' => 'offer_added'
+                ];
+
                 if (!empty($notifiable->device_token)) {
                     $fcmResult = $fcmService->sendToDevice(
                         $notifiable->device_token,
                         $master->title,
                         $master->description,
-                        data: [
-                            'id' => $offer->id,
-                            'type' => 'offer_added'
-                        ]
+                        $payload
                     );
                 }
 
@@ -90,7 +92,8 @@ class OfferController extends Controller
                     new GenericUserNotification(
                         $master->title,
                         $master->description,
-                        $fcmResult
+                        $fcmResult,
+                        $payload
                     )
                 );
             }

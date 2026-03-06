@@ -139,7 +139,10 @@
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    <textarea id="rejectionModalTextarea-{{ $vendor->id }}" class="form-control" rows="4" placeholder="Enter reason for rejection..."></textarea>
+                                                                    <textarea id="rejectionModalTextarea-{{ $vendor->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-offer-id="{{ $offer->id }}" placeholder="Enter reason for rejection..."></textarea>
+                                                                    <small class="text-muted">
+                                                                        <span id="charCount-{{ $offer->id }}">0</span>/60
+                                                                    </small>
                                                                 </div>
                                                                 <div class="modal-footer">
                                                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -308,6 +311,15 @@
                     // Directly submit form for Accepted or Pending
                     this.closest('form').submit();
                 }
+            });
+        });
+
+        document.querySelectorAll('.rejection-textarea').forEach(textarea => {
+            textarea.addEventListener('input', function () {
+                const offerId = this.dataset.offerId;
+                const currentLength = this.value.length;
+
+                document.getElementById('charCount-' + offerId).textContent = currentLength;
             });
         });
 
