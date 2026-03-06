@@ -27,7 +27,7 @@ class CampaignController extends Controller
      */
     public function index()
     {
-        $campaigns = Campaign::all();
+        $campaigns = Campaign::latest()->get();
         return view('campaign.index', compact('campaigns'));
     }
 

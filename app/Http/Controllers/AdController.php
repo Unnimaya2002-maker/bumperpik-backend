@@ -21,7 +21,7 @@ class AdController extends Controller
      */
     public function index()
     {
-        $ads = VendrAd::all();
+        $ads = VendrAd::latest()->get();
         return view('ads.index', compact('ads'));
     }
 

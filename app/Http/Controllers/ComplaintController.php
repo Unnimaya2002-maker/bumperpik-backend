@@ -16,8 +16,7 @@ class ComplaintController extends Controller
 
     public function index()
     {
-
-        $complaints = Report::with(['reportable.vendor'])->get();
+        $complaints = Report::with(['reportable.vendor'])->latest()->get();
         return view('complaints.index', compact('complaints'));
     }
 

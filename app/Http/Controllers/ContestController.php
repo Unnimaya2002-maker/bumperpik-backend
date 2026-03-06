@@ -27,7 +27,7 @@ class ContestController extends Controller
      */
     public function index()
     {
-        $contests = Promotion::where('type', 'contest')->get();
+        $contests = Promotion::where('type', 'contest')->latest()->get();
         return view('contests.index', compact('contests'));
     }
 

@@ -24,7 +24,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::with('permissions')->where('id', '!=', 1)->get();
+        $users = User::with('permissions')->where('id', '!=', 1)->latest()->get();
         return view('users.index', compact('users'));
     }
 

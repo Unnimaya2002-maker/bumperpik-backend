@@ -28,7 +28,7 @@ class EventController extends Controller
      */
     public function index()
     {
-        $events = Event::whereNotNull('vendor_id') // exluding admin
+        $events = Event::whereNotNull('vendor_id')->latest()
             ->get();
         return view('events.index', compact('events'));
     }

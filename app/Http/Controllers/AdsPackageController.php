@@ -14,7 +14,7 @@ class AdsPackageController extends Controller
      */
     public function index()
     {
-        $adsPackages = AdsPackage::all();
+        $adsPackages = AdsPackage::latest()->get();
         return view('ads-packages.index', compact('adsPackages'));
     }
 
