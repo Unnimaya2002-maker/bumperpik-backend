@@ -57,7 +57,7 @@ class CampaignController extends Controller
         // dd($request);
         $campaign = Campaign::findOrFail($request->campaign_id);
 
-        $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+        $reason = $request->approval === 'rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
 
         $campaign->approval = $request->approval;
         $campaign->rejection_reason = $reason;
@@ -104,7 +104,7 @@ class CampaignController extends Controller
             Mail::to($campaign->vendor->email)->send(new CampaignApprovalUpdated($campaign));
         }
 
-        $message = $request->approval === 'Rejected' ? 'Campaign rejected successfully.' : 'Campaign approved successfully.';
+        $message = $request->approval === 'rejected' ? 'Campaign rejected successfully.' : 'Campaign approved successfully.';
 
         return back()->with('success', $message);
     }

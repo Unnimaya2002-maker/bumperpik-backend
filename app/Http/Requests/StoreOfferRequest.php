@@ -26,7 +26,6 @@ class StoreOfferRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'vendor_id' => 'required|exists:vendors,id',
             'sub_category_id' => 'nullable|exists:categories,id',
             'offer_template' => 'nullable|string',
             'image_appearance' => 'nullable|string',

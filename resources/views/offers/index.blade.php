@@ -328,6 +328,17 @@
             });
         });
 
+        document.querySelectorAll('[id^="rejectionModal-"]').forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', function () {
+                const offerId = this.id.replace('rejectionModal-', '');
+                const select = document.querySelector(`select[data-offer-id="${offerId}"]`);
+
+                if (select) {
+                    select.value = 'Pending';
+                }
+            });
+        });
+
         function submitRejection(offerId) {
             const reason = document.getElementById('rejectionModalTextarea-' + offerId).value.trim();
             if (!reason) {

@@ -20,4 +20,15 @@ class Campaign extends Model
     {
         return $this->hasMany(CampaignRegister::class);
     }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (auth()->check()) {
+                $model->vendor_id = auth('vendor')->id();
+            }
+        });
+    }
 }

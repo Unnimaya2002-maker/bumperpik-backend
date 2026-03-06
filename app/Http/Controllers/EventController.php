@@ -161,10 +161,10 @@ class EventController extends Controller
         // dd($request);
         $event = Event::findOrFail($request->event_id);
 
-        // $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+        $reason = $request->approval === 'rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
 
         $event->approval = $request->approval;
-        // $campaign->rejection_reason = $reason;
+        $event->rejection_reason = $reason;
 
         $event->save();
 
@@ -208,7 +208,7 @@ class EventController extends Controller
             Mail::to($event->vendor->email)->send(new EventApprovalUpdated($event));
         }
 
-        $message = $request->approval === 'Rejected' ? 'Event rejected successfully.' : 'Event approved successfully.';
+        $message = $request->approval === 'rejected' ? 'Event rejected successfully.' : 'Event approved successfully.';
 
         return back()->with('success', $message);
     }

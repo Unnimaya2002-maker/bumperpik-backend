@@ -99,7 +99,7 @@
                                                         <input type="hidden" name="event_id" value="{{ $event->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $event->id }}">
                                                         
-                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $event->id }}" {{ $event->approval != 'pending' ? 'disabled' : '' }}>
+                                                        <select name="approval" class="form-select approval-select" data-event-id="{{ $event->id }}" {{ $event->approval != 'pending' ? 'disabled' : '' }}>
                                                             <option value="pending" {{ $event->approval == 'pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="approved" {{ $event->approval == 'approved' ? 'selected' : '' }}>Approved</option>
                                                             <option value="rejected" {{ $event->approval == 'rejected' ? 'selected' : '' }}>Rejected</option>
@@ -114,9 +114,9 @@
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    <textarea id="rejectionModalTextarea-{{ $event->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-offer-id="{{ $offer->id }}" placeholder="Enter reason for rejection..."></textarea>
+                                                                    <textarea id="rejectionModalTextarea-{{ $event->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-event-id="{{ $event->id }}" placeholder="Enter reason for rejection..."></textarea>
                                                                     <small class="text-muted">
-                                                                        <span id="charCount-{{ $offer->id }}">0</span>/60
+                                                                        <span id="charCount-{{ $event->id }}">0</span>/60
                                                                     </small>
                                                                 </div>
                                                                 <div class="modal-footer">
@@ -143,17 +143,17 @@
                                                 @can('event view')
                                                     <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
                                                         type="button" data-bs-toggle="modal"
-                                                        data-bs-target="#offerViewModal-{{ $event->id }}"><i
+                                                        data-bs-target="#eventViewModal-{{ $event->id }}"><i
                                                             class="ri-eye-line"></i></a>
-                                                    <div class="modal fade" id="offerViewModal-{{ $event->id }}" tabindex="-1"
-                                                        aria-labelledby="offerViewModalLabel-{{ $event->id }}"
+                                                    <div class="modal fade" id="eventViewModal-{{ $event->id }}" tabindex="-1"
+                                                        aria-labelledby="eventViewModalLabel-{{ $event->id }}"
                                                         data-bs-keyboard="false" aria-hidden="true">
                                                         <!-- Scrollable modal -->
                                                         <div class="modal-dialog modal-dialog-centered modal-lg">
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="offerViewModalLabel-{{ $event->id }}">Event Details
+                                                                        id="eventViewModalLabel-{{ $event->id }}">Event Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
@@ -169,7 +169,7 @@
                                                                                 <tr>
                                                                                     <th scope="col">Banner</th>
                                                                                     <td scope="col">
-                                                                                        <img src="{{ Storage::disk('s3')->url($event->banner_image) }}" alt="Offer Image" style="height: 60px; margin-right: 10px;">
+                                                                                        <img src="{{ Storage::disk('s3')->url($event->banner_image) }}" alt="Event Image" style="height: 60px; margin-right: 10px;">
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
@@ -276,16 +276,16 @@
     <script>
         document.querySelectorAll('.approval-select').forEach(select => {
             select.addEventListener('change', function () {
-                const offerId = this.dataset.offerId;
+                const eventId = this.dataset.eventId;
                 const selectedValue = this.value;
 
-                if (selectedValue === 'Rejected') {
-                    const modal = new bootstrap.Modal(document.getElementById('rejectionModal-' + offerId));
+                if (selectedValue === 'rejected') {
+                    const modal = new bootstrap.Modal(document.getElementById('rejectionModal-' + eventId));
                     modal.show();
                     // Store temporarily selected "Rejected" in dataset for later
                     this.dataset.pending = true;
                     // Reset textarea
-                    document.getElementById('rejectionModalTextarea-' + offerId).value = '';
+                    document.getElementById('rejectionModalTextarea-' + eventId).value = '';
                 } else {
                     // Directly submit form for Accepted or Pending
                     this.closest('form').submit();
@@ -293,27 +293,38 @@
             });
         });
 
-        document.querySelectorAll('.rejection-textarea').forEach(textarea => {
-            textarea.addEventListener('input', function () {
-                const offerId = this.dataset.offerId;
-                const currentLength = this.value.length;
+        document.querySelectorAll('[id^="rejectionModal-"]').forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', function () {
+                const eventId = this.id.replace('rejectionModal-', '');
+                const select = document.querySelector(`select[data-event-id="${eventId}"]`);
 
-                document.getElementById('charCount-' + offerId).textContent = currentLength;
+                if (select) {
+                    select.value = 'pending';
+                }
             });
         });
 
-        function submitRejection(offerId) {
-            const reason = document.getElementById('rejectionModalTextarea-' + offerId).value.trim();
+        document.querySelectorAll('.rejection-textarea').forEach(textarea => {
+            textarea.addEventListener('input', function () {
+                const eventId = this.dataset.eventId;
+                const currentLength = this.value.length;
+
+                document.getElementById('charCount-' + eventId).textContent = currentLength;
+            });
+        });
+
+        function submitRejection(eventId) {
+            const reason = document.getElementById('rejectionModalTextarea-' + eventId).value.trim();
             if (!reason) {
                 alert('Please enter a rejection reason.');
                 return;
             }
 
             // Set hidden input in form
-            document.getElementById('rejection_reason_' + offerId).value = reason;
+            document.getElementById('rejection_reason_' + eventId).value = reason;
 
             // Submit the related form
-            document.querySelector(`select[data-offer-id="${offerId}"]`).closest('form').submit();
+            document.querySelector(`select[data-event-id="${eventId}"]`).closest('form').submit();
         }
     </script>
 @endsection

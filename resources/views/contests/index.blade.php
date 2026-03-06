@@ -100,9 +100,9 @@
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    <textarea id="rejectionModalTextarea-{{ $contest->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-offer-id="{{ $offer->id }}" placeholder="Enter reason for rejection..."></textarea>
+                                                                    <textarea id="rejectionModalTextarea-{{ $contest->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-contest-id="{{ $contest->id }}" placeholder="Enter reason for rejection..."></textarea>
                                                                     <small class="text-muted">
-                                                                        <span id="charCount-{{ $offer->id }}">0</span>/60
+                                                                        <span id="charCount-{{ $contest->id }}">0</span>/60
                                                                     </small>
                                                                 </div>
                                                                 <div class="modal-footer">
@@ -347,12 +347,23 @@
             });
         });
 
+        document.querySelectorAll('[id^="rejectionModal-"]').forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', function () {
+                const contestId = this.id.replace('rejectionModal-', '');
+                const select = document.querySelector(`select[data-contest-id="${contestId}"]`);
+
+                if (select) {
+                    select.value = 'Pending';
+                }
+            });
+        });
+
         document.querySelectorAll('.rejection-textarea').forEach(textarea => {
             textarea.addEventListener('input', function () {
-                const offerId = this.dataset.offerId;
+                const contestId = this.dataset.contestId;
                 const currentLength = this.value.length;
 
-                document.getElementById('charCount-' + offerId).textContent = currentLength;
+                document.getElementById('charCount-' + contestId).textContent = currentLength;
             });
         });
 

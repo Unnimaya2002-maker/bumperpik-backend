@@ -87,7 +87,7 @@
                                                         <input type="hidden" name="campaign_id" value="{{ $campaign->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $campaign->id }}">
                                                         
-                                                        <select name="approval" class="form-select approval-select" data-offer-id="{{ $campaign->id }}" {{ $campaign->approval != 'pending' ? 'disabled' : '' }}>
+                                                        <select name="approval" class="form-select approval-select" data-campaign-id="{{ $campaign->id }}" {{ $campaign->approval != 'pending' ? 'disabled' : '' }}>
                                                             <option value="pending" {{ $campaign->approval == 'pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="approved" {{ $campaign->approval == 'approved' ? 'selected' : '' }}>Approved</option>
                                                             <option value="rejected" {{ $campaign->approval == 'rejected' ? 'selected' : '' }}>Rejected</option>
@@ -102,9 +102,9 @@
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    <textarea id="rejectionModalTextarea-{{ $campaign->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-offer-id="{{ $offer->id }}" placeholder="Enter reason for rejection..."></textarea>
+                                                                    <textarea id="rejectionModalTextarea-{{ $campaign->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-campaign-id="{{ $campaign->id }}" placeholder="Enter reason for rejection..."></textarea>
                                                                     <small class="text-muted">
-                                                                        <span id="charCount-{{ $offer->id }}">0</span>/60
+                                                                        <span id="charCount-{{ $campaign->id }}">0</span>/60
                                                                     </small>
                                                                 </div>
                                                                 <div class="modal-footer">
@@ -120,17 +120,17 @@
                                                 @can('campaign view')
                                                     <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
                                                         type="button" data-bs-toggle="modal"
-                                                        data-bs-target="#offerViewModal-{{ $campaign->id }}"><i
+                                                        data-bs-target="#campaignViewModal-{{ $campaign->id }}"><i
                                                             class="ri-eye-line"></i></a>
-                                                    <div class="modal fade" id="offerViewModal-{{ $campaign->id }}" tabindex="-1"
-                                                        aria-labelledby="offerViewModalLabel-{{ $campaign->id }}"
+                                                    <div class="modal fade" id="campaignViewModal-{{ $campaign->id }}" tabindex="-1"
+                                                        aria-labelledby="campaignViewModalLabel-{{ $campaign->id }}"
                                                         data-bs-keyboard="false" aria-hidden="true">
                                                         <!-- Scrollable modal -->
                                                         <div class="modal-dialog modal-dialog-centered modal-lg">
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="offerViewModalLabel-{{ $campaign->id }}">Campaign Details
+                                                                        id="campaignViewModalLabel-{{ $campaign->id }}">Campaign Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
@@ -172,13 +172,13 @@
                                                                                 <tr>
                                                                                     <th scope="col">Media</th>
                                                                                     <td scope="col">
-                                                                                                <img src="{{ Storage::disk('s3')->url($campaign->banner_image) }}" alt="Offer Image" style="height: 60px; margin-right: 10px;">
+                                                                                                <img src="{{ Storage::disk('s3')->url($campaign->banner_image) }}" alt="Campaign Image" style="height: 60px; margin-right: 10px;">
                                                                                            
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Approval</th>
-                                                                                    <td scope="col"><span class="badge {{ $campaign->approval == 'Pending' ? 'bg-info-transparent' : ($campaign->approval == 'Accepted' ? 'bg-success-transparent' : 'bg-danger-transparent') }}">{{ $campaign->approval }}</span></td>
+                                                                                    <td scope="col"><span class="badge {{ $campaign->approval == 'pending' ? 'bg-info-transparent' : ($campaign->approval == 'Accepted' ? 'bg-success-transparent' : 'bg-danger-transparent') }}">{{ $campaign->approval }}</span></td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </table>
@@ -230,16 +230,16 @@
     <script>
         document.querySelectorAll('.approval-select').forEach(select => {
             select.addEventListener('change', function () {
-                const offerId = this.dataset.offerId;
+                const campaignId = this.dataset.campaignId;
                 const selectedValue = this.value;
 
-                if (selectedValue === 'Rejected') {
-                    const modal = new bootstrap.Modal(document.getElementById('rejectionModal-' + offerId));
+                if (selectedValue === 'rejected') {
+                    const modal = new bootstrap.Modal(document.getElementById('rejectionModal-' + campaignId));
                     modal.show();
                     // Store temporarily selected "Rejected" in dataset for later
                     this.dataset.pending = true;
                     // Reset textarea
-                    document.getElementById('rejectionModalTextarea-' + offerId).value = '';
+                    document.getElementById('rejectionModalTextarea-' + campaignId).value = '';
                 } else {
                     // Directly submit form for Accepted or Pending
                     this.closest('form').submit();
@@ -247,27 +247,38 @@
             });
         });
 
-        document.querySelectorAll('.rejection-textarea').forEach(textarea => {
-            textarea.addEventListener('input', function () {
-                const offerId = this.dataset.offerId;
-                const currentLength = this.value.length;
+        document.querySelectorAll('[id^="rejectionModal-"]').forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', function () {
+                const campaignId = this.id.replace('rejectionModal-', '');
+                const select = document.querySelector(`select[data-campaign-id="${campaignId}"]`);
 
-                document.getElementById('charCount-' + offerId).textContent = currentLength;
+                if (select) {
+                    select.value = 'pending';
+                }
             });
         });
 
-        function submitRejection(offerId) {
-            const reason = document.getElementById('rejectionModalTextarea-' + offerId).value.trim();
+        document.querySelectorAll('.rejection-textarea').forEach(textarea => {
+            textarea.addEventListener('input', function () {
+                const campaignId = this.dataset.campaignId;
+                const currentLength = this.value.length;
+
+                document.getElementById('charCount-' + campaignId).textContent = currentLength;
+            });
+        });
+
+        function submitRejection(campaignId) {
+            const reason = document.getElementById('rejectionModalTextarea-' + campaignId).value.trim();
             if (!reason) {
                 alert('Please enter a rejection reason.');
                 return;
             }
 
             // Set hidden input in form
-            document.getElementById('rejection_reason_' + offerId).value = reason;
+            document.getElementById('rejection_reason_' + campaignId).value = reason;
 
             // Submit the related form
-            document.querySelector(`select[data-offer-id="${offerId}"]`).closest('form').submit();
+            document.querySelector(`select[data-campaign-id="${campaignId}"]`).closest('form').submit();
         }
     </script>
 @endsection

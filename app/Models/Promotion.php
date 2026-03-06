@@ -100,4 +100,15 @@ class Promotion extends Model
     {
         return $this->belongsToMany(Customer::class, 'favourites')->withTimestamps();
     }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (auth()->check()) {
+                $model->vendor_id = auth('vendor')->id();
+            }
+        });
+    }
 }
