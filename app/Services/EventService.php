@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Helpers\Helper;
 use App\Models\Event;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 class EventService
@@ -24,16 +25,42 @@ class EventService
 
     public function approvedAllSameCity()
     {
-        $customerCity = strtolower(trim(auth('customer')->user()->city));
+        $customer = auth('customer')->user();
+
+        $customerCity = strtolower(trim($customer->city));
+        $lat = $customer->latitude;
+        $lng = $customer->longitude;
+
+        $apiKey = 'AIzaSyDw3WJAKHXiTG95PFFABnulYNso8AIHyEw';
+
+        $response = Http::get("https://maps.googleapis.com/maps/api/geocode/json", [
+            'latlng' => $lat . ',' . $lng,
+            'key' => $apiKey,
+        ]);
+
+        $customerApiCity = null;
+
+        if ($response->successful()) {
+            $geoData = $response->json();
+
+            foreach ($geoData['results'][0]['address_components'] as $component) {
+                if (in_array('locality', $component['types'])) {
+                    $customerApiCity = strtolower($component['long_name']);
+                    break;
+                }
+            }
+        }
 
         $events = Event::where('approval', 'approved')
             ->where('is_blocked', 0)
-            ->whereNull('vendor_id') // for admin only
+            ->whereNull('vendor_id')
             ->whereNotNull('city')
             ->where('city', '!=', '')
-            ->where(function ($query) use ($customerCity) {
-                $query->whereRaw('LOWER(city) LIKE ?', ['%' . $customerCity . '%'])
-                    ->orWhereRaw('? LIKE CONCAT("%", LOWER(city), "%")', [$customerCity]);
+            ->where(function ($query) use ($customerCity, $customerApiCity) {
+                $query->whereRaw('LOWER(city) LIKE ?', ['%' . $customerCity . '%']);
+                if ($customerApiCity) {
+                    $query->orWhereRaw('LOWER(city) LIKE ?', ['%' . $customerApiCity . '%']);
+                }
             })
             ->latest()
             ->get();
