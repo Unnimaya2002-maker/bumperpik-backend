@@ -206,11 +206,6 @@
                     {{ $invoiceData['amount_with_gst'] }}
                 </td>
             </tr>
-            <tr>
-                <td colspan="{{ $invoiceData['adjustment_amount'] > 0 ? 10 : 9 }}">Total (in words):
-                    {{ $invoiceData['amount_with_gst_in_word'] }}
-                </td>
-            </tr>
         </table>
 
         <!-- Footer -->
@@ -222,7 +217,7 @@
             IFSC Code: UTIB0003213
         </p>
 
-        <p class="small">This is a computer-generated invoice; signature not required.</p>
+        <p class="small">This is a computer-generated invoice; No signature required.</p>
         <p class="small">E&O.E</p>
 
         <p class="right bold" style="margin-top:30px;">Authorised Signatory</p>
