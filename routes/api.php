@@ -77,15 +77,16 @@ Route::prefix('vendor')->group(function () {
         // FAQs
         Route::get('/faqs', [FaqController::class, 'index']);
 
-        Route::middleware(['check.subscription'])->group(function () {
-
+        Route::middleware(['check.adSubscription'])->group(function () {
             //vedor Ads
             Route::get('/vendor-ads', [AdsController::class, 'index']);
             Route::post('/vendor-ads/store', [AdsController::class, 'store']);
             Route::get('/vendor-ads/show/{id}', [AdsController::class, 'show']);
             Route::post('/vendor-ads/update/{id}', [AdsController::class, 'update']);
             Route::get('/vendor-ads/destroy/{id}', [AdsController::class, 'destroy']);
+        });
 
+        Route::middleware(['check.subscription'])->group(function () {
             // Event
             Route::get('/events', [EventController::class, 'index']);
             Route::post('/events/store', [EventController::class, 'store']);
