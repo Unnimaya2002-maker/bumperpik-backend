@@ -86,7 +86,7 @@
                                         <tr>
                                             <td scope="row">{{ $event->title }}</td>
                                             <td>{{ $event->vendor->establishment_name }}</td>
-                                            <td>{{ $event->vendor->category->name }}</td>
+                                            <td>{{ $event->vendor->category->name ?? 'N/A' }}</td>
                                             <td>{{ $event->address }}</td>
                                             <td>{{ Carbon\Carbon::parse($event->start_date)->format("d-m-Y") }}</td>
                                             <td>{{ Carbon\Carbon::parse($event->end_date)->format("d-m-Y") }}</td>

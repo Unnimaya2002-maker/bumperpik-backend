@@ -85,7 +85,7 @@
                                     @foreach($ads as $ad)
                                         <tr>
                                             <td scope="row">{{ $ad->vendor->establishment_name }}</td>
-                                            <td>{{ $ad->vendor->category->name }}</td>
+                                            <td>{{ $ad->vendor->category->name ?? 'N/A' }}</td>
                                             <td>{{ $ad->adsCount() }}</td>
                                             <td>{{ $ad->adsPackage->price }}</td>
                                             <td>{{ Carbon\Carbon::parse($ad->start_date)->format("d-m-Y") }}</td>

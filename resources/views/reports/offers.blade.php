@@ -85,7 +85,7 @@
                                         <tr>
                                             <td scope="row">{{ $offer->title }}</td>
                                             <td>{{ $offer->vendor->establishment_name }}</td>
-                                            <td>{{ $offer->vendor->category->name }}</td>
+                                            <td>{{ $offer->vendor->category->name ?? 'N/A' }}</td>
                                             <td>{{ $offer->start_date }}</td>
                                             <td>{{ $offer->end_date }}</td>
                                             <td>{{ $offer->approval }}</td>

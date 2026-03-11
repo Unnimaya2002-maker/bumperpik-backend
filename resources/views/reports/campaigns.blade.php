@@ -87,7 +87,7 @@
                                         <tr>
                                             <td scope="row">{{ $campaign->title }}</td>
                                             <td>{{ $campaign->vendor->establishment_name }}</td>
-                                            <td>{{ $campaign->vendor->category->name }}</td>
+                                            <td>{{ $campaign->vendor->category->name ?? 'N/A' }}</td>
                                             <td>{{ $campaign->address }}</td>
                                             <td>{{ $campaign->number_of_participant }}</td>
                                             <td>{{ Carbon\Carbon::parse($campaign->start_date)->format("d-m-Y") }}</td>
