@@ -139,7 +139,7 @@ class ContestController extends Controller
             ->where(function ($query) {
                 $query->whereDate('end_date', '>=', now())
                     ->orWhereNull('end_date');
-            })->get();
+            })->latest()->get();
 
         return response()->json([
             'code' => 200,
