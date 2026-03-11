@@ -2,6 +2,7 @@
 
 @section('links')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -85,7 +86,7 @@
                                 </div>
                                 <div class="col-md-4 mb-3">
                                     <label class="form-label">City</label>
-                                    <select name="city" id="city" class="form-select">
+                                    <select name="city" id="city" class="js-example-basic-single">
                                         <option value="">Select City</option>
                                         @foreach ($cities as $city)
                                             <option value="{{ $city->name }}" {{ old('city', $event->city) == $city->name ? 'selected' : '' }}>{{ $city->name }}</option>
@@ -153,6 +154,8 @@
 
 @section('script')
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="{{ asset('assets/js/select2.js') }}"></script>
 @endsection
 
 @section('custom-js')
