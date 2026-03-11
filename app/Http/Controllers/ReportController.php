@@ -49,7 +49,7 @@ class ReportController extends Controller
             });
         }
 
-        $vendors = $vendors->get();
+        $vendors = $vendors->latest()->get();
 
         $totalPrice = $vendors->sum(function ($ad) {
             return $ad->activeSubscription->subscription->price ?? 0;
@@ -72,7 +72,7 @@ class ReportController extends Controller
 
         $customers->whereBetween('created_at', [$startDate, $endDate]);
 
-        $customers = $customers->get();
+        $customers = $customers->latest()->get();
         
         return view('reports.customers', compact('customers', 'startDate', 'endDate'));
     }
@@ -91,7 +91,7 @@ class ReportController extends Controller
 
         $offers->whereBetween('start_date', [$startDate, $endDate]);
 
-        $offers = $offers->get();
+        $offers = $offers->latest()->get();
         
         return view('reports.offers', compact('offers', 'startDate', 'endDate'));
     }
@@ -110,7 +110,7 @@ class ReportController extends Controller
 
         $campaigns->whereBetween('start_date', [$startDate, $endDate]);
 
-        $campaigns = $campaigns->get();
+        $campaigns = $campaigns->latest()->get();
         
         return view('reports.campaigns', compact('campaigns', 'startDate', 'endDate'));
     }
@@ -129,7 +129,7 @@ class ReportController extends Controller
 
         $events->whereBetween('start_date', [$startDate, $endDate]);
 
-        $events = $events->get();
+        $events = $events->latest()->get();
         
         return view('reports.events', compact('events', 'startDate', 'endDate'));
     }
@@ -148,7 +148,7 @@ class ReportController extends Controller
 
         $ads->whereBetween('start_date', [$startDate, $endDate]);
 
-        $ads = $ads->get();
+        $ads = $ads->latest()->get();
 
         $totalPrice = $ads->sum(function ($ad) {
             return $ad->adsPackage->price ?? 0;
