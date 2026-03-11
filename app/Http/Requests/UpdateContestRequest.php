@@ -32,17 +32,7 @@ class UpdateContestRequest extends FormRequest
             'no_of_participants' => 'required_if:is_unlimited,0|integer|min:1',
             'is_unlimited' => 'required|boolean',
             'start_date' => 'required|date',
-            'end_date' => [
-                'nullable',
-                'date',
-                'date_format:d-m-Y',
-                function ($attribute, $value, $fail) use ($contestId) {
-                    $contest = Promotion::find($contestId);
-                    if ($contest && $value < $contest->created_at->toDateString()) {
-                        $fail("The $attribute must be after or equal to the contest creation date (".$contest->created_at->format('Y-m-d').").");
-                    }
-                }
-            ],
+            'end_date' => 'required|date|after_or_equal:start_date',
             'terms' => 'nullable|string',
             'is_required_file' => 'required|boolean',
             'media.*' => 'nullable|file|mimes:jpg,jpeg,png,mp4|max:30720',
