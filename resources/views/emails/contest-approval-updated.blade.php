@@ -26,7 +26,7 @@
                             @endif
 
                             <p>If you have any questions, feel free to reach out to our support team at 
-                                <a href="mailto:support@example.com" style="color: #DB353F;">[Support Email]</a>.
+                                <a href="mailto:support@triosys.in" style="color: #DB353F;">support@triosys.in</a>.
                             </p>
 
                             <p>Best,<br><strong>Bumper</strong></p>

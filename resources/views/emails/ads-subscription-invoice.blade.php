@@ -21,7 +21,7 @@
                             <p>Thank you for subscribing to Bumperpick updates — we’re excited to have you with us!</p>
                             <p>You will now receive the latest news, updates, and exclusive content delivered directly to your inbox. We truly appreciate your interest and support.</p>
                             <p>Please find your <b>subscription invoice</b> attached with this email for your reference.</p>
-                            <p>If you have any questions or need assistance, feel free to reply to this email or contact our support team at <a href="mailto:support@example.com" style="color: #DB353F;">[Support Email]</a>. We’re always happy to help.</p>
+                            <p>If you have any questions or need assistance, feel free to reply to this email or contact our support team at <a href="mailto:support@triosys.in" style="color: #DB353F;">support@triosys.in</a>. We’re always happy to help.</p>
 
                             <p>Best regards,<br>Bumperpick Team</p>
                         </td>
