@@ -66,6 +66,7 @@ Route::prefix('vendor')->group(function () {
         // Profile
         Route::get('/profile', [VendorController::class, 'index']);
         Route::post('/profile/update', [VendorController::class, 'update']);
+        Route::post('/profile/delete', [VendorController::class, 'delete']);
         Route::get('/ads-packages/active', [AdsPackageController::class, 'active']);
 
         // Tickets
@@ -154,6 +155,7 @@ Route::prefix('customer')->group(function () {
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);
         Route::post('/profile/update', [CustomerController::class, 'update']);
+        Route::post('/profile/delete', [CustomerController::class, 'delete']);
         Route::post('/location/update', [CustomerController::class, 'locationUpdate']);
         Route::get('/counts', [CustomerController::class, 'getCounts']);
 

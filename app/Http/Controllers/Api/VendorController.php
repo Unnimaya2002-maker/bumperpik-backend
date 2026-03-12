@@ -3,12 +3,18 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use Carbon\Carbon;
+use App\Models\Event;
+use App\Models\Ticket;
+use App\Models\VendrAd;
+use App\Models\Campaign;
+use App\Models\Promotion;
+use Illuminate\Support\Facades\DB;
+use App\Services\VendorAuthService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\UpdateVendorRequest;
 use App\Http\Resources\VendorProfileResource;
-use App\Services\VendorAuthService;
-use Illuminate\Http\Request;
-use Carbon\Carbon;
 
 class VendorController extends Controller
 {
@@ -57,5 +63,42 @@ class VendorController extends Controller
             'code' => 200,
             'message' => 'Vendor profile updated successfully!'
         ]);
+    }
+
+    public function delete()
+    {
+        $vendor = Auth::guard('vendor')->user();
+
+        DB::beginTransaction();
+
+        try {
+            Event::where('vendor_id', $vendor->id)->delete();
+            Campaign::where('vendor_id', $vendor->id)->delete();
+            Promotion::where('vendor_id', $vendor->id)->delete();
+            Ticket::where('sender_type', \App\Models\Vendor::class)->where('sender_id', $vendor->id)->delete();
+            VendrAd::where('vendor_id', $vendor->id)->delete();
+
+            if ($vendor->image && Storage::disk('s3')->exists($vendor->image)) {
+                Storage::disk('s3')->delete($vendor->image);
+            }
+
+            $vendor->delete();
+
+            DB::commit();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Vendor profile deleted successfully'
+            ]);
+
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Failed to delete vendor profile'
+            ], 500);
+        }
     }
 }
