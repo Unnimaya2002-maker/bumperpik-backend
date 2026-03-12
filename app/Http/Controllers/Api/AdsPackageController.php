@@ -38,7 +38,6 @@ class AdsPackageController extends Controller
         $tiers = [
             'Starter'  => 1,
             'Standard' => 2,
-            'premium'  => 3,
             'Premium'  => 3,
         ];
 
