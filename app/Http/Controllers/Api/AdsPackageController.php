@@ -19,14 +19,14 @@ class AdsPackageController extends Controller
 
     public function index()
     {
-       $vendor = auth('vendor')->user();
+        $vendor = auth('vendor')->user();
 
-        $currentPackageId   = null;
+        $currentPackageId = null;
         $currentPackageName = null;
 
         if ($vendor && $vendor->activeAdsSubscription && $vendor->activeAdsSubscription->adsPackage) {
 
-            $currentPackageId   = $vendor->activeAdsSubscription->adsPackage->id;
+            $currentPackageId = $vendor->activeAdsSubscription->adsPackage->id;
             $currentPackageName = $vendor->activeAdsSubscription->adsPackage->name;
         }
 
@@ -36,17 +36,20 @@ class AdsPackageController extends Controller
 
         // Priority
         $tiers = [
-            'Starter'  => 1,
+            'Starter' => 1,
             'Standard' => 2,
-            'Premium'  => 3,
+            'Premium' => 3,
         ];
 
         $currentRank = $tiers[$currentPackageName] ?? null;
-
-        $adsPackages->each(function ($pkg)
-            use ($currentPackageId, $tiers, $currentRank, $vendor) {
-
-            // Current
+        if ($currentRank !== null) {
+            $adsPackages = $adsPackages->filter(function ($pkg) use ($tiers, $currentRank) {
+                $pkgRank = $tiers[$pkg->name] ?? null;
+                return $pkgRank >= $currentRank;
+            });
+        }
+        
+        $adsPackages->each(function ($pkg) use ($currentPackageId, $tiers, $currentRank, $vendor) {
             $pkg->is_subscribed = $pkg->id == $currentPackageId;
 
             if ($currentRank !== null) {
@@ -77,9 +80,9 @@ class AdsPackageController extends Controller
         });
 
         return response()->json([
-            'code'    => 200,
+            'code' => 200,
             'message' => 'Ads packages fetched successfully!',
-            'data'    => AdsPackageResource::collection($adsPackages),
+            'data' => AdsPackageResource::collection($adsPackages),
         ]);
     }
 
