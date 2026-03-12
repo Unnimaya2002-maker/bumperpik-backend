@@ -87,22 +87,22 @@ class VendorAuthService
         $otp = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
         Cache::put("otp_{$phone}", $otp, now()->addMinutes(5));
 
-        // $message = "Your OTP is {$otp}. Use this to verify your mobile number on Bumperpick.";
-        // $routeType = 1;
-        // $tid = '1707175550833216358';
+        $message = "Your OTP is {$otp}. Use this to verify your mobile number on Bumperpick.";
+        $routeType = 1;
+        $tid = '1707175550833216358';
 
-        // $sms = app(SmsService::class);
-        // $result = $sms->send($phone, $message, $routeType, $tid);
+        $sms = app(SmsService::class);
+        $result = $sms->send($phone, $message, $routeType, $tid);
 
-        // if (!$result['ok']) {
-        //     return [
-        //         'success' => false,
-        //         'code' => 502,
-        //         'message' => $result['error_message'] ?? 'Failed to send OTP. Please try again.',
-        //         'provider_code' => $result['error_code'] ?? null,
-        //         'provider_http' => $result['status'] ?? null,
-        //     ];
-        // }
+        if (!$result['ok']) {
+            return [
+                'success' => false,
+                'code' => 502,
+                'message' => $result['error_message'] ?? 'Failed to send OTP. Please try again.',
+                'provider_code' => $result['error_code'] ?? null,
+                'provider_http' => $result['status'] ?? null,
+            ];
+        }
 
         $isRegistered = !empty($vendor->establishment_name);
         $isApproved = strtolower((string) $vendor->approval) === 'accepted' ? 1 : 0;
