@@ -46,9 +46,10 @@ class AdsPackageController extends Controller
             $adsPackages = $adsPackages->filter(function ($pkg) use ($tiers, $currentRank) {
                 $pkgRank = $tiers[$pkg->name] ?? null;
                 return $pkgRank >= $currentRank;
-            });
+            })->values();
         }
-        
+        dd($currentPackageName, $currentRank, $adsPackages->pluck('name'));
+
         $adsPackages->each(function ($pkg) use ($currentPackageId, $tiers, $currentRank, $vendor) {
             $pkg->is_subscribed = $pkg->id == $currentPackageId;
 
