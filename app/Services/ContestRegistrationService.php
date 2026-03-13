@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Helpers\Helper;
 use App\Models\Customer;
 use App\Models\PromotionRegistration;
+use App\Models\PromotionSubmission;
 
 class ContestRegistrationService
 {
@@ -47,6 +48,10 @@ class ContestRegistrationService
     public function delete($id)
     {
         $contest_registeration = PromotionRegistration::find($id);
+        PromotionSubmission::where('promotion_id', $contest_registeration->promotion_id)
+            ->where('customer_id', auth('customer')->id())
+            ->delete();
+            
         $contest_registeration->delete();
 
         return $contest_registeration;
