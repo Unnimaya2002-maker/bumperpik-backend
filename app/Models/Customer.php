@@ -35,12 +35,6 @@ class Customer extends Authenticatable implements JWTSubject
         ->whereHas('promotion', function ($q) {
             $q->where('type', 'offer');
         });
-            // return $this->hasMany(CartPromotion::class, 'customer_id')
-            // ->whereNull('deleted_at')
-            // ->whereHas('promotion', function ($q) {
-            //     $q->where('type', 'offer')
-            //     ->whereNull('deleted_at');
-            // });
     }
 
     public function favouritePromotions()

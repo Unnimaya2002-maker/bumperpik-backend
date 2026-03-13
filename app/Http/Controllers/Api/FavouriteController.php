@@ -38,7 +38,7 @@ class FavouriteController extends Controller
     public function myFavourites()
     {
         $customer = auth('customer')->user();
-        $favourites = $customer->favouritePromotions()->latest()->get();
+        $favourites = $customer->favouritePromotions()->whereNull('deleted_at')->latest()->get();
 
         return response()->json([
             'code' => 200,

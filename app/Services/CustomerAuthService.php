@@ -127,9 +127,7 @@ class CustomerAuthService
 
     public function getCounts(Customer $customer): array
     {
-        $favoritesCount = $customer->favouritePromotions()->whereHas('promotion', function ($q) {
-            $q->whereNull('deleted_at');
-        })->count();
+        $favoritesCount = $customer->favouritePromotions()->whereNull('deleted_at')->count();
         $cartItemsCount = $customer->cart_offers()->whereHas('promotion', function ($q) {
             $q->whereNull('deleted_at');
         })->count();
