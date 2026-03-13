@@ -15,6 +15,7 @@ use App\Http\Resources\ContestWithdrawalResource;
 use App\Http\Resources\CustomerContestResource;
 use App\Models\Promotion;
 use App\Models\PromotionRegistration;
+use App\Models\PromotionSubmission;
 use App\Models\User;
 use App\Notifications\VendorContestModified;
 use App\Services\ContestService;
@@ -162,6 +163,10 @@ class ContestController extends Controller
                 'message' => 'No registration found for this contest.'
             ], 404);
         }
+
+        PromotionSubmission::where('promotion_id', $data['contest_id'])
+            ->where('customer_id', auth('customer')->id())
+            ->delete();
 
         // Soft delete (withdraw)
         $registration->delete();
