@@ -240,7 +240,7 @@ class OfferController extends Controller
         if (!is_array($categoryIds)) {
             $categoryIds = [$categoryIds];
         }
-        dd($categoryIds);
+
         $subCategoryId = $validated['sub_category_id'] ?? null;
         $sortBy = $validated['sort_by'] ?? null;
         $distanceFilter = $validated['distance_filter'] ?? null;
