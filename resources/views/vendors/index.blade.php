@@ -214,7 +214,12 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Category</th>
-                                                                                    <td scope="col">{{ $vendor->category->name ?? 'N/A' }}</td>
+                                                                                    <td scope="col">
+                                                                                        @foreach($vendor->categories as $category)
+                                                                                            {{ $category->name }}@if(!$loop->last), @endif
+                                                                                        @endforeach
+                                                                                        @if($vendor->categories->isEmpty()) N/A @endif
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Subscription</th>

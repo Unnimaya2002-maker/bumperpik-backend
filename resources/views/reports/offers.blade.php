@@ -85,7 +85,12 @@
                                         <tr>
                                             <td scope="row">{{ $offer->title }}</td>
                                             <td>{{ $offer->vendor->establishment_name }}</td>
-                                            <td>{{ $offer->vendor->category->name ?? 'N/A' }}</td>
+                                            <td>
+                                                @foreach($offer->vendor->categories as $category)
+                                                    {{ $category->name }}@if(!$loop->last), @endif
+                                                @endforeach
+                                                @if($offer->vendor->categories->isEmpty()) N/A @endif
+                                            </td>
                                             <td>{{ $offer->start_date }}</td>
                                             <td>{{ $offer->end_date }}</td>
                                             <td>{{ $offer->approval }}</td>

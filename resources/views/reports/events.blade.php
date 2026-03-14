@@ -86,7 +86,12 @@
                                         <tr>
                                             <td scope="row">{{ $event->title }}</td>
                                             <td>{{ $event->vendor->establishment_name }}</td>
-                                            <td>{{ $event->vendor->category->name ?? 'N/A' }}</td>
+                                            <td>
+                                                @foreach($event->vendor->categories as $category)
+                                                    {{ $category->name }}@if(!$loop->last), @endif
+                                                @endforeach
+                                                @if($event->vendor->categories->isEmpty()) N/A @endif
+                                            </td>
                                             <td>{{ $event->address }}</td>
                                             <td>{{ Carbon\Carbon::parse($event->start_date)->format("d-m-Y") }}</td>
                                             <td>{{ Carbon\Carbon::parse($event->end_date)->format("d-m-Y") }}</td>

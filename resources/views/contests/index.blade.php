@@ -72,7 +72,12 @@
                                         <tr>
                                             <td>{{ $contest->vendor->establishment_name ?? 'N/A' }}</td>
                                             <td>{{ $contest->title ?? 'N/A' }}</td>
-                                            <td>{{ $contest->vendor->category->name ?? 'N/A' }}</td>
+                                            <td>
+                                                @foreach($contest->vendor->categories as $category)
+                                                    {{ $category->name }}@if(!$loop->last), @endif
+                                                @endforeach
+                                                @if($contest->vendor->categories->isEmpty()) N/A @endif
+                                            </td>
                                             <td>{{ $contest->start_date ?? 'N/A' }}</td>
                                             <td>{{ $contest->end_date ?? 'N/A' }}</td>
                                             @can('contest edit')
@@ -84,7 +89,6 @@
                                                         @csrf
                                                         <input type="hidden" name="contest_id" value="{{ $contest->id }}">
                                                         <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $contest->id }}">
-                                                        
                                                         <select name="approval" class="form-select approval-select" data-contest-id="{{ $contest->id }}" {{ $contest->approval != 'Pending' ? 'disabled' : '' }}>
                                                             <option value="Pending" {{ $contest->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="Accepted" {{ $contest->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
@@ -152,8 +156,9 @@
                                                                                         @if ($contest->is_required_file == 1)
                                                                                             <td>
                                                                                                 @if ($submission->file_path)
-                                                                                                    <img src="{{ Storage::disk('s3')->url($submission->file_path) }}" alt="Contest Image" style="height: 60px; margin-right: 10px;"></td>
+                                                                                                    <img src="{{ Storage::disk('s3')->url($submission->file_path) }}" alt="Contest Image" style="height: 60px; margin-right: 10px;">
                                                                                                 @endif
+                                                                                            </td>
                                                                                         @endif
                                                                                     </tr>
                                                                                 @endforeach
@@ -232,7 +237,12 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Category</th>
-                                                                                    <td scope="col">{{ $contest->vendor->category->name ?? 'N/A'  }}</td>
+                                                                                    <td scope="col">
+                                                                                        @foreach($contest->vendor->categories as $category)
+                                                                                            {{ $category->name }}@if(!$loop->last), @endif
+                                                                                        @endforeach
+                                                                                        @if($contest->vendor->categories->isEmpty()) N/A @endif
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Title</th>

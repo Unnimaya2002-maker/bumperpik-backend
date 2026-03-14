@@ -33,13 +33,13 @@
                         <form method="GET" class="row gx-3 gy-2 align-items-end mt-0">
                             <div class="col-sm-3">
                                 <label for="start_date">Start Date</label>
-                                <input type="date" class="form-control" id="start_date" name="start_date" 
+                                <input type="date" class="form-control" id="start_date" name="start_date"
                                     value="{{ $startDate ? $startDate->format('Y-m-d') : '' }}">
                             </div>
                             <div class="col-sm-3">
                                 <label for="end_date">End Date</label>
-                                <input type="date" class="form-control" id="end_date" name="end_date" 
-                                    value="{{ $endDate ? $endDate->format('Y-m-d') : '' }}" 
+                                <input type="date" class="form-control" id="end_date" name="end_date"
+                                    value="{{ $endDate ? $endDate->format('Y-m-d') : '' }}"
                                     max="{{ \Carbon\Carbon::today()->format('Y-m-d') }}">
                             </div>
                             <div class="col-auto">
@@ -85,7 +85,12 @@
                                     @foreach($ads as $ad)
                                         <tr>
                                             <td scope="row">{{ $ad->vendor->establishment_name }}</td>
-                                            <td>{{ $ad->vendor->category->name ?? 'N/A' }}</td>
+                                            <td>
+                                                @foreach($ad->vendor->categories as $category)
+                                                    {{ $category->name }}@if(!$loop->last), @endif
+                                                @endforeach
+                                                @if($ad->vendor->categories->isEmpty()) N/A @endif
+                                            </td>
                                             <td>{{ $ad->adsCount() }}</td>
                                             <td>{{ $ad->adsPackage->price }}</td>
                                             <td>{{ Carbon\Carbon::parse($ad->start_date)->format("d-m-Y") }}</td>
@@ -116,88 +121,88 @@
 @endsection
 
 @section('custom-js')
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
-<script>
-    function exportToCSV() {
-        let table = document.getElementById("exportTable");
-        let rows = table.querySelectorAll("tr");
-        let csv = [];
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        function exportToCSV() {
+            let table = document.getElementById("exportTable");
+            let rows = table.querySelectorAll("tr");
+            let csv = [];
 
-        rows.forEach(row => {
-            let cols = row.querySelectorAll("th, td");
-            let rowData = [];
-            cols.forEach(col => rowData.push('"' + col.innerText.replace(/"/g, '""') + '"'));
-            csv.push(rowData.join(","));
-        });
+            rows.forEach(row => {
+                let cols = row.querySelectorAll("th, td");
+                let rowData = [];
+                cols.forEach(col => rowData.push('"' + col.innerText.replace(/"/g, '""') + '"'));
+                csv.push(rowData.join(","));
+            });
 
-        let csvFile = new Blob([csv.join("\n")], { type: "text/csv" });
-        let link = document.createElement("a");
-        link.href = URL.createObjectURL(csvFile);
-        link.download = "Ads_report.csv";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
+            let csvFile = new Blob([csv.join("\n")], { type: "text/csv" });
+            let link = document.createElement("a");
+            link.href = URL.createObjectURL(csvFile);
+            link.download = "Ads_report.csv";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
 
-    async function exportToPDF() {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({
-            orientation: 'landscape',
-            unit: 'pt',
-            format: 'a4'
-        });
+        async function exportToPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'landscape',
+                unit: 'pt',
+                format: 'a4'
+            });
 
-        const table = document.getElementById('exportTable');
+            const table = document.getElementById('exportTable');
 
-        // Build head
-        const head = [
-            Array.from(table.querySelectorAll('thead th')).map(th => th.innerText.trim())
-        ];
+            // Build head
+            const head = [
+                Array.from(table.querySelectorAll('thead th')).map(th => th.innerText.trim())
+            ];
 
-        // Build body
-        const body = Array.from(table.querySelectorAll('tbody tr')).map(tr =>
-            Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim())
-        );
+            // Build body
+            const body = Array.from(table.querySelectorAll('tbody tr')).map(tr =>
+                Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim())
+            );
 
-        // Build foot (match column count)
-        const colsCount = head[0].length;
-        const footCells = Array
-            .from(table.querySelectorAll('tfoot tr th, tfoot tr td'))
-            .map(c => c.innerText.trim());
+            // Build foot (match column count)
+            const colsCount = head[0].length;
+            const footCells = Array
+                .from(table.querySelectorAll('tfoot tr th, tfoot tr td'))
+                .map(c => c.innerText.trim());
 
-        const totalValue = footCells.find(v => v && v !== 'Total Price:') || '';
-        const footRow = new Array(colsCount).fill('');
-        // put "Total Price:" in the second-last col, value in the last col
-        footRow[colsCount - 2] = 'Total Price:';
-        footRow[colsCount - 1] = totalValue;
+            const totalValue = footCells.find(v => v && v !== 'Total Price:') || '';
+            const footRow = new Array(colsCount).fill('');
+            // put "Total Price:" in the second-last col, value in the last col
+            footRow[colsCount - 2] = 'Total Price:';
+            footRow[colsCount - 1] = totalValue;
 
-        // Title + date range
-        const dateRange = (function() {
-            const small = document.querySelector('#printArea .card-header small');
-            return small ? small.innerText.trim() : '';
-        })();
+            // Title + date range
+            const dateRange = (function () {
+                const small = document.querySelector('#printArea .card-header small');
+                return small ? small.innerText.trim() : '';
+            })();
 
-        const pageWidth = doc.internal.pageSize.getWidth();
-        doc.setFontSize(14);
-        doc.text('Ads Report', pageWidth / 2, 40, { align: 'center' });
-        doc.setFontSize(10);
-        if (dateRange) doc.text(dateRange, pageWidth / 2, 58, { align: 'center' });
+            const pageWidth = doc.internal.pageSize.getWidth();
+            doc.setFontSize(14);
+            doc.text('Ads Report', pageWidth / 2, 40, { align: 'center' });
+            doc.setFontSize(10);
+            if (dateRange) doc.text(dateRange, pageWidth / 2, 58, { align: 'center' });
 
-        // AutoTable
-        doc.autoTable({
-            head: head,
-            body: body,
-            foot: [footRow],
-            startY: 75,
-            styles: { fontSize: 9, cellPadding: 4 },
-            headStyles: { fillColor: [13,110,253], textColor: 255 }, // Bootstrap primary
-            theme: 'grid',
-            margin: { left: 30, right: 30 }
-        });
+            // AutoTable
+            doc.autoTable({
+                head: head,
+                body: body,
+                foot: [footRow],
+                startY: 75,
+                styles: { fontSize: 9, cellPadding: 4 },
+                headStyles: { fillColor: [13, 110, 253], textColor: 255 }, // Bootstrap primary
+                theme: 'grid',
+                margin: { left: 30, right: 30 }
+            });
 
-        doc.save('ads_report.pdf');
-    }
-</script>
+            doc.save('ads_report.pdf');
+        }
+    </script>
 
 @endsection

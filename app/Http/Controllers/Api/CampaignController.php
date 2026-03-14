@@ -90,7 +90,7 @@ class CampaignController extends Controller
 
         return response()->json([
             'code' => 200,
-            'message' => 'Campaign soft-deleted successfully!',
+            'message' => 'Campaign deleted successfully!',
         ]);
     }
 

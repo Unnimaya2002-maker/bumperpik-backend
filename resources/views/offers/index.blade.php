@@ -73,7 +73,12 @@
                                         <tr>
                                             <td>{{ $offer->vendor->establishment_name }}</td>
                                             <td>{{ $offer->title }}</td>
-                                            <td>{{ $offer?->vendor?->category?->name }}</td>
+                                            <td>
+                                                @foreach($offer->vendor->categories as $category)
+                                                    {{ $category->name }}@if(!$loop->last), @endif
+                                                @endforeach
+                                                @if($offer->vendor->categories->isEmpty()) N/A @endif
+                                            </td>
                                             <td>{{ $offer->discount }}</td>
                                             <td>{{ $offer->start_date ?? 'N/A' }}</td>
                                             <td>{{ $offer->end_date ?? 'N/A' }}</td>
@@ -189,7 +194,12 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Category</th>
-                                                                                    <td scope="col">{{ $offer?->vendor?->category?->name }}</td>
+                                                                                    <td scope="col">
+                                                                                        @foreach($offer->vendor->categories as $category)
+                                                                                            {{ $category->name }}@if(!$loop->last), @endif
+                                                                                        @endforeach
+                                                                                        @if($offer->vendor->categories->isEmpty()) N/A @endif
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Brand</th>
