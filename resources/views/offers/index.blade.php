@@ -202,6 +202,10 @@
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
+                                                                                    <th scope="col">Sub-category</th>
+                                                                                    <td scope="col">{{ $offer->vendor->subCategory->name ?? 'N/A' }}</td>
+                                                                                </tr>
+                                                                                <tr>
                                                                                     <th scope="col">Brand</th>
                                                                                     @php
                                                                                         $brandLogoUrl = $offer->brand_logo
