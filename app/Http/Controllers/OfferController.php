@@ -67,36 +67,36 @@ class OfferController extends Controller
             Helper::sendMasterNotification($offer->vendor, 'offer_rejected', ['id' => $offer->id, 'type' => 'offer_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
         } else {
             Helper::sendMasterNotification($offer->vendor, 'offer_approved', ['id' => $offer->id, 'type' => 'offer_approved']);
-            $customers = Customer::where('status', 1)->get();
-            $master = MasterNotification::where('type', 'offer_added')->first();
+            // $customers = Customer::where('status', 1)->get();
+            // $master = MasterNotification::where('type', 'offer_added')->first();
 
-            $fcmService = app(\App\Services\FCMNotificationService::class);
+            // $fcmService = app(\App\Services\FCMNotificationService::class);
 
-            foreach ($customers as $notifiable) {
-                $fcmResult = null;
-                $payload = [
-                    'id' => $offer->id,
-                    'type' => 'offer_added'
-                ];
+            // foreach ($customers as $notifiable) {
+            //     $fcmResult = null;
+            //     $payload = [
+            //         'id' => $offer->id,
+            //         'type' => 'offer_added'
+            //     ];
 
-                if (!empty($notifiable->device_token)) {
-                    $fcmResult = $fcmService->sendToDevice(
-                        $notifiable->device_token,
-                        $master->title,
-                        $master->description,
-                        $payload
-                    );
-                }
+            //     if (!empty($notifiable->device_token)) {
+            //         $fcmResult = $fcmService->sendToDevice(
+            //             $notifiable->device_token,
+            //             $master->title,
+            //             $master->description,
+            //             $payload
+            //         );
+            //     }
 
-                $notifiable->notify(
-                    new GenericUserNotification(
-                        $master->title,
-                        $master->description,
-                        $fcmResult,
-                        $payload
-                    )
-                );
-            }
+            //     $notifiable->notify(
+            //         new GenericUserNotification(
+            //             $master->title,
+            //             $master->description,
+            //             $fcmResult,
+            //             $payload
+            //         )
+            //     );
+            // }
         }
 
         if (!empty($offer->vendor->email) && $request->approval === 'Rejected') {

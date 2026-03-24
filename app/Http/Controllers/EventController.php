@@ -172,36 +172,36 @@ class EventController extends Controller
             Helper::sendMasterNotification($event->vendor, 'event_rejected', ['id' => $event->id, 'type' => 'event_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
         } else {
             Helper::sendMasterNotification($event->vendor, 'event_approved', ['id' => $event->id, 'type' => 'event_approved']);
-            $customers = Customer::where('status', 1)->get();
-            $master = MasterNotification::where('type', 'event_added')->first();
+            // $customers = Customer::where('status', 1)->get();
+            // $master = MasterNotification::where('type', 'event_added')->first();
 
-            $fcmService = app(\App\Services\FCMNotificationService::class);
+            // $fcmService = app(\App\Services\FCMNotificationService::class);
 
-            foreach ($customers as $notifiable) {
-                $fcmResult = null;
-                $payload = [
-                    'id' => $event->id,
-                    'type' => 'event_added'
-                ];
+            // foreach ($customers as $notifiable) {
+            //     $fcmResult = null;
+            //     $payload = [
+            //         'id' => $event->id,
+            //         'type' => 'event_added'
+            //     ];
 
-                if (!empty($notifiable->device_token)) {
-                    $fcmResult = $fcmService->sendToDevice(
-                        $notifiable->device_token,
-                        $master->title,
-                        $master->description,
-                        $payload,
-                    );
-                }
+            //     if (!empty($notifiable->device_token)) {
+            //         $fcmResult = $fcmService->sendToDevice(
+            //             $notifiable->device_token,
+            //             $master->title,
+            //             $master->description,
+            //             $payload,
+            //         );
+            //     }
 
-                $notifiable->notify(
-                    new GenericUserNotification(
-                        $master->title,
-                        $master->description,
-                        $fcmResult,
-                        $payload
-                    )
-                );
-            }
+            //     $notifiable->notify(
+            //         new GenericUserNotification(
+            //             $master->title,
+            //             $master->description,
+            //             $fcmResult,
+            //             $payload
+            //         )
+            //     );
+            // }
         }
 
         if (!empty($event->vendor->email) && $request->approval === 'rejected') {
