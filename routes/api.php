@@ -151,6 +151,7 @@ Route::prefix('customer')->group(function () {
         Route::post('/device-token/update', [CustomerAuthController::class, 'deviceTokenUpdate']);
         Route::get('/notifications', [NotificationController::class, 'index']);
         Route::post('/notifications/destroy', [NotificationController::class, 'destroy']);
+        Route::post('/notifications/destroy/all', [NotificationController::class, 'destroyAll']);
 
         // Profile
         Route::get('/profile', [CustomerController::class, 'index']);

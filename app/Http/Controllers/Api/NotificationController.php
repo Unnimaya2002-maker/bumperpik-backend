@@ -82,4 +82,23 @@ class NotificationController extends Controller
             'message' => 'Notification deleted successfully',
         ]);
     }
+
+    public function destroyAll()
+    {
+        $user = auth('vendor')->user() ?? auth('customer')->user();
+
+        if (!$user) {
+            return response()->json([
+                'code' => 401,
+                'message' => 'Unauthorized',
+            ], 401);
+        }
+
+        $user->notifications()->delete();
+
+        return response()->json([
+            'code' => 200,
+            'message' => 'All notifications deleted successfully',
+        ]);
+    }
 }
