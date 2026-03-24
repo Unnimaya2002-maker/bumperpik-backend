@@ -49,7 +49,6 @@ class AdsPackageController extends Controller
             })->values();
         }
 
-
         $adsPackages->each(function ($pkg) use ($currentPackageId, $tiers, $currentRank, $vendor) {
             $pkg->is_subscribed = $pkg->id == $currentPackageId;
 
@@ -63,9 +62,10 @@ class AdsPackageController extends Controller
                 // Prorated price
                 if ($pkg->is_upgrade) {
 
-                    $pkg->payable_price =
-                        $this->adsPackageService
-                            ->calculateAdsUpgradePrice($vendor, $pkg);
+                    $result = $this->adsPackageService
+                        ->calculateAdsUpgradePrice($vendor, $pkg);
+
+                    $pkg->payable_price = $result['amount'];
 
                 } else {
 

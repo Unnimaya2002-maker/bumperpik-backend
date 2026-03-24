@@ -34,7 +34,7 @@ class MasterNotification extends Model
         'contest_rejected' => 'Contest Rejected',
         'contest_registeration' => 'Contest Registeration',
         'contest_submission' => 'Contest Participated',
-        'contest_positions' => 'Contest Position',
+        'contest_positions' => 'Contest Results',
         'contest_winners' => 'Contest Winner',
         'favorite_added' => 'Added to Favorites',
         'favorite_removed' => 'Removed from Favorites',

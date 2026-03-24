@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Campaign;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -38,6 +39,8 @@ class UpdateCampaignRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $vendor = auth('vendor')->user();
+            $campaignId = $this->route('id');
+            $campaign = Campaign::find($campaignId);
 
             if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
                 $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
@@ -66,6 +69,19 @@ class UpdateCampaignRequest extends FormRequest
                     $validator->errors()->add(
                         'end_date',
                         'Campaign end date must be within your active subscription period.'
+                    );
+                }
+            }
+
+            if ($campaign->created_at) {
+
+                $createdAt = \Carbon\Carbon::parse($campaign->created_at);
+                $editableTill = $createdAt->copy()->addDays(3);
+
+                if (now()->gt($editableTill)) {
+                    $validator->errors()->add(
+                        'campaign',
+                        'This campaign is no longer editable. You can only edit within 3 days of creation.'
                     );
                 }
             }

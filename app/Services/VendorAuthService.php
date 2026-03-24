@@ -186,34 +186,8 @@ class VendorAuthService
         return DB::transaction(function () use ($vendor, $data) {
             $invoiceData = [];
             $subscription = Subscription::find($data['subscription_id']);
-            $activeSubscription = $vendor->activeSubscription;
             $startDate = Carbon::today();
-
-            if (
-                $activeSubscription &&
-                Carbon::parse($activeSubscription->end_date) >= $startDate &&
-                ($activeSubscription->subscription->time_period !== $subscription->time_period ||
-                    Carbon::parse($activeSubscription->start_date) < $startDate)
-            ) {
-                $findEndDate = Carbon::parse($activeSubscription->end_date);
-            } else {
-                $findEndDate = Carbon::today();
-            }
-
-            // Set end date based on time period
-            switch ($subscription->time_period) {
-                case 'monthly':
-                    $endDate = $findEndDate->copy()->addMonth();
-                    break;
-                case 'quaterly':
-                    $endDate = $findEndDate->copy()->addMonths(3);
-                    break;
-                case 'annually':
-                    $endDate = $findEndDate->copy()->addYear();
-                    break;
-                default:
-                    throw new \Exception("Invalid subscription time period.");
-            }
+            $endDate = $this->calculateEndDate($startDate, $subscription->time_period);
 
             $adjustmentAmount = 0;
             $baseAmount = ($subscription->price * 1) - $adjustmentAmount;
@@ -226,7 +200,6 @@ class VendorAuthService
                 'start_date' => $startDate->format('Y-m-d'),
                 'end_date' => $endDate->format('Y-m-d'),
             ]);
-
 
             $invoiceData = [
                 'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',
@@ -333,7 +306,7 @@ class VendorAuthService
             $durationDays = (int) ($adsPackage->getFeatureValue('duration_days') ?? 30);
 
             $startDate = now();
-            $endDate = $startDate->copy()->addDays($durationDays);
+            $endDate = $startDate->copy()->addDays($durationDays)->subDay();
 
             SubscribeAdsSubscription::where('vendor_id', $vendor->id)
                 ->where('status', 'active')
@@ -386,7 +359,7 @@ class VendorAuthService
 
     public function vendrDashboard($vendorId)
     {
-        $now = Carbon::now();
+        $now = Carbon::today();
 
         $activeOffersCount = Promotion::where('vendor_id', $vendorId)
             ->where('approval', 'Accepted')
@@ -443,17 +416,26 @@ class VendorAuthService
             ->whereDate('end_date', '<', $now)
             ->count();
 
-        $contestRegistrationsCount = PromotionRegistration::whereHas('promotion', function ($q) use ($vendorId) {
-            $q->where('vendor_id', $vendorId)
-                ->where('approval', 'Accepted')
-                ->where('type', 'contest');
-        })->count();
-
         $contestSubmissionsCount = PromotionSubmission::whereHas('promotion', function ($q) use ($vendorId) {
             $q->where('vendor_id', $vendorId)
                 ->where('approval', 'Accepted')
                 ->where('type', 'contest');
         })->count();
+
+        $submittedUserIds = PromotionSubmission::whereHas('promotion', function ($q) use ($vendorId) {
+            $q->where('vendor_id', $vendorId)
+                ->where('approval', 'Accepted')
+                ->where('type', 'contest');
+        })->distinct()->pluck('user_id');
+
+        $contestRegistrationsCount = PromotionRegistration::whereHas('promotion', function ($q) use ($vendorId) {
+            $q->where('vendor_id', $vendorId)
+                ->where('approval', 'Accepted')
+                ->where('type', 'contest');
+        })
+            ->whereNotIn('user_id', $submittedUserIds)
+            ->distinct()
+            ->count();
 
         $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
             ->where('approval', 'approved')
@@ -533,7 +515,7 @@ class VendorAuthService
             }
 
             $currentEndDate = Carbon::parse($currentSubscription->end_date);
-            $today = Carbon::now();
+            $today = Carbon::today();
 
             if ($today->greaterThanOrEqualTo($currentEndDate)) {
                 // Scenario 1: Plan expired or expiring today - simple upgrade after expiry
@@ -563,9 +545,12 @@ class VendorAuthService
     {
         $adjustmentAmount = 0;
         $baseAmount = ($newSub->price * 1) - $adjustmentAmount;
-        $newStartDate = Carbon::parse($currentSub->end_date)->addDay();
-        $timePeriodDays = $this->getTimePeriodDays($newSub->time_period);
-        $newEndDate = $newStartDate->copy()->addDays($timePeriodDays);
+
+        $today = Carbon::today();
+        $currentEndDate = Carbon::parse($currentSub->end_date);
+        $newStartDate = $currentEndDate->gte($today) ? $currentEndDate->copy()->addDay() : $today;
+
+        $newEndDate = $this->calculateEndDate($newStartDate, $newSub->time_period);
 
         $vendor->vendorSubscriptions()
             ->where('status', 1)
@@ -616,7 +601,7 @@ class VendorAuthService
     {
         $currentStartDate = Carbon::parse($currentSub->start_date);
         $currentEndDate = Carbon::parse($currentSub->end_date);
-        $today = Carbon::now();
+        $today = Carbon::today();
 
         $currentPrice = (float) $currentSub->subscription->price;
         $newPrice = (float) $newSub->price;
@@ -635,9 +620,8 @@ class VendorAuthService
         $baseAmount = max($newPrice - $adjustmentAmount, 0);
 
         // Create new subscription
-        $timePeriodDays = $this->getTimePeriodDays($newSub->time_period);
         $newStartDate = $today;
-        $newEndDate = $newStartDate->copy()->addDays($timePeriodDays);
+        $newEndDate = $this->calculateEndDate($newStartDate, $newSub->time_period);
 
         // Update the existing vendor subscription to status off
         $vendor->vendorSubscriptions()
@@ -655,7 +639,7 @@ class VendorAuthService
 
         return [
             'success' => true,
-            'message' => 'Subscription upgraded with prorated calculation.',
+            'message' => 'Subscription upgraded successfully!',
             'code' => 200,
             'data' => [
                 'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',
@@ -682,16 +666,15 @@ class VendorAuthService
     }
 
     /**
-     * Convert time period string to days
+     * Calculate end date from start date
      */
-    private function getTimePeriodDays(string $timePeriod): int
+    private function calculateEndDate($startDate, $period)
     {
-        return match ($timePeriod) {
-            'monthly' => 30,
-            'quaterly' => 90,
-            'quarterly_6months' => 180,
-            'annually' => 365,
-            default => 30,
+        return match ($period) {
+            'monthly' => $startDate->copy()->addMonth()->subDay(),
+            'quaterly' => $startDate->copy()->addMonths(3)->subDay(),
+            'annually' => $startDate->copy()->addYear()->subDay(),
+            default => $startDate->copy()->addMonth()->subDay(),
         };
     }
 

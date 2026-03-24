@@ -43,31 +43,37 @@ class AdsPackageService
         $active = $vendor->activeAdsSubscription;
 
         if (!$active) {
-            return $newPackage->price;
+            return [
+                'adjustment_amount' => 0,
+                'amount' => $newPackage->price,
+            ];
         }
 
         $start = Carbon::parse($active->start_date);
         $end = Carbon::parse($active->end_date);
-        $now = Carbon::now();
+        $now = Carbon::today();
 
         if ($now->gte($end)) {
-            return $newPackage->price;
+            return [
+                'adjustment_amount' => 0,
+                'amount' => $newPackage->price,
+            ];
         }
 
-        $totalDays = $start->diffInDays($end);
-        $usedDays = $start->diffInDays($now);
+        $totalDays = $start->diffInDays($end) + 1;
+        $usedDays = $start->diffInDays($now) + 1;
 
-        $remaining = max($totalDays - $usedDays, 0);
+        $remainingDays = max($totalDays - $usedDays, 0);
 
         $dailyPrice = $active->adsPackage->price / $totalDays;
 
-        $remainingAmount = $dailyPrice * $remaining;
+        $remainingAmount = $dailyPrice * $remainingDays;
 
-        $payable = $newPackage->price - $remainingAmount;
+        $payable = max($newPackage->price - $remainingAmount, 0);
 
         return [
-            'adjustment_amount' => $remainingAmount,
-            'amount' => $payable,
+            'adjustment_amount' => round($remainingAmount, 2),
+            'amount' => round($payable, 2),
         ];
     }
 

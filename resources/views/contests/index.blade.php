@@ -83,35 +83,45 @@
                                             @can('contest edit')
                                                 <td class="position-relative">
                                                     @if ($contest->approval != 'Accepted')
-                                                        <div class="position-absolute top-0 start-0 w-100 {{ $contest->approval == 'Pending' ? 'bg-warning' : ($contest->approval == 'Rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
+                                                        <div class="position-absolute top-0 start-0 w-100 {{ $contest->approval == 'Pending' ? 'bg-warning' : ($contest->approval == 'Rejected' ? 'bg-danger' : '') }}"
+                                                            style="height: 4px;"></div>
                                                     @endif
                                                     <form method="POST" action="{{ route('contests.approval-update') }}">
                                                         @csrf
                                                         <input type="hidden" name="contest_id" value="{{ $contest->id }}">
-                                                        <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $contest->id }}">
-                                                        <select name="approval" class="form-select approval-select" data-contest-id="{{ $contest->id }}" {{ $contest->approval != 'Pending' ? 'disabled' : '' }}>
+                                                        <input type="hidden" name="rejection_reason"
+                                                            id="rejection_reason_{{ $contest->id }}">
+                                                        <select name="approval" class="form-select approval-select"
+                                                            data-contest-id="{{ $contest->id }}" {{ $contest->approval != 'Pending' ? 'disabled' : '' }}>
                                                             <option value="Pending" {{ $contest->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
                                                             <option value="Accepted" {{ $contest->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
                                                             <option value="Rejected" {{ $contest->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
                                                         </select>
                                                     </form>
                                                     <!-- Modal -->
-                                                    <div class="modal fade" id="rejectionModal-{{ $contest->id }}" tabindex="-1" aria-labelledby="rejectionModalLabel" aria-hidden="true">
+                                                    <div class="modal fade" id="rejectionModal-{{ $contest->id }}" tabindex="-1"
+                                                        aria-labelledby="rejectionModalLabel" aria-hidden="true">
                                                         <div class="modal-dialog">
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h5 class="modal-title">Rejection Reason</h5>
-                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                        aria-label="Close"></button>
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    <textarea id="rejectionModalTextarea-{{ $contest->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-contest-id="{{ $contest->id }}" placeholder="Enter reason for rejection..."></textarea>
+                                                                    <textarea id="rejectionModalTextarea-{{ $contest->id }}"
+                                                                        class="form-control rejection-textarea" rows="4"
+                                                                        maxlength="60" data-contest-id="{{ $contest->id }}"
+                                                                        placeholder="Enter reason for rejection..."></textarea>
                                                                     <small class="text-muted">
                                                                         <span id="charCount-{{ $contest->id }}">0</span>/60
                                                                     </small>
                                                                 </div>
                                                                 <div class="modal-footer">
-                                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                                    <button type="button" class="btn btn-danger" onclick="submitRejection({{ $contest->id }})">Submit</button>
+                                                                    <button type="button" class="btn btn-secondary"
+                                                                        data-bs-dismiss="modal">Cancel</button>
+                                                                    <button type="button" class="btn btn-danger"
+                                                                        onclick="submitRejection({{ $contest->id }})">Submit</button>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -120,10 +130,12 @@
                                             @endcan
                                             <td>
                                                 @can('contest view')
-                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
-                                                        type="button" data-bs-toggle="modal"
-                                                        data-bs-target="#contestSubmissionModal-{{ $contest->id }}"><i class="ri-user-follow-line"></i></a>
-                                                    <div class="modal fade" id="contestSubmissionModal-{{ $contest->id }}" tabindex="-1"
+                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon" type="button"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#contestSubmissionModal-{{ $contest->id }}"><i
+                                                            class="ri-user-follow-line"></i></a>
+                                                    <div class="modal fade" id="contestSubmissionModal-{{ $contest->id }}"
+                                                        tabindex="-1"
                                                         aria-labelledby="contestSubmissionModalLabel-{{ $contest->id }}"
                                                         data-bs-keyboard="false" aria-hidden="true">
                                                         <!-- Scrollable modal -->
@@ -131,7 +143,8 @@
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="contestSubmissionModalLabel-{{ $contest->id }}">Contest Participant Details
+                                                                        id="contestSubmissionModalLabel-{{ $contest->id }}">Contest
+                                                                        Participant Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
@@ -143,23 +156,29 @@
                                                                                 <tr>
                                                                                     <th>Customer</th>
                                                                                     <th>Content</th>
-                                                                                    @if ($contest->is_required_file == 1)
-                                                                                        <th>File</th>
-                                                                                    @endif
+                                                                                    <th>File</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody>
                                                                                 @foreach ($contest->submissions as $submission)
                                                                                     <tr>
-                                                                                        <td>{{ $submission->customer->name ?? $submission->customer->email ?? $submission->customer->phone ?? 'N/A' }}</td>
-                                                                                        <td>{{ $submission->text_content ?? 'N/A' }}</td>
-                                                                                        @if ($contest->is_required_file == 1)
-                                                                                            <td>
-                                                                                                @if ($submission->file_path)
-                                                                                                    <img src="{{ Storage::disk('s3')->url($submission->file_path) }}" alt="Contest Image" style="height: 60px; margin-right: 10px;">
-                                                                                                @endif
-                                                                                            </td>
-                                                                                        @endif
+                                                                                        <td>{{ $submission->customer->name ?? $submission->customer->email ?? $submission->customer->phone ?? 'N/A' }}
+                                                                                        </td>
+                                                                                        <td>{{ $submission->text_content ?? 'N/A' }}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if ($submission->file_path && $submission->is_file == 1)
+                                                                                                <img src="{{ Storage::disk('s3')->url($submission->file_path) }}"
+                                                                                                    alt="Contest Image"
+                                                                                                    style="height: 60px; margin-right: 10px;">
+                                                                                            @elseif($submission->file_url && $submission->is_url == 1)
+                                                                                                <img src="{{ $submission->file_url }}"
+                                                                                                    alt="Contest Image"
+                                                                                                    style="height: 60px; margin-right: 10px;">
+                                                                                            @else
+                                                                                                File is not required.
+                                                                                            @endif
+                                                                                        </td>
                                                                                     </tr>
                                                                                 @endforeach
                                                                             </tbody>
@@ -169,10 +188,12 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
-                                                        type="button" data-bs-toggle="modal"
-                                                        data-bs-target="#contestRegistrationModal-{{ $contest->id }}"><i class="ri-user-add-line"></i></a>
-                                                    <div class="modal fade" id="contestRegistrationModal-{{ $contest->id }}" tabindex="-1"
+                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon" type="button"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#contestRegistrationModal-{{ $contest->id }}"><i
+                                                            class="ri-user-add-line"></i></a>
+                                                    <div class="modal fade" id="contestRegistrationModal-{{ $contest->id }}"
+                                                        tabindex="-1"
                                                         aria-labelledby="contestRegistrationModalLabel-{{ $contest->id }}"
                                                         data-bs-keyboard="false" aria-hidden="true">
                                                         <!-- Scrollable modal -->
@@ -180,7 +201,8 @@
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="contestRegistrationModalLabel-{{ $contest->id }}">Contest Registration Details
+                                                                        id="contestRegistrationModalLabel-{{ $contest->id }}">
+                                                                        Contest Registration Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
@@ -210,8 +232,8 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
-                                                        type="button" data-bs-toggle="modal"
+                                                    <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon" type="button"
+                                                        data-bs-toggle="modal"
                                                         data-bs-target="#contestViewModal-{{ $contest->id }}"><i
                                                             class="ri-eye-line"></i></a>
                                                     <div class="modal fade" id="contestViewModal-{{ $contest->id }}" tabindex="-1"
@@ -222,7 +244,8 @@
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="contestViewModalLabel-{{ $contest->id }}">Contest Details
+                                                                        id="contestViewModalLabel-{{ $contest->id }}">Contest
+                                                                        Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
@@ -233,53 +256,74 @@
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <th scope="col">Client</th>
-                                                                                    <td scope="col">{{ $contest->vendor->establishment_name ?? 'N/A' }}</td>
+                                                                                    <td scope="col">
+                                                                                        {{ $contest->vendor->establishment_name ?? 'N/A' }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Category</th>
                                                                                     <td scope="col">
                                                                                         @foreach($contest->vendor->categories as $category)
-                                                                                            {{ $category->name }}@if(!$loop->last), @endif
+                                                                                            {{ $category->name }}@if(!$loop->last),
+                                                                                            @endif
                                                                                         @endforeach
-                                                                                        @if($contest->vendor->categories->isEmpty()) N/A @endif
+                                                                                        @if($contest->vendor->categories->isEmpty())
+                                                                                        N/A @endif
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Title</th>
-                                                                                    <td scope="col">{{ $contest->title ?? 'N/A'  }}</td>
+                                                                                    <td scope="col">{{ $contest->title ?? 'N/A'  }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Description</th>
-                                                                                    <td scope="col">{{ $contest->description ?? 'N/A'  }}</td>
+                                                                                    <td scope="col">
+                                                                                        {{ $contest->description ?? 'N/A'  }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">No. Of Participants</th>
-                                                                                    <td scope="col">{{ $contest->no_of_participants ?? 'N/A'  }}</td>
+                                                                                    <td scope="col">
+                                                                                        {{ $contest->no_of_participants ?? 'N/A'  }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Terms</th>
-                                                                                    <td scope="col">{{ $contest->terms ?? 'N/A'  }}</td>
+                                                                                    <td scope="col">{{ $contest->terms ?? 'N/A'  }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Start Date</th>
-                                                                                    <td scope="col">{{ $contest->start_date ?? 'N/A'  }}</td>
+                                                                                    <td scope="col">
+                                                                                        {{ $contest->start_date ?? 'N/A'  }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">End Date</th>
-                                                                                    <td scope="col">{{ $contest->end_date ?? 'N/A'  }}</td>
+                                                                                    <td scope="col">
+                                                                                        {{ $contest->end_date ?? 'N/A'  }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Is Required File</th>
-                                                                                    <td scope="col">{{ $contest->is_required_file == '1' ? 'True' : 'False' }}</td>
+                                                                                    <td scope="col">
+                                                                                        {{ $contest->is_required_file == '1' ? 'True' : 'False' }}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Media</th>
                                                                                     <td scope="col">
                                                                                         @forelse ($contest->media as $file)
                                                                                             @if($file->type === 'image')
-                                                                                                <img src="{{ Storage::disk('s3')->url($file->file_path) }}" alt="Contest Image" style="height: 60px; margin-right: 10px;">
+                                                                                                <img src="{{ Storage::disk('s3')->url($file->file_path) }}"
+                                                                                                    alt="Contest Image"
+                                                                                                    style="height: 60px; margin-right: 10px;">
                                                                                             @elseif($file->type === 'video')
-                                                                                                <video src="{{ Storage::disk('s3')->url($file->file_path) }}" controls style="height: 60px; margin-right: 10px;"></video>
+                                                                                                <video
+                                                                                                    src="{{ Storage::disk('s3')->url($file->file_path) }}"
+                                                                                                    controls
+                                                                                                    style="height: 60px; margin-right: 10px;"></video>
                                                                                             @endif
                                                                                         @empty
                                                                                             <span>No media uploaded.</span>
@@ -288,7 +332,9 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <th scope="col">Approval</th>
-                                                                                    <td scope="col"><span class="badge {{ $contest->approval == 'Pending' ? 'bg-info-transparent' : ($contest->approval == 'Accepted' ? 'bg-success-transparent' : 'bg-danger-transparent') }}">{{ $contest->approval }}</span></td>
+                                                                                    <td scope="col"><span
+                                                                                            class="badge {{ $contest->approval == 'Pending' ? 'bg-info-transparent' : ($contest->approval == 'Accepted' ? 'bg-success-transparent' : 'bg-danger-transparent') }}">{{ $contest->approval }}</span>
+                                                                                    </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </table>

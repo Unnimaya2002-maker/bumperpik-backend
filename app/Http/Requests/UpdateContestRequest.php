@@ -43,6 +43,8 @@ class UpdateContestRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $vendor = auth('vendor')->user();
+            $contestId = $this->route('id');
+            $contest = Promotion::find($contestId);
 
             if (!$vendor || !$vendor->activeSubscription || !$vendor->activeSubscription->subscription) {
                 $validator->errors()->add('subscription', 'Active subscription not found. Please subscribe your account first.');
@@ -86,6 +88,19 @@ class UpdateContestRequest extends FormRequest
                     $validator->errors()->add(
                         'end_date',
                         'Contest end date must be within your active subscription period.'
+                    );
+                }
+            }
+
+            if ($contest->created_at) {
+
+                $createdAt = \Carbon\Carbon::parse($contest->created_at);
+                $editableTill = $createdAt->copy()->addDays(3);
+
+                if (now()->gt($editableTill)) {
+                    $validator->errors()->add(
+                        'contest',
+                        'This contest is no longer editable. You can only edit within 3 days of creation.'
                     );
                 }
             }

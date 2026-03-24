@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\CustomerOfferRequest;
 use App\Http\Requests\DeleteOfferMediaRequest;
 use App\Http\Requests\DeleteOfferRequest;
+use App\Http\Requests\UpdateOfferRequest;
 use App\Http\Resources\CartOfferResource;
 use App\Http\Resources\CategoryResource;
 use App\Http\Resources\OfferDetailsResource;
@@ -60,7 +61,7 @@ class OfferController extends Controller
         $data = $request->validated();
 
         $offer = $this->offerService->create($data, $request->file('media') ?? [], $request->file('brand_logo'));
-        Helper::sendMasterNotification($offer->vendor, 'offer_added', ['id' => $offer->id, 'type' => 'offer_added']);
+        // Helper::sendMasterNotification($offer->vendor, 'offer_added', ['id' => $offer->id, 'type' => 'offer_added']);
 
         return response()->json([
             'code' => 201,
@@ -101,7 +102,7 @@ class OfferController extends Controller
         ]);
     }
 
-    public function update(StoreOfferRequest $request, $id)
+    public function update(UpdateOfferRequest $request, $id)
     {
         $offer = Promotion::with('media')->findOrFail($id);
 

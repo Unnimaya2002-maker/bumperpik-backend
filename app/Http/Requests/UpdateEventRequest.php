@@ -119,6 +119,19 @@ class UpdateEventRequest extends FormRequest
                     );
                 }
             }
+
+            if ($event->created_at) {
+
+                $createdAt = \Carbon\Carbon::parse($event->created_at);
+                $editableTill = $createdAt->copy()->addDays(3);
+
+                if (now()->gt($editableTill)) {
+                    $validator->errors()->add(
+                        'event',
+                        'This event is no longer editable. You can only edit within 3 days of creation.'
+                    );
+                }
+            }
         });
     }
 
