@@ -426,14 +426,14 @@ class VendorAuthService
             $q->where('vendor_id', $vendorId)
                 ->where('approval', 'Accepted')
                 ->where('type', 'contest');
-        })->distinct()->pluck('user_id');
+        })->distinct()->pluck('customer_id');
 
         $contestRegistrationsCount = PromotionRegistration::whereHas('promotion', function ($q) use ($vendorId) {
             $q->where('vendor_id', $vendorId)
                 ->where('approval', 'Accepted')
                 ->where('type', 'contest');
         })
-            ->whereNotIn('user_id', $submittedUserIds)
+            ->whereNotIn('customer_id', $submittedUserIds)
             ->distinct()
             ->count();
 
