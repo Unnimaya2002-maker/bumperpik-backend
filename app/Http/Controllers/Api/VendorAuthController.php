@@ -157,7 +157,7 @@ class VendorAuthController extends Controller
 
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
-            'message' => 'Subscription selected successfully'
+            'message' => 'Subscription availed successfully'
         ]);
     }
 
