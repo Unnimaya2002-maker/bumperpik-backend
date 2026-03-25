@@ -29,13 +29,20 @@ class ContestRegistrationWithSubmissionsResource extends JsonResource
             'winner' => $this->winner,
             'created_at' => $this->created_at->toDateTimeString(),
             'submissions' => $this->submissions->map(function ($submission) {
+                
+                $fileInfo = null;
+                if ($submission->file_path) {
+                    $fileInfo = Storage::disk('s3')->url($submission->file_path);
+                } elseif ($submission->file_url) {
+                    $fileInfo = $submission->file_url;
+                }
+
                 return [
                     'id' => $submission->id,
                     'customer_id' => $submission->customer_id,
                     'contest_id' => $submission->promotion_id,
                     'text_content' => $submission->text_content,
-                    'file_path' => $submission->file_path ? Storage::disk('s3')->url($submission->file_path) : null,
-                    'file_url' => $submission->file_url,
+                    'file_path' => $fileInfo,
                     'is_file' => $submission->is_file,
                     'is_url' => $submission->is_url,
                     'status' => $submission->status,
