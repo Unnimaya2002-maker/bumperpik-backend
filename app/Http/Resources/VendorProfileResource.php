@@ -32,17 +32,16 @@ class VendorProfileResource extends JsonResource
             }
         }
 
-        $currentSubscriptionName = $this->activeSubscription->subscription->name;
+        $currentSubscriptionName = $this->activeSubscription->subscription->name ?? null;
         $currentSubscriptionPrice = Subscription::where('name', $currentSubscriptionName)
             ->where('time_period', 'monthly')
-            ->value('price');
+            ->value('price') ?? 0;
 
         $higherPriceSubscriptionExists = Subscription::where('time_period', 'monthly')
             ->where('price', '>', $currentSubscriptionPrice)
             ->exists();
 
-        $currentAdsSubscriptionName = $this->activeAdsSubscription->adsPackage->name;
-        $currentAdsSubscriptionPrice = $this->activeAdsSubscription->adsPackage->price;
+        $currentAdsSubscriptionPrice = $this->activeAdsSubscription->adsPackage->price ?? 0;
 
         $higherPriceAdsSubscriptionExists = Subscription::where('price', '>', $currentAdsSubscriptionPrice)
             ->exists();
