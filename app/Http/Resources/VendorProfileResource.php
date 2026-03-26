@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Subscription;
+use App\Models\AdsPackage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -33,17 +34,17 @@ class VendorProfileResource extends JsonResource
         }
 
         $currentSubscriptionName = $this->activeSubscription->subscription->name ?? null;
+        $currentSubscriptionTime = $this->activeSubscription->subscription->time_period ?? null;
         $currentSubscriptionPrice = Subscription::where('name', $currentSubscriptionName)
-            ->where('time_period', 'monthly')
+            ->where('time_period', $currentSubscriptionTime)
             ->value('price') ?? 0;
 
-        $higherPriceSubscriptionExists = Subscription::where('time_period', 'monthly')
-            ->where('price', '>', $currentSubscriptionPrice)
+        $higherPriceSubscriptionExists = Subscription::where('price', '>', $currentSubscriptionPrice)
             ->exists();
 
         $currentAdsSubscriptionPrice = $this->activeAdsSubscription->adsPackage->price ?? 0;
 
-        $higherPriceAdsSubscriptionExists = Subscription::where('price', '>', $currentAdsSubscriptionPrice)
+        $higherPriceAdsSubscriptionExists = AdsPackage::where('price', '>', $currentAdsSubscriptionPrice)
             ->exists();
 
         return [
