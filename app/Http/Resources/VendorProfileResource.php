@@ -95,7 +95,7 @@ class VendorProfileResource extends JsonResource
                 'features' => $this->activeAdsSubscription->adsPackage->features->map(function ($feature) {
                     return [
                         'id' => $feature->id,
-                        'name' => $feature->name,
+                        'name' => ucfirst(str_replace('_', ' ', $feature->name)),
                         'type' => $feature->type,
                         'value' => $feature->pivot->value ?? null,
                     ];

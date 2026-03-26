@@ -37,20 +37,20 @@ class VendorAdsPackageResource extends JsonResource
             'created_at' => $this->created_at->toDateTimeString(),
             'adsSubscription' => $this->activeAdsSubscription ? [
                 'id' => $this->activeAdsSubscription->id,
-                'name'   => $this->activeAdsSubscription->adsPackage->name,
-                'price'  => $this->activeAdsSubscription->adsPackage->price,
+                'name' => $this->activeAdsSubscription->adsPackage->name,
+                'price' => $this->activeAdsSubscription->adsPackage->price,
                 'payment_transaction_id' => $this->activeAdsSubscription->payment_transaction_id,
                 'start_date' => $this->activeAdsSubscription->start_date,
                 'end_date' => $this->activeAdsSubscription->end_date,
                 'features' => $this->activeAdsSubscription->adsPackage->features->map(function ($feature) {
                     return [
-                        'id'    => $feature->id,
-                        'name'  => $feature->name,
-                        'type'  => $feature->type,
+                        'id' => $feature->id,
+                        'name' => ucfirst(str_replace('_', ' ', $feature->name)),
+                        'type' => $feature->type,
                         'value' => $feature->pivot->value ?? null,
                     ];
                 }),
-            ] : (object)[],
+            ] : (object) [],
         ];
     }
 }
