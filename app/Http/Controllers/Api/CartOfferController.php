@@ -70,7 +70,7 @@ class CartOfferController extends Controller
 
             return response()->json([
                 'code' => 200,
-                'message' => 'Offer avail successfully!',
+                'message' => 'Offer availed successfully!',
                 'data' => new CartOfferResource($avail_offers)
             ], 200);
 
