@@ -262,7 +262,7 @@ class VendorAuthController extends Controller
 
         return (new SubscriptionUpgradeResource($vendor))->additional([
             'code' => $result['code'] ?? 200,
-            'message' => $result['message'] ?? 'Subscription upgraded successfully!',
+            'message' => $result['message'] ?? 'Subscribtion upgraded successfully!',
             'calculations' => $result['data'] ?? null
         ]);
     }

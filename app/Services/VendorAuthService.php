@@ -567,7 +567,7 @@ class VendorAuthService
 
         return [
             'upgrade_type' => 'simple',
-            'message' => 'Subscription upgraded successfully! New plan will activate after current plan expires.',
+            'message' => 'Subscribtion upgraded successfully',
             'code' => 200,
             'data' => [
                 'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',
@@ -639,7 +639,7 @@ class VendorAuthService
 
         return [
             'success' => true,
-            'message' => 'Subscription upgraded successfully!',
+            'message' => 'Subscribtion upgraded successfully!',
             'code' => 200,
             'data' => [
                 'vendor_name' => $vendor->name ?? $vendor->establishment_name ?? $vendor->brand_name ?? 'Customer',

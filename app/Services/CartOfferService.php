@@ -6,8 +6,8 @@ use App\Helpers\Helper;
 use App\Models\CartPromotion;
 use App\Models\Customer;
 use App\Models\Promotion;
-use Illuminate\Validation\ValidationException;
 use DB;
+use Illuminate\Validation\ValidationException;
 
 class CartOfferService
 {
@@ -61,9 +61,9 @@ class CartOfferService
         $usedCount = CartPromotion::where('promotion_id', $promotion->id)->count();
 
         // Check limit
-        if ($usedCount >= $promotion->quantity) {
+        if (! $promotion->is_unlimited && $usedCount >= $promotion->quantity) {
             throw ValidationException::withMessages([
-                'offer_id' => ['This offer is no longer availed. Limit reached.']
+                'offer_id' => ['This offer is no longer available. Limit reached.'],
             ]);
         }
 
@@ -94,17 +94,17 @@ class CartOfferService
             ->where('status', 0)
             ->first();
 
-        if (!$cart_offer) {
+        if (! $cart_offer) {
             throw new \Exception('Cart offer not found or already used.');
         }
 
         $offer = Promotion::find($data['offer_id']);
-        if (!$offer) {
+        if (! $offer) {
             throw new \Exception('Associated offer not found.');
         }
 
         $customer = Customer::find($data['customer_id']);
-        if (!$customer) {
+        if (! $customer) {
             throw new \Exception('Customer not found.');
         }
 
