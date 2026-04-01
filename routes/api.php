@@ -1,31 +1,31 @@
 <?php
 
-use App\Http\Controllers\Api\AdsPackageController;
-use App\Http\Controllers\Api\BannerController;
-use App\Http\Controllers\Api\CampaignController;
-use App\Http\Controllers\Api\CampaignRegisterController;
-use App\Http\Controllers\Api\CartOfferController;
-use App\Http\Controllers\Api\CategoryController;
-use App\Http\Controllers\Api\ContestController;
-use App\Http\Controllers\Api\ContestRegistrationController;
-use App\Http\Controllers\Api\ContestSubmissionController;
-use App\Http\Controllers\Api\CustomerController;
-use App\Http\Controllers\Api\EventController;
-use App\Http\Controllers\Api\FaqController;
-use App\Http\Controllers\Api\FavouriteController;
-use App\Http\Controllers\Api\NotificationController;
-use App\Http\Controllers\Api\OfferController;
-use App\Http\Controllers\Api\PromotionReviewController;
-use App\Http\Controllers\Api\ReportController;
-use App\Http\Controllers\Api\ScratchCardController;
-use App\Http\Controllers\Api\SearchController;
-use App\Http\Controllers\Api\SubscriptionController;
-use App\Http\Controllers\Api\AdsController;
-use App\Http\Controllers\Api\TicketController;
-use App\Http\Controllers\Api\VendorAuthController;
-use App\Http\Controllers\Api\CustomerAuthController;
-use App\Http\Controllers\Api\VendorController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AdsController;
+use App\Http\Controllers\Api\FaqController;
+use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\OfferController;
+use App\Http\Controllers\Api\ReportController;
+use App\Http\Controllers\Api\SearchController;
+use App\Http\Controllers\Api\TicketController;
+use App\Http\Controllers\Api\BannerController;
+use App\Http\Controllers\Api\VendorController;
+use App\Http\Controllers\Api\ContestController;
+use App\Http\Controllers\Api\CampaignController;
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\FavouriteController;
+use App\Http\Controllers\Api\CartOfferController;
+use App\Http\Controllers\Api\VendorAuthController;
+use App\Http\Controllers\Api\AdsPackageController;
+use App\Http\Controllers\Api\ScratchCardController;
+use App\Http\Controllers\Api\SubscriptionController;
+use App\Http\Controllers\Api\CustomerAuthController;
+use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PromotionReviewController;
+use App\Http\Controllers\Api\CampaignRegisterController;
+use App\Http\Controllers\Api\ContestSubmissionController;
+use App\Http\Controllers\Api\ContestRegistrationController;
 
 // Categories
 Route::get('/categories', [CategoryController::class, 'index']);
