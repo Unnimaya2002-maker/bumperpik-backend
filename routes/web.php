@@ -1,25 +1,26 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdController;
-use App\Http\Controllers\AdsPackageController;
-use App\Http\Controllers\BannerController;
-use App\Http\Controllers\BroadcastController;
-use App\Http\Controllers\CampaignController;
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ComplaintController;
-use App\Http\Controllers\ContestController;
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\EventController;
 use App\Http\Controllers\FaqController;
-use App\Http\Controllers\NotificationTemplateController;
-use App\Http\Controllers\OfferController;
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\SubscriptionController;
-use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\OfferController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\BannerController;
+use App\Http\Controllers\TicketController;
 use App\Http\Controllers\VendorController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContestController;
+use App\Http\Controllers\CampaignController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\BroadcastController;
+use App\Http\Controllers\ComplaintController;
+use App\Http\Controllers\AdsPackageController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\NotificationTemplateController;
 
 Auth::routes(['register' => false]);
 
