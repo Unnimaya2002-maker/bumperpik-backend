@@ -101,7 +101,7 @@ class StoreOfferRequest extends FormRequest
             $isUnlimited = $this->input('is_unlimited');
             $quantity = $this->input('quantity');
 
-            if (in_array($isUnlimited, [false, null, 0], true) && (is_null($quantity) || $quantity <= 0)) {
+            if (in_array($isUnlimited, [false, null, 0]) && (is_null($quantity) || $quantity <= 0)) {
                 $validator->errors()->add('quantity', 'Quantity must be greater than 0.');
             }
 
