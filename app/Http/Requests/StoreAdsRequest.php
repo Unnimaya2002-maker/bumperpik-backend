@@ -38,7 +38,7 @@ class StoreAdsRequest extends FormRequest
         ];
     }
 
-    
+
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator) {
@@ -67,7 +67,7 @@ class StoreAdsRequest extends FormRequest
                 }
             }
 
-            
+
             $adStart = \Carbon\Carbon::parse($this->input('start_date'))->format('Y-m-d');
             $adEnd = \Carbon\Carbon::parse($this->input('end_date'))->format('Y-m-d');
 

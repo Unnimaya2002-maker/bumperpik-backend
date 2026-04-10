@@ -60,7 +60,8 @@ class StoreScratchCardRequest extends FormRequest
             $periodEnd = $activeSubscription->end_date;
 
             if ($limit !== null && $limit !== 'Unlimited') {
-                $currentOffers = Promotion::where('type', 'scratch card')
+                $currentOffers = Promotion::withTrashed()
+                    ->where('type', 'scratch card')
                     ->where('approval', '!=', 'Rejected')
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])

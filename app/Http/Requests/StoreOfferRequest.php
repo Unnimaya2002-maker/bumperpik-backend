@@ -66,7 +66,8 @@ class StoreOfferRequest extends FormRequest
             $periodEnd = $activeSubscription->end_date;
 
             if ($limit !== null && $limit !== 'Unlimited') {
-                $currentOffers = Promotion::where('type', 'offer')
+                $currentOffers = Promotion::withTrashed()
+                    ->where('type', 'offer')
                     ->where('approval', '!=', 'Rejected')
                     ->where('vendor_id', $vendor->id)
                     ->whereBetween('created_at', [$periodStart, $periodEnd])
