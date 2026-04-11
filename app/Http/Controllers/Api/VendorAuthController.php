@@ -170,7 +170,7 @@ class VendorAuthController extends Controller
 
         return (new VendorDetailsResource($vendor))->additional([
             'code' => 200,
-            'message' => 'Vendor Registration has been completed successfully!'
+            'message' => 'Profile created successfully!'
         ]);
     }
 

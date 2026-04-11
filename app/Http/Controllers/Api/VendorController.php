@@ -61,7 +61,7 @@ class VendorController extends Controller
 
         return (new VendorProfileResource($vendor))->additional([
             'code' => 200,
-            'message' => 'Vendor profile updated successfully!'
+            'message' => 'Profile updated successfully!'
         ]);
     }
 
