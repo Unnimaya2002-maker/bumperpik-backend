@@ -333,6 +333,7 @@ class OfferController extends Controller
         $ads = VendrAd::whereDate('start_date', '<=', now())
             ->whereDate('end_date', '>=', now())
             ->where('is_blocked', 0)
+            ->where('approval', 'Accepted')
             ->latest()
             ->get();
 

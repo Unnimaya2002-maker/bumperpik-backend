@@ -6,6 +6,8 @@ use App\Helpers\Helper;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\VendrAd;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\AdApprovalUpdated;
 
 class AdController extends Controller
 {
@@ -37,6 +39,31 @@ class AdController extends Controller
 
         $ad->delete();
         return redirect()->back()->with('message', 'Campaign deleted successfully!');
+    }
+
+    public function approvalUpdate(Request $request)
+    {
+        $ad = VendrAd::findOrFail($request->ad_id);
+
+        $reason = $request->approval === 'Rejected' ? $request->input('rejection_reason', 'No reason provided.') : null;
+
+        $ad->approval = $request->approval;
+        $ad->rejection_reason = $reason;
+
+        $ad->save();
+        if ($request->approval === 'Rejected') {
+            Helper::sendMasterNotification($ad->vendor, 'ad_rejected', ['id' => $ad->id, 'type' => 'ad_rejected', 'message' => $request->input('rejection_reason', 'No reason provided.')]);
+        } else {
+            Helper::sendMasterNotification($ad->vendor, 'ad_approved', ['id' => $ad->id, 'type' => 'ad_approved']);
+        }
+
+        if (!empty($ad->vendor->email) && $request->approval === 'Rejected') {
+            Mail::to($ad->vendor->email)->send(new AdApprovalUpdated($ad));
+        }
+
+        $message = $request->approval === 'Rejected' ? 'Ad rejected successfully.' : 'Ad approved successfully.';
+
+        return back()->with('success', $message);
     }
 
     public function statusUpdate(Request $request)

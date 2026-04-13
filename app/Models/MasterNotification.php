@@ -40,6 +40,8 @@ class MasterNotification extends Model
         'favorite_removed' => 'Removed from Favorites',
         'subscription_expired' => 'Subscription Expired',
         'ads_subscription_expired' => 'Ads Subscription Expired',
+        'ad_approved' => 'Ad Approved',
+        'ad_rejected' => 'Ad Rejected',
         'rating_review' => 'Rating and Review Received',
         'vendor_approved' => 'Vendor Approved',
         'vendor_rejected' => 'Vendor Rejected',

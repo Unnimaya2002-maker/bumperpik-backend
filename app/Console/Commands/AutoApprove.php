@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use Carbon\Carbon;
 use App\Models\Event;
 use App\Models\Vendor;
+use App\Models\VendrAd;
 use App\Models\Campaign;
 use App\Models\Promotion;
 use Illuminate\Console\Command;
@@ -45,6 +46,20 @@ class AutoApprove extends Command
         }
 
         $this->info($vendors->count().' vendors auto-approved.');
+
+        /**
+         * Auto-approve Ad
+         */
+
+        $ads = VendrAd::where('approval', 'Pending')
+            ->where('created_at', '<=', $cutoff)
+            ->get();
+
+        foreach ($ads as $ad) {
+            $ad->update(['approval' => 'Accepted']);
+        }
+
+        $this->info($ads->count().' ads auto-approved.');
 
         /**
          * Auto-approve Offers

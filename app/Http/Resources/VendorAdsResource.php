@@ -22,6 +22,7 @@ class VendorAdsResource extends JsonResource
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'is_blocked' => $this->is_blocked,
+            'approval' => $this->approval,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

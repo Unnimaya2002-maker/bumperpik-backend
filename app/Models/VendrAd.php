@@ -15,6 +15,8 @@ class VendrAd extends Model
         'start_date',
         'end_date',
         'is_blocked',
+        'approval',
+        'rejection_reason',
     ];
 
     /**

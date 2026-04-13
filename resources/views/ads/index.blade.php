@@ -63,6 +63,7 @@
                                         <th>End Date</th>
                                         @can('ad edit')
                                             <th>Is Block</th>
+                                            <th>Approval</th>
                                         @endcan
                                         <th>Actions</th>
                                     </tr>
@@ -89,22 +90,59 @@
                                                         </div>
                                                     </form>
                                                 </td>
+                                                <td class="position-relative">
+                                                    @if ($ad->approval != 'Accepted')
+                                                        <div class="position-absolute top-0 start-0 w-100 {{ $ad->approval == 'Pending' ? 'bg-warning' : ($ad->approval == 'Rejected' ? 'bg-danger' : '') }}" style="height: 4px;"></div>
+                                                    @endif
+                                                    <form method="POST" action="{{ route('ads.approval-update') }}">
+                                                        @csrf
+                                                        <input type="hidden" name="ad_id" value="{{ $ad->id }}">
+                                                        <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $ad->id }}">
+
+                                                        <select name="approval" class="form-select approval-select" data-ad-id="{{ $ad->id }}" {{ $ad->approval != 'Pending' ? 'disabled' : '' }}>
+                                                            <option value="Pending" {{ $ad->approval == 'Pending' ? 'selected' : '' }}>Pending</option>
+                                                            <option value="Accepted" {{ $ad->approval == 'Accepted' ? 'selected' : '' }}>Approved</option>
+                                                            <option value="Rejected" {{ $ad->approval == 'Rejected' ? 'selected' : '' }}>Rejected</option>
+                                                        </select>
+                                                    </form>
+                                                    <!-- Modal -->
+                                                    <div class="modal fade" id="rejectionModal-{{ $ad->id }}" tabindex="-1" aria-labelledby="rejectionModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Rejection Reason</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <textarea id="rejectionModalTextarea-{{ $ad->id }}" class="form-control rejection-textarea" rows="4" maxlength="60" data-ad-id="{{ $ad->id }}" placeholder="Enter reason for rejection..."></textarea>
+                                                                    <small class="text-muted">
+                                                                        <span id="charCount-{{ $ad->id }}">0</span>/60
+                                                                    </small>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                                    <button type="button" class="btn btn-danger" onclick="submitRejection({{ $ad->id }})">Submit</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
                                             @endcan
                                             <td>
                                                 @can('ad view')
                                                     <a href="javascript:void(0)" class="btn btn-sm btn-info btn-icon"
                                                         type="button" data-bs-toggle="modal"
-                                                        data-bs-target="#offerViewModal-{{ $ad->id }}"><i
+                                                        data-bs-target="#adViewModal-{{ $ad->id }}"><i
                                                             class="ri-eye-line"></i></a>
-                                                    <div class="modal fade" id="offerViewModal-{{ $ad->id }}" tabindex="-1"
-                                                        aria-labelledby="offerViewModalLabel-{{ $ad->id }}"
+                                                    <div class="modal fade" id="adViewModal-{{ $ad->id }}" tabindex="-1"
+                                                        aria-labelledby="adViewModalLabel-{{ $ad->id }}"
                                                         data-bs-keyboard="false" aria-hidden="true">
                                                         <!-- Scrollable modal -->
                                                         <div class="modal-dialog modal-dialog-centered modal-lg">
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h6 class="modal-title"
-                                                                        id="offerViewModalLabel-{{ $ad->id }}">Ad Details
+                                                                        id="adViewModalLabel-{{ $ad->id }}">Ad Details
                                                                     </h6>
                                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                         aria-label="Close"></button>
@@ -193,5 +231,58 @@
 @endsection
 
 @section('custom-js')
+    <script>
+        document.querySelectorAll('.approval-select').forEach(select => {
+            select.addEventListener('change', function () {
+                const adId = this.dataset.adId;
+                const selectedValue = this.value;
 
+                if (selectedValue === 'Rejected') {
+                    const modal = new bootstrap.Modal(document.getElementById('rejectionModal-' + adId));
+                    modal.show();
+                    // Store temporarily selected "Rejected" in dataset for later
+                    this.dataset.pending = true;
+                    // Reset textarea
+                    document.getElementById('rejectionModalTextarea-' + adId).value = '';
+                } else {
+                    // Directly submit form for Accepted or Pending
+                    this.closest('form').submit();
+                }
+            });
+        });
+
+        document.querySelectorAll('.rejection-textarea').forEach(textarea => {
+            textarea.addEventListener('input', function () {
+                const adId = this.dataset.adId;
+                const currentLength = this.value.length;
+
+                document.getElementById('charCount-' + adId).textContent = currentLength;
+            });
+        });
+
+        document.querySelectorAll('[id^="rejectionModal-"]').forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', function () {
+                const adId = this.id.replace('rejectionModal-', '');
+                const select = document.querySelector(`select[data-ad-id="${adId}"]`);
+
+                if (select) {
+                    select.value = 'Pending';
+                }
+            });
+        });
+
+        function submitRejection(adId) {
+            const reason = document.getElementById('rejectionModalTextarea-' + adId).value.trim();
+            if (!reason) {
+                alert('Please enter a rejection reason.');
+                return;
+            }
+
+            // Set hidden input in form
+            document.getElementById('rejection_reason_' + adId).value = reason;
+
+            // Submit the related form
+            document.querySelector(`select[data-ad-id="${adId}"]`).closest('form').submit();
+        }
+    </script>
 @endsection

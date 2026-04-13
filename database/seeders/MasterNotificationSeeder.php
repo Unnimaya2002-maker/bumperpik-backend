@@ -46,6 +46,8 @@ class MasterNotificationSeeder extends Seeder
             ['type' => 'favorite_removed', 'title' => 'Removed from Favorites', 'description' => 'Item was removed from your favorites.'],
             ['type' => 'subscription_expired', 'title' => 'Subscription Expired', 'description' => 'Your subscription has ended.'],
             ['type' => 'ads_subscription_expired', 'title' => 'Ads Subscription Expired', 'description' => 'Your ads subscription has expired.'],
+            ['type' => 'ad_approved', 'title' => 'Ad Approved', 'description' => 'Your ad has been approved.'],
+            ['type' => 'ad_rejected', 'title' => 'Ad Rejected', 'description' => 'Your ad was rejected.'],
             ['type' => 'rating_review', 'title' => 'New Rating/Review', 'description' => 'You have received a new review.'],
             ['type' => 'vendor_approved', 'title' => 'Vendor Approved', 'description' => 'Your vendor account has been approved.'],
             ['type' => 'vendor_rejected', 'title' => 'Vendor Rejected', 'description' => 'Your vendor account has been rejected.'],

@@ -468,6 +468,7 @@ class VendorAuthService
             ->count();
 
         $activeAdsCount = VendrAd::where('vendor_id', $vendorId)
+            ->where('approval', 'Accepted')
             ->whereDate('start_date', '<=', $now)
             ->where(function ($query) use ($now) {
                 $query->whereNull('end_date')
