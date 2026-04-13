@@ -434,7 +434,6 @@ class VendorAuthService
                 ->where('type', 'contest');
         })
             ->whereNotIn('customer_id', $submittedUserIds)
-            ->distinct()
             ->count();
 
         $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
