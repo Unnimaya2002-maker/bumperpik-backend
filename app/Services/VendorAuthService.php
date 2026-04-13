@@ -5,27 +5,25 @@ namespace App\Services;
 use App\Helpers\Helper;
 use App\Mail\AdsSubscriptionInvoiceMail;
 use App\Mail\SubscriptionInvoiceMail;
+use App\Models\AdsPackage;
+use App\Models\Campaign;
+use App\Models\CartPromotion;
+use App\Models\Event;
+use App\Models\Promotion;
 use App\Models\PromotionRegistration;
 use App\Models\PromotionSubmission;
-use Illuminate\Support\Facades\Http;
+use App\Models\SubscribeAdsSubscription;
 use App\Models\Subscription;
 use App\Models\Vendor;
 use App\Models\VendorSubscription;
-use App\Models\AdsPackage;
-use App\Models\SubscribeAdsSubscription;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Cache;
-use Carbon\Carbon;
-use App\Models\Promotion;
 use App\Models\VendrAd;
-use App\Models\Campaign;
-use App\Models\Event;
-use App\Models\CartPromotion;
-use Illuminate\Support\Facades\Mail;
-use App\Services\SmsService;
-use App\Services\AdsPackageService;
+use Carbon\Carbon;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 class VendorAuthService
 {
@@ -47,11 +45,11 @@ class VendorAuthService
             $data['gst_certificate'] = Storage::disk('s3')->url($path);
         }
 
-        if (!empty($data['outlet_address'])) {
+        if (! empty($data['outlet_address'])) {
             $apiKey = 'AIzaSyDw3WJAKHXiTG95PFFABnulYNso8AIHyEw';
             $address = urlencode($data['outlet_address']);
 
-            $response = Http::get("https://maps.googleapis.com/maps/api/geocode/json", [
+            $response = Http::get('https://maps.googleapis.com/maps/api/geocode/json', [
                 'address' => $address,
                 'key' => $apiKey,
             ]);
@@ -59,7 +57,7 @@ class VendorAuthService
             if ($response->successful()) {
                 $geoData = $response->json();
 
-                if (!empty($geoData['results'][0]['geometry']['location'])) {
+                if (! empty($geoData['results'][0]['geometry']['location'])) {
                     $location = $geoData['results'][0]['geometry']['location'];
                     $data['latitude'] = $location['lat'];
                     $data['longitude'] = $location['lng'];
@@ -73,7 +71,7 @@ class VendorAuthService
         );
 
         // Sync multiple categories
-        if (!empty($categoryIds)) {
+        if (! empty($categoryIds)) {
             $vendor->categories()->sync($categoryIds);
         }
 
@@ -94,7 +92,7 @@ class VendorAuthService
         $sms = app(SmsService::class);
         $result = $sms->send($phone, $message, $routeType, $tid);
 
-        if (!$result['ok']) {
+        if (! $result['ok']) {
             return [
                 'success' => false,
                 'code' => 502,
@@ -104,7 +102,7 @@ class VendorAuthService
             ];
         }
 
-        $isRegistered = !empty($vendor->establishment_name);
+        $isRegistered = ! empty($vendor->establishment_name);
         $isApproved = strtolower((string) $vendor->approval) === 'accepted' ? 1 : 0;
 
         return [
@@ -120,13 +118,13 @@ class VendorAuthService
     {
         $cachedOtp = Cache::get("otp_{$phone}");
         // $cachedOtp = '1234';
-        if (!$cachedOtp || $cachedOtp !== $otp) {
+        if (! $cachedOtp || $cachedOtp !== $otp) {
             return ['success' => false, 'message' => 'Invalid or expired OTP'];
         }
 
         $vendor = Vendor::where('phone_number', $phone)->first();
 
-        $isRegistered = !empty($vendor->establishment_name);
+        $isRegistered = ! empty($vendor->establishment_name);
         $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
 
         $token = auth('vendor')->login($vendor);
@@ -164,7 +162,7 @@ class VendorAuthService
         $sms = app(SmsService::class);
         $result = $sms->send($phone, $message, $routeType, $tid);
 
-        if (!($result['ok'] ?? false)) {
+        if (! ($result['ok'] ?? false)) {
             return [
                 'success' => false,
                 'code' => 502,
@@ -206,7 +204,7 @@ class VendorAuthService
                 'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? null,
                 'vendor_gst' => $vendor->gst_number ?? null,
                 'vendor_subscription_id' => $vendorSubscription->id,
-                'invoice_number' => 'INV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
+                'invoice_number' => 'INV-'.str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => Carbon::parse($startDate)->format('d/m/Y'),
                 'end_date' => Carbon::parse($endDate)->format('d/m/Y'),
                 'subscription_name' => $subscription->name ?? 'Silver Plan',
@@ -252,7 +250,7 @@ class VendorAuthService
         $vendor->update($data);
 
         // Sync categories when provided
-        if (!is_null($categoryIds)) {
+        if (! is_null($categoryIds)) {
             // If empty array provided, detach all categories
             $vendor->categories()->sync($categoryIds);
         }
@@ -264,7 +262,7 @@ class VendorAuthService
     {
         $vendor = Vendor::firstOrCreate(['email' => $email]);
 
-        $isRegistered = !empty($vendor->establishment_name);
+        $isRegistered = ! empty($vendor->establishment_name);
         $isApproved = strtolower($vendor->approval) === 'accepted' ? 1 : 0;
 
         $token = auth('vendor')->login($vendor);
@@ -316,7 +314,7 @@ class VendorAuthService
                 'vendor_id' => $vendor->id,
                 'ads_subscription_id' => $adsPackage->id,
                 'status' => 'active',
-                'payment_transaction_id' => $data['payment_transaction_id'] ?? 'PENDING_' . time(),
+                'payment_transaction_id' => $data['payment_transaction_id'] ?? 'PENDING_'.time(),
                 'start_date' => $startDate,
                 'end_date' => $endDate,
             ]);
@@ -331,7 +329,7 @@ class VendorAuthService
                 'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? '',
                 'vendor_gst' => $vendor->gst_number ?? '',
                 'vendor_subscription_id' => $vendorSubscription->id,
-                'invoice_number' => 'ADINV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
+                'invoice_number' => 'ADINV-'.str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => $startDate->format('d/m/Y'),
                 'end_date' => $endDate->format('d/m/Y'),
                 'subscription_name' => $adsPackage->name ?? 'Ads Plan',
@@ -422,18 +420,17 @@ class VendorAuthService
                 ->where('type', 'contest');
         })->count();
 
-        $submittedUserIds = PromotionSubmission::whereHas('promotion', function ($q) use ($vendorId) {
-            $q->where('vendor_id', $vendorId)
-                ->where('approval', 'Accepted')
-                ->where('type', 'contest');
-        })->distinct()->pluck('customer_id');
-
         $contestRegistrationsCount = PromotionRegistration::whereHas('promotion', function ($q) use ($vendorId) {
             $q->where('vendor_id', $vendorId)
                 ->where('approval', 'Accepted')
                 ->where('type', 'contest');
         })
-            ->whereNotIn('customer_id', $submittedUserIds)
+            ->whereNotExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('promotion_submissions')
+                    ->whereColumn('promotion_submissions.customer_id', 'promotion_registrations.customer_id')
+                    ->whereColumn('promotion_submissions.promotion_id', 'promotion_registrations.promotion_id');
+            })
             ->count();
 
         $activeCampaignsCount = Campaign::where('vendor_id', $vendorId)
@@ -506,7 +503,7 @@ class VendorAuthService
             $newSubscription = Subscription::findOrFail($newSubscriptionId);
 
             // Check if vendor has an active subscription
-            if (!$currentSubscription) {
+            if (! $currentSubscription) {
                 return [
                     'success' => false,
                     'message' => 'No active subscription found. Please purchase a subscription first.',
@@ -559,7 +556,7 @@ class VendorAuthService
         $vendorSubscription = VendorSubscription::Create([
             'vendor_id' => $vendor->id,
             'subscription_id' => $newSub->id,
-            'payment_transaction_id' => 'PENDING_' . time(),
+            'payment_transaction_id' => 'PENDING_'.time(),
             'status' => 1,
             'start_date' => $newStartDate->format('Y-m-d'),
             'end_date' => $newEndDate->format('Y-m-d'),
@@ -574,7 +571,7 @@ class VendorAuthService
                 'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? '',
                 'vendor_gst' => $vendor->gst_number ?? '',
                 'vendor_subscription_id' => $vendorSubscription->id,
-                'invoice_number' => 'INV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
+                'invoice_number' => 'INV-'.str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => $newStartDate->format('d/m/Y'),
                 'end_date' => $newEndDate->format('d/m/Y'),
                 'subscription_name' => $newSub->name ?? 'Silver Plan',
@@ -631,7 +628,7 @@ class VendorAuthService
         $vendorSubscription = VendorSubscription::Create([
             'vendor_id' => $vendor->id,
             'subscription_id' => $newSub->id,
-            'payment_transaction_id' => 'PENDING_' . time(),
+            'payment_transaction_id' => 'PENDING_'.time(),
             'status' => 1,
             'start_date' => $newStartDate->format('Y-m-d'),
             'end_date' => $newEndDate->format('Y-m-d'),
@@ -646,7 +643,7 @@ class VendorAuthService
                 'vendor_address' => $vendor->establishment_address ?? $vendor->outlet_address ?? '',
                 'vendor_gst' => $vendor->gst_number ?? '',
                 'vendor_subscription_id' => $vendorSubscription->id,
-                'invoice_number' => 'INV-' . str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
+                'invoice_number' => 'INV-'.str_pad($vendorSubscription->id, 6, '0', STR_PAD_LEFT),
                 'start_date' => $newStartDate->format('d/m/Y'),
                 'end_date' => $newEndDate->format('d/m/Y'),
                 'subscription_name' => $newSub->name ?? 'Silver Plan',
