@@ -52,7 +52,7 @@ class ContestRegistrationController extends Controller
 
         return response()->json([
             'code' => 200,
-            'message' => 'Contest winners created successfully!',
+            'message' => 'Contest winner created successfully!',
         ], 200);
     }
 
